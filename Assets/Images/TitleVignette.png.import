@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d8ol0p4fafp7"
-path="res://.godot/imported/TitleLogo.png-68d03ae0cad944e4afa442a173353215.ctex"
+uid="uid://ba8aog8whgyh7"
+path="res://.godot/imported/TitleVignette.png-0d13349495ba0a158595d9cf29773ec5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Images/TitleLogo.png"
-dest_files=["res://.godot/imported/TitleLogo.png-68d03ae0cad944e4afa442a173353215.ctex"]
+source_file="res://Assets/Images/TitleVignette.png"
+dest_files=["res://.godot/imported/TitleVignette.png-0d13349495ba0a158595d9cf29773ec5.ctex"]
 
 [params]
 
