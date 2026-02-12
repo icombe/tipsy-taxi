@@ -51,6 +51,54 @@ texture_normal = ExtResource("3_21xkr")
 custom_minimum_size = Vector2(1024, 0)
 layout_mode = 2
 
+[node name="OptionsMenu" type="CanvasLayer" parent="."]
+
+[node name="CenterContainer" type="CenterContainer" parent="OptionsMenu"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="OptionsMenu/CenterContainer"]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="OptionsMenu/CenterContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="GameVolume" type="Label" parent="OptionsMenu/CenterContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+text = "Game Volume"
+
+[node name="HSlider" type="HSlider" parent="OptionsMenu/CenterContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+value = 100.0
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="OptionsMenu/CenterContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="MusicVolume" type="Label" parent="OptionsMenu/CenterContainer/VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+text = "Music Volume"
+
+[node name="HSlider" type="HSlider" parent="OptionsMenu/CenterContainer/VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+value = 100.0
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="OptionsMenu/CenterContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="OptionsMenu/CenterContainer/VBoxContainer/HBoxContainer3"]
+layout_mode = 2
+text = "Fullscreen"
+
+[node name="CheckButton" type="CheckButton" parent="OptionsMenu/CenterContainer/VBoxContainer/HBoxContainer3"]
+layout_mode = 2
+
+[node name="BackButton" type="Button" parent="OptionsMenu/CenterContainer/VBoxContainer"]
+layout_mode = 2
+text = "Back"
+
 [connection signal="pressed" from="TitleScreen/MarginContainer/HBoxContainer/VBoxContainer/CenterContainer/StartButton" to="." method="_on_start_button_pressed"]
 [connection signal="pressed" from="TitleScreen/MarginContainer/HBoxContainer/VBoxContainer/CenterContainer2/OptionsButton" to="." method="_on_options_button_pressed"]
 [connection signal="pressed" from="TitleScreen/MarginContainer/HBoxContainer/VBoxContainer/CenterContainer3/QuitButton" to="." method="_on_quit_button_pressed"]
