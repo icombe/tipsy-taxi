@@ -42,4 +42,4 @@ Get the **highest score** by:
 - [ ] Leaderboard / high score save
 
 ## License
-TBD.
+TBD
