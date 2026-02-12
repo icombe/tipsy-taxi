@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cqsm1ucqsjnvb"
-path="res://.godot/imported/TitleOptionsNormal.png-f9a43e25bdf974a9c74b0467e0bc65b3.ctex"
+uid="uid://d1kg2tf4cmlbm"
+path="res://.godot/imported/TitleQuitHover.png-9c5745d82eb840fd11451b5f6f6bbd04.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Images/TitleOptionsNormal.png"
-dest_files=["res://.godot/imported/TitleOptionsNormal.png-f9a43e25bdf974a9c74b0467e0bc65b3.ctex"]
+source_file="res://Assets/Images/TitleScreen/TitleQuitHover.png"
+dest_files=["res://.godot/imported/TitleQuitHover.png-9c5745d82eb840fd11451b5f6f6bbd04.ctex"]
 
 [params]
 

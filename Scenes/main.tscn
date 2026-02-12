@@ -1,11 +1,14 @@
 [gd_scene format=3 uid="uid://ui1ouw5q4bux"]
 
-[ext_resource type="Texture2D" uid="uid://ceqxst8khs78t" path="res://Assets/Images/TitleStartNormal.png" id="1_jjvhh"]
+[ext_resource type="Texture2D" uid="uid://ceqxst8khs78t" path="res://Assets/Images/TitleScreen/TitleStartNormal.png" id="1_jjvhh"]
 [ext_resource type="Script" uid="uid://dhd7dhssvxp2y" path="res://Scripts/main.gd" id="1_kry3j"]
-[ext_resource type="Texture2D" uid="uid://ba8aog8whgyh7" path="res://Assets/Images/TitleVignette.png" id="2_21xkr"]
-[ext_resource type="Texture2D" uid="uid://cqsm1ucqsjnvb" path="res://Assets/Images/TitleOptionsNormal.png" id="2_kry3j"]
-[ext_resource type="Texture2D" uid="uid://dqjvuk0ge51m5" path="res://Assets/Images/TitleBackground.png" id="3_6bp64"]
-[ext_resource type="Texture2D" uid="uid://hi5d0it85bmf" path="res://Assets/Images/TitleQuitNormal.png" id="3_21xkr"]
+[ext_resource type="Texture2D" uid="uid://ba8aog8whgyh7" path="res://Assets/Images/TitleScreen/TitleVignette.png" id="2_21xkr"]
+[ext_resource type="Texture2D" uid="uid://cqsm1ucqsjnvb" path="res://Assets/Images/TitleScreen/TitleOptionsNormal.png" id="2_kry3j"]
+[ext_resource type="Texture2D" uid="uid://dqjvuk0ge51m5" path="res://Assets/Images/TitleScreen/TitleBackground.png" id="3_6bp64"]
+[ext_resource type="Texture2D" uid="uid://hi5d0it85bmf" path="res://Assets/Images/TitleScreen/TitleQuitNormal.png" id="3_21xkr"]
+[ext_resource type="Texture2D" uid="uid://bujcbo2ysxgqg" path="res://Assets/Images/TitleScreen/TitleStartHover.png" id="5_6bp64"]
+[ext_resource type="Texture2D" uid="uid://bfy2hco8jmakn" path="res://Assets/Images/TitleScreen/TitleOptionsHover.png" id="7_ynf5e"]
+[ext_resource type="Texture2D" uid="uid://d1kg2tf4cmlbm" path="res://Assets/Images/TitleScreen/TitleQuitHover.png" id="8_344ge"]
 
 [node name="Main" type="Node" unique_id=519290397]
 script = ExtResource("1_kry3j")
@@ -52,6 +55,7 @@ layout_mode = 2
 [node name="StartButton" type="TextureButton" parent="TitleScreen/MarginContainer/HBoxContainer/VBoxContainer/CenterContainer" unique_id=424939067]
 layout_mode = 2
 texture_normal = ExtResource("1_jjvhh")
+texture_hover = ExtResource("5_6bp64")
 
 [node name="CenterContainer2" type="CenterContainer" parent="TitleScreen/MarginContainer/HBoxContainer/VBoxContainer" unique_id=933320642]
 layout_mode = 2
@@ -59,6 +63,7 @@ layout_mode = 2
 [node name="OptionsButton" type="TextureButton" parent="TitleScreen/MarginContainer/HBoxContainer/VBoxContainer/CenterContainer2" unique_id=404800218]
 layout_mode = 2
 texture_normal = ExtResource("2_kry3j")
+texture_hover = ExtResource("7_ynf5e")
 
 [node name="CenterContainer3" type="CenterContainer" parent="TitleScreen/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1824935696]
 layout_mode = 2
@@ -66,6 +71,7 @@ layout_mode = 2
 [node name="QuitButton" type="TextureButton" parent="TitleScreen/MarginContainer/HBoxContainer/VBoxContainer/CenterContainer3" unique_id=1416215795]
 layout_mode = 2
 texture_normal = ExtResource("3_21xkr")
+texture_hover = ExtResource("8_344ge")
 
 [node name="Padding" type="TextureRect" parent="TitleScreen/MarginContainer/HBoxContainer" unique_id=190622234]
 custom_minimum_size = Vector2(1024, 0)
