@@ -16,6 +16,7 @@
 [ext_resource type="Texture2D" uid="uid://7jixrxbok8ck" path="res://Assets/Images/OptionsMenu/OnButton.png" id="10_wbndg"]
 [ext_resource type="Texture2D" uid="uid://cdc5lp84uc0t0" path="res://Assets/Images/OptionsMenu/OffButton.png" id="11_uyb61"]
 [ext_resource type="Texture2D" uid="uid://5w0l6jql6wcf" path="res://Assets/Images/OptionsMenu/BackLabelBright.png" id="13_a6r4q"]
+[ext_resource type="Texture2D" uid="uid://b6qp3t0swg10n" path="res://Assets/Images/OptionsMenu/SensitivityLabel.png" id="13_bopkt"]
 [ext_resource type="Texture2D" uid="uid://d0nem6dtr7pyg" path="res://Assets/Images/OptionsMenu/QuitLabelBright.png" id="15_838ek"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uyb61"]
@@ -131,7 +132,7 @@ layout_mode = 2
 [node name="Layout" type="VBoxContainer" parent="Root/Panel/VBoxContainer/HBoxContainer" unique_id=398742354]
 custom_minimum_size = Vector2(960, 0)
 layout_mode = 2
-theme_override_constants/separation = 44
+theme_override_constants/separation = 20
 
 [node name="SpacerTop" type="Control" parent="Root/Panel/VBoxContainer/HBoxContainer/Layout" unique_id=21930991]
 custom_minimum_size = Vector2(0, 10)
@@ -170,6 +171,27 @@ texture = ExtResource("5_syw6n")
 stretch_mode = 2
 
 [node name="HSlider" type="HSlider" parent="Root/Panel/VBoxContainer/HBoxContainer/Layout/RowMusic" unique_id=1987796139]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_icons/grabber = ExtResource("6_wbndg")
+theme_override_icons/grabber_highlight = ExtResource("6_1ndqe")
+theme_override_styles/slider = SubResource("StyleBoxFlat_uyb61")
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="RowSensitivity" type="HBoxContainer" parent="Root/Panel/VBoxContainer/HBoxContainer/Layout" unique_id=1733581279]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="TextureRect" type="TextureRect" parent="Root/Panel/VBoxContainer/HBoxContainer/Layout/RowSensitivity" unique_id=817690556]
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("13_bopkt")
+stretch_mode = 2
+
+[node name="HSlider" type="HSlider" parent="Root/Panel/VBoxContainer/HBoxContainer/Layout/RowSensitivity" unique_id=1616803561]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
@@ -220,3 +242,7 @@ layout_mode = 2
 [node name="VSpacer2" type="Control" parent="Root/Panel/VBoxContainer" unique_id=836770434]
 custom_minimum_size = Vector2(0, 30)
 layout_mode = 2
+
+[connection signal="toggled" from="Root/Panel/VBoxContainer/HBoxContainer/Layout/RowFullscreen/Toggle" to="." method="_on_fullscreen_toggled"]
+[connection signal="pressed" from="Root/Panel/VBoxContainer/HBoxContainer/Layout/Buttons/BackButton" to="." method="_on_back_button_pressed"]
+[connection signal="pressed" from="Root/Panel/VBoxContainer/HBoxContainer/Layout/Buttons/QuitButton" to="." method="_on_quit_button_pressed"]

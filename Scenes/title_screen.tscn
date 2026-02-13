@@ -75,3 +75,7 @@ texture_hover = ExtResource("8_bsy20")
 [node name="Padding" type="TextureRect" parent="MarginContainer/HBoxContainer" unique_id=1715466361]
 custom_minimum_size = Vector2(1024, 0)
 layout_mode = 2
+
+[connection signal="pressed" from="MarginContainer/HBoxContainer/VBoxContainer/CenterContainer/StartButton" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="MarginContainer/HBoxContainer/VBoxContainer/CenterContainer2/OptionsButton" to="." method="_on_options_button_pressed"]
+[connection signal="pressed" from="MarginContainer/HBoxContainer/VBoxContainer/CenterContainer3/QuitButton" to="." method="_on_quit_button_pressed"]
