@@ -1,10 +1,12 @@
 [gd_scene format=3 uid="uid://8mlsgks2h34p"]
 
-[ext_resource type="Script" uid="uid://btm133rb7ktuu" path="res://Scenes/options_menu.gd" id="1_rf7jh"]
+[ext_resource type="Script" uid="uid://btm133rb7ktuu" path="res://Scripts/options_menu.gd" id="1_rf7jh"]
 [ext_resource type="Texture2D" uid="uid://ccn700vkt8skr" path="res://Assets/Images/Background.png" id="1_uj0ok"]
 [ext_resource type="Texture2D" uid="uid://uj2n552mfsi7" path="res://Assets/Images/OptionsMenu/OptionsPanel.png" id="2_l1wg4"]
 [ext_resource type="Texture2D" uid="uid://cqsm1ucqsjnvb" path="res://Assets/Images/TitleScreen/TitleOptionsNormal.png" id="2_tqe32"]
+[ext_resource type="Texture2D" uid="uid://crm2dyrw1f1rb" path="res://Assets/Images/OptionsMenu/OnButtonBright.png" id="3_gesnm"]
 [ext_resource type="Texture2D" uid="uid://cjcqi576dcgou" path="res://Assets/Images/OptionsMenu/SFXLabel.png" id="4_qfavn"]
+[ext_resource type="Texture2D" uid="uid://bny23enexowra" path="res://Assets/Images/OptionsMenu/OffButtonBright.png" id="5_bopkt"]
 [ext_resource type="Texture2D" uid="uid://cryw0hjfp1i5r" path="res://Assets/Images/OptionsMenu/MusicLabel.png" id="5_syw6n"]
 [ext_resource type="Texture2D" uid="uid://dkb5rn2u4rjp7" path="res://Assets/Images/OptionsMenu/SliderHandleDrag.png" id="6_1ndqe"]
 [ext_resource type="Texture2D" uid="uid://knkq6t4h43ma" path="res://Assets/Images/OptionsMenu/FullscreenLabel.png" id="6_cvaji"]
@@ -13,6 +15,8 @@
 [ext_resource type="Texture2D" uid="uid://cth62fkl1hqt8" path="res://Assets/Images/OptionsMenu/QuitLabel.png" id="8_cvaji"]
 [ext_resource type="Texture2D" uid="uid://7jixrxbok8ck" path="res://Assets/Images/OptionsMenu/OnButton.png" id="10_wbndg"]
 [ext_resource type="Texture2D" uid="uid://cdc5lp84uc0t0" path="res://Assets/Images/OptionsMenu/OffButton.png" id="11_uyb61"]
+[ext_resource type="Texture2D" uid="uid://5w0l6jql6wcf" path="res://Assets/Images/OptionsMenu/BackLabelBright.png" id="13_a6r4q"]
+[ext_resource type="Texture2D" uid="uid://d0nem6dtr7pyg" path="res://Assets/Images/OptionsMenu/QuitLabelBright.png" id="15_838ek"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uyb61"]
 bg_color = Color(0.07058824, 0.5921569, 0.9607843, 1)
@@ -28,7 +32,9 @@ expand_margin_bottom = 10.0
 process_mode = 3
 script = ExtResource("1_rf7jh")
 on_normal = ExtResource("10_wbndg")
+on_hover = ExtResource("3_gesnm")
 off_normal = ExtResource("11_uyb61")
+off_hover = ExtResource("5_bopkt")
 
 [node name="Background" type="TextureRect" parent="." unique_id=607842138]
 z_index = -1
@@ -196,6 +202,7 @@ theme_override_constants/separation = 16
 [node name="BackButton" type="TextureButton" parent="Root/Panel/VBoxContainer/HBoxContainer/Layout/Buttons" unique_id=1237647822]
 layout_mode = 2
 texture_normal = ExtResource("7_syw6n")
+texture_hover = ExtResource("13_a6r4q")
 
 [node name="HSpacer" type="Control" parent="Root/Panel/VBoxContainer/HBoxContainer/Layout/Buttons" unique_id=1819165938]
 custom_minimum_size = Vector2(203.46, 0)
@@ -204,6 +211,7 @@ layout_mode = 2
 [node name="QuitButton" type="TextureButton" parent="Root/Panel/VBoxContainer/HBoxContainer/Layout/Buttons" unique_id=1801996909]
 layout_mode = 2
 texture_normal = ExtResource("8_cvaji")
+texture_hover = ExtResource("15_838ek")
 
 [node name="HSpacer2" type="Control" parent="Root/Panel/VBoxContainer/HBoxContainer" unique_id=1187381750]
 custom_minimum_size = Vector2(100, 0)

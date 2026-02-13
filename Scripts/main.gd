@@ -1,49 +1,82 @@
 extends Node
 
+enum AppState { TITLE, PLAYING, OPTIONS_FROM_TITLE, OPTIONS_FROM_GAME }
+
 @onready var title_screen: CanvasLayer = $TitleScreen
 @onready var options_menu: CanvasLayer = $OptionsMenu
-@onready var options_background: TextureRect = $OptionsMenu/Background
+@onready var game_root: Node3D = $Game
 
-var is_in_game: bool = false
+var state: AppState = AppState.TITLE
 
-func _ready():
-	GlobalActions.toggle_options_requested.connect(_on_toggle_options)
-	title_screen.visible = true
-	options_menu.visible = false
-	options_menu.get_child(1)
+func _ready() -> void:
+	# Listen to global hotkeys
+	GlobalActions.toggle_options_requested.connect(_on_toggle_options_requested)
+	GlobalActions.quit_requested.connect(func(): get_tree().quit())
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+	# Listen to UI modules
+	title_screen.start_requested.connect(_on_start_requested)
+	title_screen.options_requested.connect(_open_options_from_title)
+	title_screen.quit_requested.connect(func(): get_tree().quit())
 
-# Title Screen Buttons
-func _on_start_button_pressed() -> void:
-	title_screen.hide()
-	is_in_game = true
+	options_menu.back_requested.connect(_on_options_back_requested)
 
-func _on_options_button_pressed() -> void:
-	title_screen.hide()
-	options_menu.show()
+	# Initial visibility
+	_set_state(AppState.TITLE)
 
-func _on_quit_button_pressed() -> void:
-	# Quit the game
-	get_tree().quit()
+func _on_start_requested() -> void:
+	_set_state(AppState.PLAYING)
 
-# Options Menu Buttons
-func _on_back_button_pressed() -> void:
-	options_menu.hide()
-	if is_in_game:
-		get_tree().paused = false
+func _open_options_from_title() -> void:
+	_set_state(AppState.OPTIONS_FROM_TITLE)
+
+func _open_options_from_game() -> void:
+	_set_state(AppState.OPTIONS_FROM_GAME)
+
+func _on_options_back_requested() -> void:
+	# Return to where we came from
+	if state == AppState.OPTIONS_FROM_GAME:
+		_set_state(AppState.PLAYING)
 	else:
-		title_screen.show()
+		_set_state(AppState.TITLE)
 
-func _on_toggle_options():
-	# Toggle the visibility of the options menu
-	if not is_in_game:
-		if title_screen.visible:
-			title_screen.hide()
-			options_background.show()
-		else:
-			title_screen.show()
-			options_background.hide()
-	options_menu.visible = not options_menu.visible
+func _on_toggle_options_requested() -> void:
+	match state:
+		AppState.TITLE:
+			_set_state(AppState.OPTIONS_FROM_TITLE)
+		AppState.PLAYING:
+			_set_state(AppState.OPTIONS_FROM_GAME)
+		AppState.OPTIONS_FROM_TITLE:
+			_set_state(AppState.TITLE)
+		AppState.OPTIONS_FROM_GAME:
+			_set_state(AppState.PLAYING)
+
+func _set_state(new_state: AppState) -> void:
+	state = new_state
+
+	match state:
+		AppState.TITLE:
+			get_tree().paused = false
+			title_screen.visible = true
+			options_menu.visible = false
+			if game_root: game_root.visible = false
+
+		AppState.PLAYING:
+			get_tree().paused = false
+			title_screen.visible = false
+			options_menu.visible = false
+			if game_root: game_root.visible = true
+
+		AppState.OPTIONS_FROM_TITLE:
+			get_tree().paused = false
+			title_screen.visible = false
+			options_menu.visible = true
+			if game_root: game_root.visible = false
+
+		AppState.OPTIONS_FROM_GAME:
+			get_tree().paused = true
+			title_screen.visible = false
+			options_menu.visible = true
+			if game_root: game_root.visible = true
+
+	# OptionsMenu must still run while paused
+	options_menu.process_mode = Node.PROCESS_MODE_ALWAYS
