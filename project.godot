@@ -18,9 +18,14 @@ config/name="Tipsy Taxi"
 run/main_scene="uid://ui1ouw5q4bux"
 config/features=PackedStringArray("4.6", "Forward Plus")
 
+[audio]
+
+buses/default_bus_layout="uid://bqcka8j36mhrn"
+
 [autoload]
 
-GlobalActions="*res://Scripts/GlobalActions.gd"
+GlobalActions="*res://Scripts/Autoloads/GlobalActions.gd"
+UIAudio="*uid://uk7dveytomyk"
 
 [display]
 

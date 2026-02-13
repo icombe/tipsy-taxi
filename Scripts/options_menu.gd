@@ -4,6 +4,8 @@ signal back_requested
 signal options_quit_requested
 
 @onready var fullscreen_toggle: TextureButton = $Root/Panel/VBoxContainer/HBoxContainer/Layout/RowFullscreen/Toggle
+@onready var sfx_slider: HSlider = $Root/Panel/VBoxContainer/HBoxContainer/Layout/RowSFX/HSlider
+@onready var music_slider: HSlider = $Root/Panel/VBoxContainer/HBoxContainer/Layout/RowMusic/HSlider
 
 # ON state textures
 @export var on_normal: Texture2D
@@ -20,6 +22,10 @@ func _ready() -> void:
 		fullscreen_toggle.toggled.connect(_on_fullscreen_toggled)
 
 	_sync_fullscreen_toggle_to_window()
+	
+	music_slider.value_changed.connect(func(v):set_bus_volume_linear("Music", v))
+
+	sfx_slider.value_changed.connect(func(v):set_bus_volume_linear("SFX", v))
 
 func _on_back_button_pressed() -> void:
 	emit_signal("back_requested")
@@ -67,3 +73,16 @@ func set_fullscreen(enabled: bool) -> void:
 	else:
 		DisplayServer.window_set_flag(DisplayServer.WINDOW_FLAG_BORDERLESS, false)
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+		
+func set_bus_volume_linear(bus_name: String, linear: float) -> void:
+	var bus := AudioServer.get_bus_index(bus_name)
+	linear = clampf(linear, 0.0, 1.0)
+
+	var db := linear_to_db(maxf(linear, 0.0001))
+	AudioServer.set_bus_volume_db(bus, db)
+
+	# Optional: hard mute at 0 so it truly silences
+	AudioServer.set_bus_mute(bus, linear <= 0.0001)
+
+func linear_to_db(linear: float) -> float:
+	return 20.0 * log(linear) / log(10.0) # log10(linear)

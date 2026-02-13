@@ -15,3 +15,5 @@ visible = true
 visible = false
 
 [node name="Game" parent="." unique_id=1150273483 instance=ExtResource("5_kry3j")]
+
+[node name="MusicManager" type="AudioStreamPlayer2D" parent="." unique_id=9712394]
