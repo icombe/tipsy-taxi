@@ -212,6 +212,10 @@ size_flags_vertical = 4
 texture = ExtResource("6_cvaji")
 stretch_mode = 2
 
+[node name="HBuffer" type="Control" parent="Root/Panel/VBoxContainer/HBoxContainer/Layout/RowFullscreen" unique_id=464882815]
+custom_minimum_size = Vector2(320, 0)
+layout_mode = 2
+
 [node name="Toggle" type="TextureButton" parent="Root/Panel/VBoxContainer/HBoxContainer/Layout/RowFullscreen" unique_id=1187392625]
 layout_mode = 2
 size_flags_horizontal = 8

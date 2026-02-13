@@ -9,7 +9,9 @@
 script = ExtResource("1_kry3j")
 
 [node name="TitleScreen" parent="." unique_id=1688293070 instance=ExtResource("2_jjvhh")]
+visible = true
 
 [node name="OptionsMenu" parent="." unique_id=2023808227 instance=ExtResource("10_hptm8")]
+visible = false
 
 [node name="Game" parent="." unique_id=1150273483 instance=ExtResource("5_kry3j")]
