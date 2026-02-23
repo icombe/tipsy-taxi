@@ -1,0 +1,110 @@
+[gd_scene format=3 uid="uid://dl6xmfyam4tbg"]
+
+[ext_resource type="Script" uid="uid://dq5pekp2in6v5" path="res://Scripts/car.gd" id="1_go66d"]
+[ext_resource type="Script" uid="uid://dwptl6ugqpec0" path="res://Scripts/camera_pivot.gd" id="2_1sfmx"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_wrm1d"]
+size = Vector3(1.5, 0.5, 3)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_ebmjs"]
+points = PackedVector3Array(-0.77380955, 0.29750717, -1.5235113, 0.7322902, -0.25, 1.396838, -0.77380955, 0.29750717, 1.5235113, 0.79746515, 0.29761904, -1.5235113, -0.7084808, -0.25, -1.396838, 0.7322902, -0.25, -1.396838, -0.7084808, -0.25, 1.396838, 0.79746515, 0.29761904, 1.5235113)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_wrm1d"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_1l0tm"]
+points = PackedVector3Array(-0.12520654, -0.532801, -0.4805069, 0.022783129, 0.4760704, 0.49888408, 0.16971254, 0.5591441, 0.46417162, 0.23105091, -0.8035912, 0.32045516, 0.40741014, 0.651043, -0.24352328, -0.4827893, 0.59484255, 0.082213186, -0.3628679, -0.68231165, 0.2896967, 0.46904355, -0.65452886, -0.06627126, -0.12744367, 0.8427015, -0.33810276, -0.39343542, -0.6839421, -0.24471663, 0.43825462, 0.62330925, 0.20084947, 0.0841477, 0.977454, 0.11479468, -0.06820232, -0.9764576, -0.12927033, 0.20054972, -0.56312895, -0.4514544, -0.18552664, 0.59545326, -0.4534751, -0.27336287, 0.59226835, 0.40775412, -0.0069364863, -0.47682306, 0.49966025, 0.37582088, -0.5886136, 0.31695515, 0.111579016, 0.5630594, -0.48117727, -0.41725034, 0.5278656, -0.27049688, -0.48454633, -0.59697217, -0.06650971, -0.27974695, 0.90856135, 0.05333608, -0.25019687, -0.8807117, 0.20531891, 0.263647, -0.90277094, -0.1273943, 0.29336792, 0.8715263, -0.15719566, 0.3734115, -0.5263189, -0.32824618, 0.4996626, 0.47664148, -0.0068885577, 0.053105574, 0.8750009, 0.32470253, -0.15454252, -0.5908538, 0.4658794, -0.09727988, -0.7823577, -0.39818847, -0.3876489, -0.49817133, 0.31564978, -0.30067965, -0.58799505, -0.38890144)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wrm1d"]
+albedo_color = Color(0.19255581, 0.19255564, 0.19255567, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_3dryh"]
+material = SubResource("StandardMaterial3D_wrm1d")
+top_radius = 0.4
+bottom_radius = 0.4
+height = 0.25
+radial_segments = 12
+
+[node name="Car" type="VehicleBody3D" unique_id=293859819]
+mass = 150.0
+gravity_scale = 2.0
+center_of_mass_mode = 1
+center_of_mass = Vector3(0, -0.1, -0.1)
+script = ExtResource("1_go66d")
+
+[node name="CarBody" type="MeshInstance3D" parent="." unique_id=810406088]
+mesh = SubResource("BoxMesh_wrm1d")
+
+[node name="CollisionBody" type="CollisionShape3D" parent="." unique_id=1541696397]
+shape = SubResource("ConvexPolygonShape3D_ebmjs")
+
+[node name="RollCage" type="MeshInstance3D" parent="." unique_id=382408693]
+transform = Transform3D(1.8550842, 0, 0, 0, -0.02069413, 1.4384922, 0, -1.54983, -0.019207489, 0, 0.38181067, 0)
+mesh = SubResource("CapsuleMesh_wrm1d")
+
+[node name="RollCageCollision" type="CollisionShape3D" parent="." unique_id=1285848363]
+transform = Transform3D(1.8550842, 0, 0, 0, -0.02069413, 1.4384922, 0, -1.54983, -0.019207489, 0, 0.38181067, 0)
+shape = SubResource("ConvexPolygonShape3D_1l0tm")
+
+[node name="FrontLeftWheel" type="VehicleWheel3D" parent="." unique_id=1839603767]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.94514954, -0.13014936, 1.3079873)
+use_as_traction = true
+use_as_steering = true
+wheel_radius = 0.4
+wheel_rest_length = 0.2
+wheel_friction_slip = 1.0
+suspension_stiffness = 50.0
+damping_compression = 1.9
+damping_relaxation = 2.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FrontLeftWheel" unique_id=800456962]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("CylinderMesh_3dryh")
+
+[node name="FrontRightWheel" type="VehicleWheel3D" parent="." unique_id=80046396]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2365378, -0.13014936, 1.3079873)
+use_as_traction = true
+use_as_steering = true
+wheel_radius = 0.4
+wheel_rest_length = 0.2
+wheel_friction_slip = 1.0
+suspension_stiffness = 50.0
+damping_compression = 1.9
+damping_relaxation = 2.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FrontRightWheel" unique_id=1608436097]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0.2976495, 0, 0)
+mesh = SubResource("CylinderMesh_3dryh")
+
+[node name="BackLeftWheel" type="VehicleWheel3D" parent="." unique_id=209483854]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.94514954, -0.13014936, -1.2240919)
+use_as_traction = true
+wheel_radius = 0.4
+wheel_rest_length = 0.2
+wheel_friction_slip = 1.0
+suspension_stiffness = 50.0
+damping_compression = 1.9
+damping_relaxation = 2.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="BackLeftWheel" unique_id=1244062890]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("CylinderMesh_3dryh")
+
+[node name="BackRightWheel" type="VehicleWheel3D" parent="." unique_id=314829506]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2365378, -0.13014936, -1.2240919)
+use_as_traction = true
+wheel_radius = 0.4
+wheel_rest_length = 0.2
+wheel_friction_slip = 1.0
+suspension_stiffness = 50.0
+damping_compression = 1.9
+damping_relaxation = 2.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="BackRightWheel" unique_id=261768260]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0.2976495, 0, 0)
+mesh = SubResource("CylinderMesh_3dryh")
+
+[node name="CameraPivot" type="Node3D" parent="." unique_id=1475442149]
+script = ExtResource("2_1sfmx")
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot" unique_id=941457565]
+transform = Transform3D(-1, 5.113862e-08, -7.090545e-08, 1.9734225e-08, 0.922174, 0.3867753, 8.516632e-08, 0.3867753, -0.922174, -0.10289478, 2.7370682, -3.701753)

@@ -1,3 +1,31 @@
 [gd_scene format=3 uid="uid://mubkkev4itg6"]
 
+[ext_resource type="PackedScene" uid="uid://dl6xmfyam4tbg" path="res://Scenes/car.tscn" id="1_ebmjs"]
+[ext_resource type="Texture2D" uid="uid://c2nrftaf3uekj" path="res://Assets/Images/icon.svg" id="2_qxrlw"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wrm1d"]
+albedo_texture = ExtResource("2_qxrlw")
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_ebmjs"]
+material = SubResource("StandardMaterial3D_wrm1d")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qxrlw"]
+
 [node name="Game" type="Node3D" unique_id=1150273483]
+
+[node name="Car" parent="." unique_id=293859819 instance=ExtResource("1_ebmjs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 21.987661, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1878889067]
+transform = Transform3D(259.4331, 0, 0, 0, 1, 0, 0, 0, 654.6784, 0, 1.0540295, 0)
+mesh = SubResource("BoxMesh_ebmjs")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D" unique_id=743971524]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D/StaticBody3D" unique_id=261091293]
+shape = SubResource("BoxShape3D_qxrlw")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2061457276]
+transform = Transform3D(1, 0, 0, 0, 0.0065449765, 0.9999786, 0, -0.9999786, 0.0065449765, 0, 37.469833, 0)
