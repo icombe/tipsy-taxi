@@ -2,10 +2,12 @@ extends CanvasLayer
 
 signal back_requested
 signal options_quit_requested
+signal restart_requested
 
 @onready var fullscreen_toggle: TextureButton = $Root/Panel/VBoxContainer/HBoxContainer/Layout/RowFullscreen/Toggle
 @onready var sfx_slider: HSlider = $Root/Panel/VBoxContainer/HBoxContainer/Layout/RowSFX/HSlider
 @onready var music_slider: HSlider = $Root/Panel/VBoxContainer/HBoxContainer/Layout/RowMusic/HSlider
+@onready var restart_button: TextureButton = $Root/Panel/VBoxContainer/HBoxContainer/Layout/Buttons/RestartButton
 
 # ON state textures
 @export var on_normal: Texture2D
@@ -37,6 +39,9 @@ func _on_fullscreen_toggled(pressed: bool) -> void:
 	set_fullscreen(pressed)
 
 	_sync_fullscreen_toggle_to_window()
+
+func _on_restart_button_pressed() -> void:
+	emit_signal("restart_requested")
 
 func _sync_fullscreen_toggle_to_window() -> void:
 	var is_fs := _is_effectively_fullscreen()
@@ -86,3 +91,6 @@ func set_bus_volume_linear(bus_name: String, linear: float) -> void:
 
 func linear_to_db(linear: float) -> float:
 	return 20.0 * log(linear) / log(10.0) # log10(linear)
+
+func set_restart_visible(visible: bool) -> void:
+	restart_button.visible = visible

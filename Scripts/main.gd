@@ -21,11 +21,26 @@ func _ready() -> void:
 
 	options_menu.back_requested.connect(_on_options_back_requested)
 	options_menu.options_quit_requested.connect(_quit_from_options)
+	options_menu.restart_requested.connect(_on_restart_requested)
 	# Initial visibility
 	_set_state(AppState.TITLE)
 
 func _on_start_requested() -> void:
 	_set_state(AppState.PLAYING)
+
+func _on_restart_requested() -> void:
+	get_tree().paused = false
+	
+	_restart_game()
+	_set_state(AppState.PLAYING)
+
+func _restart_game() -> void:
+	if game_root:
+		game_root.queue_free()
+		
+	var new_game = preload("res://Scenes/game.tscn").instantiate()
+	add_child(new_game)
+	game_root = new_game
 
 func _open_options_from_title() -> void:
 	_set_state(AppState.OPTIONS_FROM_TITLE)
@@ -81,6 +96,7 @@ func _set_state(new_state: AppState) -> void:
 			options_menu.visible = true
 			background.visible = true
 			if game_root: game_root.visible = false
+			options_menu.set_restart_visible(false)
 
 		AppState.OPTIONS_FROM_GAME:
 			get_tree().paused = true
@@ -88,6 +104,7 @@ func _set_state(new_state: AppState) -> void:
 			options_menu.visible = true
 			background.visible = false
 			if game_root: game_root.visible = true
+			options_menu.set_restart_visible(true)
 
 	# OptionsMenu must still run while paused
 	options_menu.process_mode = Node.PROCESS_MODE_ALWAYS

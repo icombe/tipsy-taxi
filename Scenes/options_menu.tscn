@@ -18,6 +18,8 @@
 [ext_resource type="Texture2D" uid="uid://5w0l6jql6wcf" path="res://Assets/Images/OptionsMenu/BackLabelBright.png" id="13_a6r4q"]
 [ext_resource type="Texture2D" uid="uid://b6qp3t0swg10n" path="res://Assets/Images/OptionsMenu/SensitivityLabel.png" id="13_bopkt"]
 [ext_resource type="Texture2D" uid="uid://d0nem6dtr7pyg" path="res://Assets/Images/OptionsMenu/QuitLabelBright.png" id="15_838ek"]
+[ext_resource type="Texture2D" uid="uid://csh02ubcmp4ft" path="res://Assets/Images/OptionsMenu/RestartLabel.png" id="17_1dcvo"]
+[ext_resource type="Texture2D" uid="uid://cox32uqt0qaqg" path="res://Assets/Images/OptionsMenu/RestartLabelBright.png" id="18_xnjvu"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uyb61"]
 bg_color = Color(0.07058824, 0.5921569, 0.9607843, 1)
@@ -132,7 +134,7 @@ layout_mode = 2
 [node name="Layout" type="VBoxContainer" parent="Root/Panel/VBoxContainer/HBoxContainer" unique_id=398742354]
 custom_minimum_size = Vector2(960, 0)
 layout_mode = 2
-theme_override_constants/separation = 20
+theme_override_constants/separation = 45
 
 [node name="SpacerTop" type="Control" parent="Root/Panel/VBoxContainer/HBoxContainer/Layout" unique_id=21930991]
 custom_minimum_size = Vector2(0, 10)
@@ -182,6 +184,7 @@ step = 0.01
 value = 1.0
 
 [node name="RowSensitivity" type="HBoxContainer" parent="Root/Panel/VBoxContainer/HBoxContainer/Layout" unique_id=1733581279]
+visible = false
 layout_mode = 2
 theme_override_constants/separation = 16
 
@@ -223,16 +226,16 @@ toggle_mode = true
 
 [node name="Buttons" type="HBoxContainer" parent="Root/Panel/VBoxContainer/HBoxContainer/Layout" unique_id=1336189850]
 layout_mode = 2
-theme_override_constants/separation = 16
 
 [node name="BackButton" type="TextureButton" parent="Root/Panel/VBoxContainer/HBoxContainer/Layout/Buttons" unique_id=1237647822]
 layout_mode = 2
 texture_normal = ExtResource("7_syw6n")
 texture_hover = ExtResource("13_a6r4q")
 
-[node name="HSpacer" type="Control" parent="Root/Panel/VBoxContainer/HBoxContainer/Layout/Buttons" unique_id=1819165938]
-custom_minimum_size = Vector2(203.46, 0)
+[node name="RestartButton" type="TextureButton" parent="Root/Panel/VBoxContainer/HBoxContainer/Layout/Buttons" unique_id=193150203]
 layout_mode = 2
+texture_normal = ExtResource("17_1dcvo")
+texture_hover = ExtResource("18_xnjvu")
 
 [node name="QuitButton" type="TextureButton" parent="Root/Panel/VBoxContainer/HBoxContainer/Layout/Buttons" unique_id=1801996909]
 layout_mode = 2
@@ -249,4 +252,5 @@ layout_mode = 2
 
 [connection signal="toggled" from="Root/Panel/VBoxContainer/HBoxContainer/Layout/RowFullscreen/Toggle" to="." method="_on_fullscreen_toggled"]
 [connection signal="pressed" from="Root/Panel/VBoxContainer/HBoxContainer/Layout/Buttons/BackButton" to="." method="_on_back_button_pressed"]
+[connection signal="pressed" from="Root/Panel/VBoxContainer/HBoxContainer/Layout/Buttons/RestartButton" to="." method="_on_restart_button_pressed"]
 [connection signal="pressed" from="Root/Panel/VBoxContainer/HBoxContainer/Layout/Buttons/QuitButton" to="." method="_on_quit_button_pressed"]
