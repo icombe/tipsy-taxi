@@ -89,7 +89,7 @@ grow_vertical = 2
 color = Color(0, 0, 0, 0.55)
 
 [node name="Panel" type="Control" parent="Root" unique_id=252401049]
-custom_minimum_size = Vector2(1200, 720)
+custom_minimum_size = Vector2(1300, 720)
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -132,7 +132,7 @@ custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 
 [node name="Layout" type="VBoxContainer" parent="Root/Panel/VBoxContainer/HBoxContainer" unique_id=398742354]
-custom_minimum_size = Vector2(960, 0)
+custom_minimum_size = Vector2(1090, 0)
 layout_mode = 2
 theme_override_constants/separation = 45
 
@@ -216,7 +216,7 @@ texture = ExtResource("6_cvaji")
 stretch_mode = 2
 
 [node name="HBuffer" type="Control" parent="Root/Panel/VBoxContainer/HBoxContainer/Layout/RowFullscreen" unique_id=464882815]
-custom_minimum_size = Vector2(320, 0)
+custom_minimum_size = Vector2(480, 0)
 layout_mode = 2
 
 [node name="Toggle" type="TextureButton" parent="Root/Panel/VBoxContainer/HBoxContainer/Layout/RowFullscreen" unique_id=1187392625]
@@ -226,6 +226,7 @@ toggle_mode = true
 
 [node name="Buttons" type="HBoxContainer" parent="Root/Panel/VBoxContainer/HBoxContainer/Layout" unique_id=1336189850]
 layout_mode = 2
+theme_override_constants/separation = 16
 
 [node name="BackButton" type="TextureButton" parent="Root/Panel/VBoxContainer/HBoxContainer/Layout/Buttons" unique_id=1237647822]
 layout_mode = 2
