@@ -15,5 +15,6 @@ visible = true
 visible = false
 
 [node name="Game" parent="." unique_id=1150273483 instance=ExtResource("5_kry3j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.004531145, 0, 0)
 
 [node name="MusicManager" type="AudioStreamPlayer2D" parent="." unique_id=9712394]
