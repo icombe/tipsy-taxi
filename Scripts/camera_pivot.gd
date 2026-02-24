@@ -5,7 +5,7 @@ var direction = Vector3.FORWARD
 @export_range (1,10,0.1) var smooth_speed: float = 2.5 
 
 func _physics_process(delta: float) -> void:
-	# use below if we want camera to look backward when reversing
+	 #use below if we want camera to look backward when reversing
 	#var current_velocity = get_parent().get_linear_velocity()
 	#current_velocity.y = 0
 	#if current_velocity.length_squared() > 1:

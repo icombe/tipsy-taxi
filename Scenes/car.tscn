@@ -106,4 +106,4 @@ mesh = SubResource("CylinderMesh_3dryh")
 script = ExtResource("2_1sfmx")
 
 [node name="Camera3D" type="Camera3D" parent="CameraPivot" unique_id=941457565]
-transform = Transform3D(-1, 5.113862e-08, -7.090545e-08, 1.9734225e-08, 0.922174, 0.3867753, 8.516632e-08, 0.3867753, -0.922174, -0.10289478, 2.7370682, -3.701753)
+transform = Transform3D(-1, 5.113862e-08, -7.090546e-08, 1.3719637e-08, 0.8928139, 0.45042568, 8.6339526e-08, 0.45042568, -0.8928139, -0.10289478, 3.4054143, -4.8189297)
