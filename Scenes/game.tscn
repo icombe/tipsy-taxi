@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://mubkkev4itg6"]
 
 [ext_resource type="PackedScene" uid="uid://dl6xmfyam4tbg" path="res://Scenes/car.tscn" id="1_ebmjs"]
+[ext_resource type="Script" uid="uid://b6nooga7bg8tu" path="res://Scripts/impairment_hud.gd" id="1_wrm1d"]
 [ext_resource type="Texture2D" uid="uid://c2nrftaf3uekj" path="res://Assets/Images/icon.svg" id="2_qxrlw"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wrm1d"]
@@ -29,6 +30,35 @@ _data = {
 point_count = 8
 
 [node name="Game" type="Node3D" unique_id=1150273483]
+
+[node name="ImpairmentHUD" type="CanvasLayer" parent="." unique_id=2041708153]
+script = ExtResource("1_wrm1d")
+bar_path = NodePath("MeterBar")
+value_label_path = NodePath("MeterBar/MeterValue")
+
+[node name="MeterBar" type="ProgressBar" parent="ImpairmentHUD" unique_id=302174449]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 68.0
+offset_top = 47.0
+offset_right = -1768.0
+offset_bottom = -45.0
+grow_horizontal = 2
+grow_vertical = 2
+show_percentage = false
+
+[node name="MeterValue" type="Label" parent="ImpairmentHUD/MeterBar" unique_id=339316231]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 13.0
+offset_top = 16.0
+offset_right = -11.0
+offset_bottom = -922.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="Car" parent="." unique_id=293859819 instance=ExtResource("1_ebmjs")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 21.987661, 0)

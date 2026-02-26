@@ -6,10 +6,14 @@ enum AppState { TITLE, PLAYING, OPTIONS_FROM_TITLE, OPTIONS_FROM_GAME }
 @onready var options_menu: CanvasLayer = $OptionsMenu
 @onready var game_root: Node3D = $Game
 @onready var background: TextureRect = $OptionsMenu/Background
+@onready var impairment_hud: CanvasLayer = $Game/ImpairmentHUD
 
 var state: AppState = AppState.TITLE
 
 func _ready() -> void:
+	# Pause the game initially
+	get_tree().paused = false
+
 	# Listen to global hotkeys
 	GlobalActions.toggle_options_requested.connect(_on_toggle_options_requested)
 	GlobalActions.quit_requested.connect(func(): get_tree().quit())
@@ -41,6 +45,7 @@ func _restart_game() -> void:
 	var new_game = preload("res://Scenes/game.tscn").instantiate()
 	add_child(new_game)
 	game_root = new_game
+	_set_impairment_hud_visible(state == AppState.PLAYING)
 
 func _open_options_from_title() -> void:
 	_set_state(AppState.OPTIONS_FROM_TITLE)
@@ -106,5 +111,14 @@ func _set_state(new_state: AppState) -> void:
 			if game_root: game_root.visible = true
 			options_menu.set_restart_visible(true)
 
+	_set_impairment_hud_visible(state == AppState.PLAYING)
+
 	# OptionsMenu must still run while paused
 	options_menu.process_mode = Node.PROCESS_MODE_ALWAYS
+
+func _set_impairment_hud_visible(is_visible: bool) -> void:
+	if not game_root:
+		return
+
+	if impairment_hud:
+		impairment_hud.visible = is_visible
