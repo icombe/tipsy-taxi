@@ -8,6 +8,11 @@ func _physics_process(delta: float) -> void:
 	var acceleration = Input.get_axis("back", "forward")
 	var rpm : float = 0.0
 	
+	# Test for score
+	if Input.is_action_just_pressed("ui_accept"):
+		ScoreManager.add_delivery()
+		print("Score is now: ", ScoreManager.score)
+	
 	if acceleration != -1.0:
 		rpm = $BackLeftWheel.get_rpm()
 		$BackLeftWheel.engine_force = acceleration * max_torque * (1 - rpm/max_rpm) 

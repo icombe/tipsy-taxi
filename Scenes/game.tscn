@@ -1,8 +1,9 @@
 [gd_scene format=3 uid="uid://mubkkev4itg6"]
 
 [ext_resource type="PackedScene" uid="uid://dl6xmfyam4tbg" path="res://Scenes/car.tscn" id="1_ebmjs"]
-[ext_resource type="Script" uid="uid://b6nooga7bg8tu" path="res://Scripts/impairment_hud.gd" id="1_wrm1d"]
+[ext_resource type="Script" path="res://Scripts/impairment_hud.gd" id="1_wrm1d"]
 [ext_resource type="Texture2D" uid="uid://c2nrftaf3uekj" path="res://Assets/Images/icon.svg" id="2_qxrlw"]
+[ext_resource type="Script" uid="uid://bquihmav16ja" path="res://Scenes/score_ui.gd" id="4_3dryh"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wrm1d"]
 albedo_texture = ExtResource("2_qxrlw")
@@ -665,3 +666,11 @@ path_local = false
 path_continuous_u = true
 path_u_distance = 1.0
 path_joined = false
+
+[node name="ScoreUI" type="CanvasLayer" parent="." unique_id=294555392]
+script = ExtResource("4_3dryh")
+
+[node name="ScoreLabel" type="Label" parent="ScoreUI" unique_id=785735161]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "Score: 0"
