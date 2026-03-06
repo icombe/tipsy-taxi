@@ -8,10 +8,19 @@ func _physics_process(delta: float) -> void:
 	var acceleration = Input.get_axis("back", "forward")
 	var rpm : float = 0.0
 	
-	# Test for score
+	# If testing for score use return
 	if Input.is_action_just_pressed("ui_accept"):
 		ScoreManager.add_delivery()
 		print("Score is now: ", ScoreManager.score)
+		
+	# If testing for timer use 
+	if Input.is_action_just_pressed("start_timer_test"):
+		print("T pressed")
+		DeliveryTimer.start_timer(30)
+		
+	if Input.is_action_just_pressed("stop_timer_test"):
+		print("Y pressed")
+		DeliveryTimer.stop_timer()
 	
 	if acceleration != -1.0:
 		rpm = $BackLeftWheel.get_rpm()
