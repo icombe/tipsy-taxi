@@ -23,12 +23,13 @@ material = SubResource("StandardMaterial3D_wrm1d")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_wrm1d"]
 
-[sub_resource type="Curve3D" id="Curve3D_qxrlw"]
+[sub_resource type="Curve3D" id="Curve3D_3dryh"]
 _data = {
-"points": PackedVector3Array(0, 0, 0, 0, 2, 0, -98.964, 2, 30.084, 9.841, 2, -2.208, -9.841187, -11.152524, 2.20813, -83.45938, -1.0070772, -54.23828, -14.73, 2, 4.844, 14.7296295, -6.078861, -4.844269, -101.98892, 0, -139.16992, -17.516, 2, 5.788, 17.515747, -3.9062233, -5.787964, -26, -5, -139, -16.121704, -0.33778572, -0.76119995, 16.121704, 0.33778572, 0.76119995, 6.697548, 0, -143.78906, -18.194122, -16.371601, 0.5996094, 18.194, 2, -0.6, 14, -2, -100, -3.535, 2, 0.002, 3.5352478, -3.6793137, -0.002380371, 59.871986, -4, -106.65582, 0, 2, 0, 0, 0, 0, 81.597, 2, -126.402),
-"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -194.148, 0, -110.95, -24.38, 0, 19.926, 24.379562, -6.1714478, -19.926224, -156.415, 0, -181.828, -21.92543, -1.184021, 0.62945557, 21.925, 0, -0.629, -98.852, 0, -212.042, 0, 0, 0, 0, 0, 0, -8.934, 0, -212.247),
+"tilts": PackedFloat32Array(0, 0, 0, 0)
 }
-point_count = 8
+point_count = 4
+up_vector_enabled = false
 
 [node name="Game" type="Node3D" unique_id=1150273483]
 
@@ -439,6 +440,7 @@ mesh = SubResource("BoxMesh_wrm1d")
 shape = SubResource("BoxShape3D_3dryh")
 
 [node name="Roads" type="Node3D" parent="." unique_id=500021030]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.78541183, 0, 0)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Roads" unique_id=1049660078]
 transform = Transform3D(19.30965, 0.05163876, 0, -0.99845856, 0.99866575, 0, 0, 0, 27.200499, 22.145418, 7.139817, 4.9733543)
@@ -648,17 +650,17 @@ mesh = SubResource("BoxMesh_qxrlw")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Roads/MeshInstance3D7/StaticBody3D" unique_id=1031734419]
 shape = SubResource("BoxShape3D_wrm1d")
 
-[node name="Path3D" type="Path3D" parent="." unique_id=2066775695]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90, 11, -158)
-curve = SubResource("Curve3D_qxrlw")
+[node name="Path3D" type="Path3D" parent="Roads" unique_id=1512367969]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+curve = SubResource("Curve3D_3dryh")
 
-[node name="CSGPolygon3D" type="CSGPolygon3D" parent="Path3D" unique_id=702813350]
-transform = Transform3D(-0.99985105, -0.017260378, 0, 0.017260378, -0.99985105, 0, 0, 0, 1, -97, 0, 0)
-polygon = PackedVector2Array(-10, 0, -10, 1, 1, 1, 1, 0)
+[node name="CSGPolygon3D" type="CSGPolygon3D" parent="Roads/Path3D" unique_id=1901178300]
+use_collision = true
+polygon = PackedVector2Array(0, 0, 0, 2, 12, 2, 12, 0)
 mode = 2
 path_node = NodePath("..")
 path_interval_type = 0
-path_interval = 0.1
+path_interval = 0.19
 path_simplify_angle = 0.0
 path_rotation = 2
 path_rotation_accurate = false
@@ -674,3 +676,38 @@ script = ExtResource("4_3dryh")
 offset_right = 40.0
 offset_bottom = 23.0
 text = "Score: 0"
+
+[node name="SpawnZones" type="Node3D" parent="." unique_id=267868316]
+
+[node name="Marker3D" type="Marker3D" parent="SpawnZones" unique_id=1569418298]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -53.04, 2, 117.83129)
+
+[node name="Marker3D2" type="Marker3D" parent="SpawnZones" unique_id=1501426826]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -104.27374, 2, 229.71393)
+
+[node name="Marker3D3" type="Marker3D" parent="SpawnZones" unique_id=1199321580]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 89.82597, 2, 114.24167)
+
+[node name="Marker3D4" type="Marker3D" parent="SpawnZones" unique_id=770710637]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.113861084, 2, 277.0574)
+
+[node name="Marker3D5" type="Marker3D" parent="SpawnZones" unique_id=2083121586]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -173.26685, 2, 277.0574)
+
+[node name="Marker3D6" type="Marker3D" parent="SpawnZones" unique_id=417886881]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -104.20546, 2, 10.316818)
+
+[node name="Marker3D7" type="Marker3D" parent="SpawnZones" unique_id=85216984]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -193.57442, 2, -45.761307)
+
+[node name="Marker3D8" type="Marker3D" parent="SpawnZones" unique_id=688760748]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.856186, 2, -246.7347)
+
+[node name="Marker3D9" type="Marker3D" parent="SpawnZones" unique_id=2002216973]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 180.07469, 2, 29.98317)
+
+[node name="Marker3D10" type="Marker3D" parent="SpawnZones" unique_id=1642253041]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 86.8672, 2, -48.555084)
+
+[node name="Marker3D11" type="Marker3D" parent="SpawnZones" unique_id=114374105]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.741043, 2, -64.959045)
