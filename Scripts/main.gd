@@ -6,7 +6,6 @@ enum AppState { TITLE, PLAYING, OPTIONS_FROM_TITLE, OPTIONS_FROM_GAME }
 @onready var options_menu: CanvasLayer = $OptionsMenu
 @onready var game_root: Node3D = $Game
 @onready var background: TextureRect = $OptionsMenu/Background
-@onready var impairment_hud: CanvasLayer = $Game/ImpairmentHUD
 
 var state: AppState = AppState.TITLE
 
@@ -30,6 +29,7 @@ func _ready() -> void:
 	_set_state(AppState.TITLE)
 
 func _on_start_requested() -> void:
+	GlobalActions.reset_impairment()
 	_set_state(AppState.PLAYING)
 
 func _on_restart_requested() -> void:
@@ -45,6 +45,7 @@ func _restart_game() -> void:
 	var new_game = preload("res://Scenes/game.tscn").instantiate()
 	add_child(new_game)
 	game_root = new_game
+	GlobalActions.reset_impairment()
 	_set_impairment_hud_visible(state == AppState.PLAYING)
 
 func _open_options_from_title() -> void:
@@ -112,6 +113,7 @@ func _set_state(new_state: AppState) -> void:
 			options_menu.set_restart_visible(true)
 
 	_set_impairment_hud_visible(state == AppState.PLAYING)
+	GlobalActions.set_drink_enabled(state == AppState.PLAYING)
 
 	# OptionsMenu must still run while paused
 	options_menu.process_mode = Node.PROCESS_MODE_ALWAYS
@@ -120,5 +122,6 @@ func _set_impairment_hud_visible(is_visible: bool) -> void:
 	if not game_root:
 		return
 
+	var impairment_hud := game_root.get_node_or_null("ImpairmentHUD") as CanvasLayer
 	if impairment_hud:
 		impairment_hud.visible = is_visible

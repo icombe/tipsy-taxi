@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://mubkkev4itg6"]
 
 [ext_resource type="PackedScene" uid="uid://dl6xmfyam4tbg" path="res://Scenes/car.tscn" id="1_ebmjs"]
-[ext_resource type="Script" path="res://Scripts/impairment_hud.gd" id="1_wrm1d"]
+[ext_resource type="Script" uid="uid://b6nooga7bg8tu" path="res://Scripts/impairment_hud.gd" id="1_wrm1d"]
 [ext_resource type="Texture2D" uid="uid://c2nrftaf3uekj" path="res://Assets/Images/icon.svg" id="2_qxrlw"]
-[ext_resource type="Script" uid="uid://bquihmav16ja" path="res://Scenes/score_ui.gd" id="4_3dryh"]
+[ext_resource type="Script" uid="uid://bquihmav16ja" path="res://Scripts/score_ui.gd" id="4_3dryh"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wrm1d"]
 albedo_texture = ExtResource("2_qxrlw")
@@ -63,7 +63,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Car" parent="." unique_id=293859819 instance=ExtResource("1_ebmjs")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 21.987661, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12.899231, 0)
 
 [node name="Ground" type="MeshInstance3D" parent="." unique_id=1878889067]
 transform = Transform3D(518.5352, 0, 0, 0, 1, 0, 0, 0, 654.6784, 0, 1.0540295, 0)
