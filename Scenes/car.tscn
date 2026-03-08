@@ -23,7 +23,8 @@ bottom_radius = 0.4
 height = 0.25
 radial_segments = 12
 
-[node name="Car" type="VehicleBody3D" unique_id=293859819]
+[node name="Car" type="VehicleBody3D" unique_id=293859819 groups=["player_car"]]
+collision_mask = 15
 mass = 150.0
 gravity_scale = 2.0
 center_of_mass_mode = 1
@@ -106,4 +107,4 @@ mesh = SubResource("CylinderMesh_3dryh")
 script = ExtResource("2_1sfmx")
 
 [node name="Camera3D" type="Camera3D" parent="CameraPivot" unique_id=941457565]
-transform = Transform3D(-1, 5.113862e-08, -7.090546e-08, 1.3719637e-08, 0.8928139, 0.45042568, 8.6339526e-08, 0.45042568, -0.8928139, -0.10289478, 3.4054143, -4.8189297)
+transform = Transform3D(-1, 5.113862e-08, -7.090545e-08, 1.4859138e-08, 0.89868695, 0.43859076, 8.615073e-08, 0.43859076, -0.89868695, 0, 4.084, -5.387)

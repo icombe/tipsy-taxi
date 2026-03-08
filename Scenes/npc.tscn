@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://cp3d5r63wfaou"]
+
+[sub_resource type="PlaceholderMesh" id="PlaceholderMesh_b0k6i"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_b0k6i"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_acqhf"]
+
+[node name="NPC" type="Node3D" unique_id=1098403523 groups=["npcs"]]
+process_mode = 1
+
+[node name="VisualRoot" type="Node3D" parent="." unique_id=1262428454]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="VisualRoot" unique_id=1503146972]
+mesh = SubResource("PlaceholderMesh_b0k6i")
+
+[node name="Hitbox" type="Area3D" parent="." unique_id=371164632 groups=["npc_hitboxes"]]
+collision_layer = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hitbox" unique_id=2008348850]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_b0k6i")
+
+[node name="Body" type="RigidBody3D" parent="." unique_id=1538686578]
+collision_layer = 2
+collision_mask = 9
+freeze = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Body" unique_id=127093620]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_acqhf")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Body" unique_id=806433980]
+
+[node name="FadeTweenAnchor" type="Node" parent="." unique_id=675649598]
+
+[node name="RespawnTimer" type="Timer" parent="." unique_id=935926563]
+wait_time = 5.0
+one_shot = true
+
+[node name="DespawnTimer" type="Timer" parent="." unique_id=673345061]
+wait_time = 5.0
+one_shot = true

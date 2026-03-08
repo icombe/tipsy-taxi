@@ -1,15 +1,8 @@
 [gd_scene format=3 uid="uid://mubkkev4itg6"]
 
 [ext_resource type="PackedScene" uid="uid://dl6xmfyam4tbg" path="res://Scenes/car.tscn" id="1_ebmjs"]
-[ext_resource type="Script" uid="uid://b6nooga7bg8tu" path="res://Scripts/impairment_hud.gd" id="1_wrm1d"]
+[ext_resource type="PackedScene" uid="uid://dk4xotctmfubu" path="res://Scenes/hud.tscn" id="1_wrm1d"]
 [ext_resource type="Texture2D" uid="uid://c2nrftaf3uekj" path="res://Assets/Images/icon.svg" id="2_qxrlw"]
-[ext_resource type="Texture2D" uid="uid://ra4jciivn5gp" path="res://Assets/Images/HUD/ImpairmentBottle.png" id="3_wowpa"]
-[ext_resource type="Script" uid="uid://bquihmav16ja" path="res://Scripts/score_ui.gd" id="4_3dryh"]
-
-[sub_resource type="LabelSettings" id="LabelSettings_qxrlw"]
-font_size = 36
-outline_size = 8
-outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wrm1d"]
 albedo_texture = ExtResource("2_qxrlw")
@@ -38,77 +31,7 @@ point_count = 4
 
 [node name="Game" type="Node3D" unique_id=1150273483]
 
-[node name="HUD" type="CanvasLayer" parent="." unique_id=1513012562]
-
-[node name="ScoreControl" type="Control" parent="HUD" unique_id=809361696]
-layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-script = ExtResource("4_3dryh")
-
-[node name="ScoreLabel" type="Label" parent="HUD/ScoreControl" unique_id=785735161]
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = 872.0
-offset_top = 14.0
-offset_right = 1008.0
-offset_bottom = 64.0
-grow_horizontal = 2
-text = "Score: 0"
-label_settings = SubResource("LabelSettings_qxrlw")
-
-[node name="ImpairmentControl" type="Control" parent="HUD" unique_id=76361381]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-script = ExtResource("1_wrm1d")
-
-[node name="MeterBar" type="ProgressBar" parent="HUD/ImpairmentControl" unique_id=302174449]
-layout_mode = 1
-anchors_preset = -1
-anchor_right = 0.10700001
-anchor_bottom = 1.0
-offset_left = 81.0
-offset_top = 181.0
-offset_right = -75.44002
-offset_bottom = -49.0
-grow_vertical = 2
-fill_mode = 3
-show_percentage = false
-
-[node name="MeterValue" type="Label" parent="HUD/ImpairmentControl/MeterBar" unique_id=339316231]
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -56.75
-offset_top = -80.0
-offset_right = 56.75
-offset_bottom = -30.0
-grow_horizontal = 2
-label_settings = SubResource("LabelSettings_qxrlw")
-horizontal_alignment = 1
-
-[node name="ImpairmentBottle" type="TextureRect" parent="HUD/ImpairmentControl/MeterBar/MeterValue" unique_id=738475895]
-z_index = -2
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -108.75
-offset_top = -111.0
-offset_right = 1313.75
-offset_bottom = 863.0
-grow_horizontal = 2
-grow_vertical = 2
-scale = Vector2(0.225, 0.225)
-texture = ExtResource("3_wowpa")
+[node name="HUD" parent="." unique_id=345740194 instance=ExtResource("1_wrm1d")]
 
 [node name="Car" parent="." unique_id=293859819 instance=ExtResource("1_ebmjs")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12.899231, 0)
@@ -118,6 +41,8 @@ transform = Transform3D(518.5352, 0, 0, 0, 1, 0, 0, 0, 654.6784, 0, 1.0540295, 0
 mesh = SubResource("BoxMesh_ebmjs")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Ground" unique_id=743971524]
+collision_layer = 8
+collision_mask = 7
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Ground/StaticBody3D" unique_id=261091293]
 shape = SubResource("BoxShape3D_qxrlw")
@@ -655,7 +580,7 @@ mesh = SubResource("BoxMesh_qxrlw")
 shape = SubResource("BoxShape3D_wrm1d")
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="Roads" unique_id=2130670217]
-transform = Transform3D(14.561685, 0, 0, 0, 1, 0, 0, 0, 19.78351, -0.07556224, 10.633534, 4.0739865)
+transform = Transform3D(14.561685, 0, 0, 0, 1, 0, 0, 0, 20.758509, -0.07556224, 10.633534, 4.0739865)
 mesh = SubResource("BoxMesh_qxrlw")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Roads/MeshInstance3D2" unique_id=1140145705]
@@ -664,7 +589,7 @@ mesh = SubResource("BoxMesh_qxrlw")
 shape = SubResource("BoxShape3D_wrm1d")
 
 [node name="MeshInstance3D3" type="MeshInstance3D" parent="Roads" unique_id=677235092]
-transform = Transform3D(14.561685, 0, 0, 0, 0.92851824, -10.099186, 0, 0.37128678, 25.256157, 0, 5.5818443, 26.603489)
+transform = Transform3D(14.561685, 0, 0, 0, 0.92851824, -10.099186, 0, 0.37128678, 25.256157, 0, 5.7279444, 26.603489)
 mesh = SubResource("BoxMesh_qxrlw")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Roads/MeshInstance3D3" unique_id=337196990]
@@ -673,7 +598,7 @@ mesh = SubResource("BoxMesh_qxrlw")
 shape = SubResource("BoxShape3D_wrm1d")
 
 [node name="MeshInstance3D4" type="MeshInstance3D" parent="Roads" unique_id=8207948]
-transform = Transform3D(14.561685, 0, 0, 0, 0.9270596, 10.197849, 0, -0.37491402, 25.216482, 0, 5.6581697, -18.54321)
+transform = Transform3D(14.561685, 0, 0, 0, 0.9270596, 10.197849, 0, -0.37491402, 25.216482, 0, 5.6291437, -18.54321)
 mesh = SubResource("BoxMesh_qxrlw")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Roads/MeshInstance3D4" unique_id=1623032953]
