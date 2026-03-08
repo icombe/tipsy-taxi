@@ -5,6 +5,11 @@
 [ext_resource type="Texture2D" uid="uid://c2nrftaf3uekj" path="res://Assets/Images/icon.svg" id="2_qxrlw"]
 [ext_resource type="Script" uid="uid://bquihmav16ja" path="res://Scripts/score_ui.gd" id="4_3dryh"]
 
+[sub_resource type="LabelSettings" id="LabelSettings_qxrlw"]
+font_size = 36
+outline_size = 8
+outline_color = Color(0, 0, 0, 1)
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wrm1d"]
 albedo_texture = ExtResource("2_qxrlw")
 uv1_triplanar = true
@@ -33,34 +38,61 @@ up_vector_enabled = false
 
 [node name="Game" type="Node3D" unique_id=1150273483]
 
-[node name="ImpairmentHUD" type="CanvasLayer" parent="." unique_id=2041708153]
-script = ExtResource("1_wrm1d")
-bar_path = NodePath("MeterBar")
-value_label_path = NodePath("MeterBar/MeterValue")
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1513012562]
 
-[node name="MeterBar" type="ProgressBar" parent="ImpairmentHUD" unique_id=302174449]
+[node name="ScoreControl" type="Control" parent="HUD" unique_id=809361696]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("4_3dryh")
+
+[node name="ScoreLabel" type="Label" parent="HUD/ScoreControl" unique_id=785735161]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 872.0
+offset_top = 14.0
+offset_right = 1008.0
+offset_bottom = 64.0
+grow_horizontal = 2
+text = "Score: 0"
+label_settings = SubResource("LabelSettings_qxrlw")
+
+[node name="ImpairmentControl" type="Control" parent="HUD" unique_id=76361381]
+layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 68.0
-offset_top = 47.0
-offset_right = -1768.0
-offset_bottom = -45.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_wrm1d")
+
+[node name="MeterBar" type="ProgressBar" parent="HUD/ImpairmentControl" unique_id=302174449]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.10700001
+anchor_bottom = 1.0
+offset_left = 81.0
+offset_top = 117.0
+offset_right = -75.44002
+offset_bottom = -113.0
+grow_vertical = 2
+fill_mode = 3
 show_percentage = false
 
-[node name="MeterValue" type="Label" parent="ImpairmentHUD/MeterBar" unique_id=339316231]
+[node name="MeterValue" type="Label" parent="HUD/ImpairmentControl/MeterBar" unique_id=339316231]
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 13.0
-offset_top = 16.0
-offset_right = -11.0
-offset_bottom = -922.0
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -56.75
+offset_right = 56.75
+offset_bottom = 50.0
 grow_horizontal = 2
-grow_vertical = 2
+label_settings = SubResource("LabelSettings_qxrlw")
+horizontal_alignment = 1
 
 [node name="Car" parent="." unique_id=293859819 instance=ExtResource("1_ebmjs")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12.899231, 0)
@@ -668,14 +700,6 @@ path_local = false
 path_continuous_u = true
 path_u_distance = 1.0
 path_joined = false
-
-[node name="ScoreUI" type="CanvasLayer" parent="." unique_id=294555392]
-script = ExtResource("4_3dryh")
-
-[node name="ScoreLabel" type="Label" parent="ScoreUI" unique_id=785735161]
-offset_right = 40.0
-offset_bottom = 23.0
-text = "Score: 0"
 
 [node name="SpawnZones" type="Node3D" parent="." unique_id=267868316]
 

@@ -29,6 +29,7 @@ func _unhandled_input(event):
 	if event.is_action_pressed("ui_cancel"):
 		emit_signal("toggle_options_requested")
 
+func _input(event):
 	if _drink_enabled and event.is_action_pressed("drink"):
 		add_impairment(drink_amount_percent)
 

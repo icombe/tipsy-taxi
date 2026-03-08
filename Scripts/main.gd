@@ -30,6 +30,7 @@ func _ready() -> void:
 
 func _on_start_requested() -> void:
 	GlobalActions.reset_impairment()
+	ScoreManager.reset_score()
 	_set_state(AppState.PLAYING)
 
 func _on_restart_requested() -> void:
@@ -46,7 +47,8 @@ func _restart_game() -> void:
 	add_child(new_game)
 	game_root = new_game
 	GlobalActions.reset_impairment()
-	_set_impairment_hud_visible(state == AppState.PLAYING)
+	ScoreManager.reset_score()
+	_set_game_hud_visible(state == AppState.PLAYING)
 
 func _open_options_from_title() -> void:
 	_set_state(AppState.OPTIONS_FROM_TITLE)
@@ -112,16 +114,16 @@ func _set_state(new_state: AppState) -> void:
 			if game_root: game_root.visible = true
 			options_menu.set_restart_visible(true)
 
-	_set_impairment_hud_visible(state == AppState.PLAYING)
+	_set_game_hud_visible(state == AppState.PLAYING)
 	GlobalActions.set_drink_enabled(state == AppState.PLAYING)
 
 	# OptionsMenu must still run while paused
 	options_menu.process_mode = Node.PROCESS_MODE_ALWAYS
 
-func _set_impairment_hud_visible(is_visible: bool) -> void:
+func _set_game_hud_visible(is_visible: bool) -> void:
 	if not game_root:
 		return
 
-	var impairment_hud := game_root.get_node_or_null("ImpairmentHUD") as CanvasLayer
-	if impairment_hud:
-		impairment_hud.visible = is_visible
+	var hud := game_root.get_node_or_null("HUD") as CanvasLayer
+	if hud:
+		hud.visible = is_visible

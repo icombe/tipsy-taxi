@@ -1,10 +1,7 @@
-extends CanvasLayer
+extends Control
 
-@export var bar_path: NodePath
-@export var value_label_path: NodePath
-
-@onready var _bar: ProgressBar = get_node_or_null(bar_path)
-@onready var _value_label: Label = get_node_or_null(value_label_path)
+@onready var _bar: ProgressBar = $MeterBar
+@onready var _value_label: Label = $MeterBar/MeterValue
 
 func _ready() -> void:
 	if _bar:

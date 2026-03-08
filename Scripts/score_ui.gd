@@ -1,4 +1,4 @@
-extends CanvasLayer
+extends Control
 
 @onready var score_label = $ScoreLabel
 
