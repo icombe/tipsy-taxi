@@ -92,5 +92,5 @@ func set_bus_volume_linear(bus_name: String, linear: float) -> void:
 func linear_to_db(linear: float) -> float:
 	return 20.0 * log(linear) / log(10.0) # log10(linear)
 
-func set_restart_visible(visible: bool) -> void:
-	restart_button.visible = visible
+func set_restart_visible(option: bool) -> void:
+	restart_button.visible = option

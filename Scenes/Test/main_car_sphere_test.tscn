@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://bfump5n7b5io7"]
+
+[ext_resource type="Script" uid="uid://dhd7dhssvxp2y" path="res://Scripts/main.gd" id="1_main"]
+[ext_resource type="PackedScene" uid="uid://bmoueionbcl0m" path="res://Scenes/car_sphere.tscn" id="2_nyy2a"]
+[ext_resource type="PackedScene" uid="uid://bbfxoiwswjw3f" path="res://Scenes/GUI/title_screen.tscn" id="2_title"]
+[ext_resource type="PackedScene" uid="uid://8mlsgks2h34p" path="res://Scenes/GUI/options_menu.tscn" id="3_options"]
+[ext_resource type="PackedScene" uid="uid://dk4xotctmfubu" path="res://Scenes/GUI/hud.tscn" id="3_uprxs"]
+[ext_resource type="Texture2D" uid="uid://c2nrftaf3uekj" path="res://Assets/Images/icon.svg" id="4_81dn1"]
+[ext_resource type="PackedScene" uid="uid://dr5ninkofpheh" path="res://Scenes/Test/game_car_sphere_test.tscn" id="4_game"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ground"]
+albedo_texture = ExtResource("4_81dn1")
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_ground"]
+material = SubResource("StandardMaterial3D_ground")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ground"]
+
+[sub_resource type="PackedScene" id="PackedScene_op8t0"]
+_bundled = {
+"conn_count": 0,
+"conns": PackedInt32Array(),
+"editable_instances": [],
+"id_paths": [PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array()],
+"names": PackedStringArray("Game", "Node3D", "CarSphere", "transform", "HUD", "Ground", "MeshInstance3D", "transform", "mesh", "StaticBody3D", "StaticBody3D", "collision_layer", "collision_mask", "CollisionShape3D", "CollisionShape3D", "shape", "Sun", "DirectionalLight3D", "transform"),
+"node_count": 7,
+"node_ids": PackedInt32Array(0, 0, 0, 0, 0, 0, 0),
+"node_paths": [NodePath("."), NodePath("."), NodePath("."), NodePath("./Ground"), NodePath("./Ground/StaticBody3D"), NodePath(".")],
+"nodes": PackedInt32Array(-1, -1, 1, 0, -1, 0, 0, 1073741824, 0, 2147483647, 2, 0, 1, 3, 1, 0, 1073741825, 0, 2147483647, 4, 2, 0, 0, 1073741826, 0, 6, 5, -1, 2, 7, 3, 8, 4, 0, 1073741827, 0, 10, 9, -1, 2, 11, 5, 12, 6, 0, 1073741828, 0, 14, 13, -1, 1, 15, 7, 0, 1073741829, 0, 17, 16, -1, 1, 18, 8, 0),
+"variants": [ExtResource("2_nyy2a"), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8, 0), ExtResource("3_uprxs"), Transform3D(220, 0, 0, 0, 1, 0, 0, 0, 220, 0, 0.5, 0), SubResource("BoxMesh_ground"), 8, 7, SubResource("BoxShape3D_ground"), Transform3D(1, 0, 0, 0, 0.0065449765, 0.9999786, 0, -0.9999786, 0.0065449765, 0, 37.469833, 0)],
+"version": 3
+}
+
+[node name="Main" type="Node" unique_id=1860808894]
+script = ExtResource("1_main")
+game_scene = SubResource("PackedScene_op8t0")
+
+[node name="TitleScreen" parent="." unique_id=1889288943 instance=ExtResource("2_title")]
+visible = true
+
+[node name="OptionsMenu" parent="." unique_id=2050746840 instance=ExtResource("3_options")]
+visible = false
+
+[node name="Game" parent="." unique_id=829081029 instance=ExtResource("4_game")]
+
+[node name="MusicManager" type="AudioStreamPlayer2D" parent="." unique_id=1726655307]

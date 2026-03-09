@@ -48,5 +48,3 @@ one_shot = true
 [node name="DespawnTimer" type="Timer" parent="." unique_id=673345061]
 wait_time = 5.0
 one_shot = true
-
-[editable path="VisualRoot/Root Scene"]

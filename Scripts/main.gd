@@ -2,6 +2,8 @@ extends Node
 
 enum AppState { TITLE, PLAYING, OPTIONS_FROM_TITLE, OPTIONS_FROM_GAME }
 
+@export var game_scene: PackedScene = preload("res://Scenes/game.tscn")
+
 @onready var title_screen: CanvasLayer = $TitleScreen
 @onready var options_menu: CanvasLayer = $OptionsMenu
 @onready var game_root: Node3D = $Game
@@ -42,8 +44,12 @@ func _on_restart_requested() -> void:
 func _restart_game() -> void:
 	if game_root:
 		game_root.queue_free()
-		
-	var new_game = preload("res://Scenes/game.tscn").instantiate()
+
+	if game_scene == null:
+		push_warning("Main: game_scene is not assigned.")
+		return
+
+	var new_game = game_scene.instantiate()
 	add_child(new_game)
 	game_root = new_game
 	GlobalActions.reset_impairment()

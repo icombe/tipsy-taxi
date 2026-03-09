@@ -67,7 +67,7 @@ func _hook_slider(s: Slider) -> void:
 	if not s.gui_input.is_connected(_on_slider_gui_input):
 		s.gui_input.connect(_on_slider_gui_input.bind(s))
 
-func _on_slider_gui_input(event: InputEvent, s: Slider) -> void:
+func _on_slider_gui_input(event: InputEvent, _s: Slider) -> void:
 	# Only play on release if the slider was actually interacted with.
 	if event is InputEventMouseButton:
 		var mb := event as InputEventMouseButton

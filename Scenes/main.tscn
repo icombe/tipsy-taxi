@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://ui1ouw5q4bux"]
 
 [ext_resource type="Script" uid="uid://dhd7dhssvxp2y" path="res://Scripts/main.gd" id="1_kry3j"]
-[ext_resource type="PackedScene" uid="uid://bbfxoiwswjw3f" path="res://Scenes/title_screen.tscn" id="2_jjvhh"]
+[ext_resource type="PackedScene" uid="uid://bbfxoiwswjw3f" path="res://Scenes/GUI/title_screen.tscn" id="2_jjvhh"]
 [ext_resource type="PackedScene" uid="uid://mubkkev4itg6" path="res://Scenes/game.tscn" id="5_kry3j"]
-[ext_resource type="PackedScene" uid="uid://8mlsgks2h34p" path="res://Scenes/options_menu.tscn" id="10_hptm8"]
+[ext_resource type="PackedScene" uid="uid://8mlsgks2h34p" path="res://Scenes/GUI/options_menu.tscn" id="10_hptm8"]
 
 [node name="Main" type="Node" unique_id=519290397]
 script = ExtResource("1_kry3j")
