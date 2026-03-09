@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dr5ninkofpheh"]
 
-[ext_resource type="PackedScene" uid="uid://bmoueionbcl0m" path="res://Scenes/car_sphere.tscn" id="1_car"]
+[ext_resource type="PackedScene" uid="uid://bmoueionbcl0m" path="res://Scenes/Car/car_sphere.tscn" id="1_car"]
 [ext_resource type="PackedScene" uid="uid://dk4xotctmfubu" path="res://Scenes/GUI/hud.tscn" id="2_hud"]
 [ext_resource type="Texture2D" uid="uid://c2nrftaf3uekj" path="res://Assets/Images/icon.svg" id="3_tex"]
 

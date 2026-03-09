@@ -1,6 +1,6 @@
 extends Node
 
-@export var npc_scene: PackedScene = preload("res://Scenes/npc.tscn")
+@export var npc_scene: PackedScene = preload("res://Scenes/NPC/npc.tscn")
 @export var delivery_time_seconds: float = 60.0
 @export var post_dropoff_cooldown_seconds: float = 10.0
 

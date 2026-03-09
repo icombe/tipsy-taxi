@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bfump5n7b5io7"]
 
 [ext_resource type="Script" uid="uid://dhd7dhssvxp2y" path="res://Scripts/main.gd" id="1_main"]
-[ext_resource type="PackedScene" uid="uid://bmoueionbcl0m" path="res://Scenes/car_sphere.tscn" id="2_nyy2a"]
+[ext_resource type="PackedScene" uid="uid://bmoueionbcl0m" path="res://Scenes/Car/car_sphere.tscn" id="2_nyy2a"]
 [ext_resource type="PackedScene" uid="uid://bbfxoiwswjw3f" path="res://Scenes/GUI/title_screen.tscn" id="2_title"]
 [ext_resource type="PackedScene" uid="uid://8mlsgks2h34p" path="res://Scenes/GUI/options_menu.tscn" id="3_options"]
 [ext_resource type="PackedScene" uid="uid://dk4xotctmfubu" path="res://Scenes/GUI/hud.tscn" id="3_uprxs"]

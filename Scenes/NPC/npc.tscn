@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cp3d5r63wfaou"]
 
 [ext_resource type="PackedScene" uid="uid://c5p2qblxujdir" path="res://Assets/Models/Man.glb" id="1_acqhf"]
-[ext_resource type="Script" uid="uid://c0xflabhcuebh" path="res://Scripts/npc.gd" id="1_xxsvc"]
+[ext_resource type="Script" uid="uid://c0xflabhcuebh" path="res://Scripts/NPC/npc.gd" id="1_xxsvc"]
 
 [sub_resource type="PlaceholderMesh" id="PlaceholderMesh_b0k6i"]
 

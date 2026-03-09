@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://bmoueionbcl0m"]
 
 [ext_resource type="PackedScene" uid="uid://d3lvutvpd6pfw" path="res://Assets/Models/taxi.glb" id="1_eylar"]
-[ext_resource type="Script" uid="uid://op62t3ac1q72" path="res://Scripts/car_sphere.gd" id="1_lqq7m"]
-[ext_resource type="Script" uid="uid://dwptl6ugqpec0" path="res://Scripts/camera_pivot.gd" id="3_cam"]
+[ext_resource type="Script" uid="uid://op62t3ac1q72" path="res://Scripts/Car/car_sphere.gd" id="1_lqq7m"]
+[ext_resource type="Script" uid="uid://dwptl6ugqpec0" path="res://Scripts/Car/camera_pivot.gd" id="3_cam"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_lqq7m"]
 bounce = 0.05
@@ -12,20 +12,27 @@ radius = 1.0
 
 [node name="CarSphere" type="Node3D" unique_id=1820419133]
 script = ExtResource("1_lqq7m")
-acceleration = 75
-reverse_acceleration = 45
-brake_force = 125
-steering = 26.0
-steering_high_speed = 8.0
-turn_speed = 7
+acceleration = 75.0
+steering = 19.0
+steering_high_speed = 5.5
+turn_speed = 4.0
 turn_stop_limit = 0.35
-body_tilt = 28
-interpolation_speed = 7
-max_speed = 42.0
+max_speed = 1000.0
 max_reverse_speed = 16.0
 lateral_grip = 18.0
 rolling_resistance = 5.0
 downforce = 3.0
+drift_min_speed = 6.0
+drift_lateral_grip = 2.4
+drift_steer_multiplier = 1.25
+drift_turn_speed_multiplier = 1.45
+drift_yaw_torque = 65.0
+drift_coast_resistance = 0.25
+drift_drive_multiplier = 1.0
+drift_max_speed = 52.0
+handbrake_brake_force = 11.0
+drift_entry_rate = 2.8
+drift_exit_rate = 6.5
 
 [node name="Ball" type="RigidBody3D" parent="." unique_id=1042766579]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
@@ -48,7 +55,7 @@ target_position = Vector3(0, -3, 0)
 script = ExtResource("3_cam")
 
 [node name="CameraPivot#Camera3D" type="Camera3D" parent="." unique_id=786908626]
-transform = Transform3D(-1, 5.1138628e-08, -7.090546e-08, 3.119558e-08, 0.96640307, 0.2570316, 8.166748e-08, 0.2570316, -0.96640307, 0, 3.2860665, -7.205215)
+transform = Transform3D(-1, 5.113862e-08, -7.090545e-08, 1.3831137e-08, 0.89339495, 0.4492722, 8.632173e-08, 0.4492722, -0.89339495, 0, 4.02507, -6.0582833)
 current = true
 
 [editable path="taxi"]

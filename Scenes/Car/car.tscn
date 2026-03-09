@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dl6xmfyam4tbg"]
 
-[ext_resource type="Script" uid="uid://dq5pekp2in6v5" path="res://Scripts/car.gd" id="1_go66d"]
-[ext_resource type="Script" uid="uid://dwptl6ugqpec0" path="res://Scripts/camera_pivot.gd" id="2_1sfmx"]
+[ext_resource type="Script" uid="uid://dq5pekp2in6v5" path="res://Scripts/Car/car.gd" id="1_go66d"]
+[ext_resource type="Script" uid="uid://dwptl6ugqpec0" path="res://Scripts/Car/camera_pivot.gd" id="2_1sfmx"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_wrm1d"]
 size = Vector3(1.5, 0.5, 3)
