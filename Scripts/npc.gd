@@ -108,14 +108,6 @@ func hit_by_car(car_linear_velocity: Vector3) -> void:
 		_fade_tween.kill()
 		_fade_tween = null
 
-	if not _is_visual_reparented_to_body:
-		_visual_root.reparent(_body, true)
-		_is_visual_reparented_to_body = true
-
-	_set_body_physics_enabled(true)
-	_body.linear_velocity = Vector3.ZERO
-	_body.angular_velocity = Vector3.ZERO
-
 	var horizontal_velocity := car_linear_velocity
 	horizontal_velocity.y = 0.0
 	var impact_direction := horizontal_velocity.normalized()
@@ -124,11 +116,9 @@ func hit_by_car(car_linear_velocity: Vector3) -> void:
 
 	var impact_speed := maxf(horizontal_velocity.length(), 8.0)
 	var impulse := (impact_direction * impact_speed * ragdoll_impulse_scale) + Vector3.UP * ragdoll_upward_impulse
-	_body.apply_central_impulse(impulse)
-
-	# Add angular impulse so the body visibly ragdolls immediately on impact.
 	var torque_dir := Vector3(randf_range(-1.0, 1.0), randf_range(0.2, 1.0), randf_range(-1.0, 1.0)).normalized()
-	_body.apply_torque_impulse(torque_dir * ragdoll_torque_impulse_strength)
+
+	_start_rigidbody_ragdoll(impulse, torque_dir)
 
 	_despawn_timer.stop()
 	_despawn_timer.wait_time = ragdoll_hold_before_fade_seconds + ragdoll_fade_duration_seconds
@@ -179,6 +169,15 @@ func _respawn_to_home() -> void:
 	visible = true
 	_set_hitbox_active(true)
 	state = NpcState.IDLE
+
+func _start_rigidbody_ragdoll(impulse: Vector3, torque_dir: Vector3) -> void:
+	if not _is_visual_reparented_to_body:
+		_visual_root.reparent(_body, true)
+		_is_visual_reparented_to_body = true
+
+	_set_body_physics_enabled(true)
+	_body.apply_central_impulse(impulse)
+	_body.apply_torque_impulse(torque_dir * ragdoll_torque_impulse_strength)
 
 func _set_hitbox_active(is_active: bool) -> void:
 	_hitbox.set_deferred("monitoring", is_active)
