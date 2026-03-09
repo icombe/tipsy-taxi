@@ -9,9 +9,11 @@ size = Vector3(1.5, 0.5, 3)
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_ebmjs"]
 points = PackedVector3Array(-0.77380955, 0.29750717, -1.5235113, 0.7322902, -0.25, 1.396838, -0.77380955, 0.29750717, 1.5235113, 0.79746515, 0.29761904, -1.5235113, -0.7084808, -0.25, -1.396838, 0.7322902, -0.25, -1.396838, -0.7084808, -0.25, 1.396838, 0.79746515, 0.29761904, 1.5235113)
 
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_wrm1d"]
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_go66d"]
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_go66d"]
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_1sfmx"]
+radius = 0.7597656
+height = 3.3343506
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wrm1d"]
 albedo_color = Color(0.19255581, 0.19255564, 0.19255567, 1)
@@ -38,12 +40,12 @@ mesh = SubResource("BoxMesh_wrm1d")
 shape = SubResource("ConvexPolygonShape3D_ebmjs")
 
 [node name="RollCage" type="MeshInstance3D" parent="." unique_id=382408693]
-transform = Transform3D(1.8550842, 0, 0, 0, -0.02069413, 1.4384922, 0, -1.54983, -0.019207489, 0, 0.38181067, 0)
-mesh = SubResource("CapsuleMesh_wrm1d")
+transform = Transform3D(1.8550842, 0, 0, 0, -0.022158854, 1.4398516, 0, -1.6595265, -0.019225642, 0, 0.6880038, 0.087262034)
+mesh = SubResource("CapsuleMesh_go66d")
 
 [node name="RollCageCollision" type="CollisionShape3D" parent="." unique_id=854891241]
-transform = Transform3D(1.8550842, 0, 0, 0, -0.02069413, 1.4384922, 0, -1.54983, -0.019207489, 0, 0.38181067, 0)
-shape = SubResource("CapsuleShape3D_go66d")
+transform = Transform3D(1, 0, 0, 0, -4.3711385e-08, -0.99999994, 0, 0.99999994, -4.3711385e-08, 0, 0.644902, 0.051409964)
+shape = SubResource("CapsuleShape3D_1sfmx")
 
 [node name="FrontLeftWheel" type="VehicleWheel3D" parent="." unique_id=1839603767]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.94514954, -0.13014936, 1.3079873)

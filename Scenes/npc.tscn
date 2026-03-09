@@ -1,36 +1,43 @@
 [gd_scene format=3 uid="uid://cp3d5r63wfaou"]
 
+[ext_resource type="PackedScene" uid="uid://c5p2qblxujdir" path="res://Assets/Models/Man.glb" id="1_acqhf"]
+[ext_resource type="Script" uid="uid://c0xflabhcuebh" path="res://Scripts/npc.gd" id="1_xxsvc"]
+
 [sub_resource type="PlaceholderMesh" id="PlaceholderMesh_b0k6i"]
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_b0k6i"]
-
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_acqhf"]
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_xxsvc"]
+radius = 0.33154297
+height = 2.4143066
 
 [node name="NPC" type="Node3D" unique_id=1098403523 groups=["npcs"]]
 process_mode = 1
+script = ExtResource("1_xxsvc")
 
 [node name="VisualRoot" type="Node3D" parent="." unique_id=1262428454]
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="VisualRoot" unique_id=1503146972]
 mesh = SubResource("PlaceholderMesh_b0k6i")
 
+[node name="Root Scene" parent="VisualRoot" unique_id=1629392598 instance=ExtResource("1_acqhf")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+
 [node name="Hitbox" type="Area3D" parent="." unique_id=371164632 groups=["npc_hitboxes"]]
 collision_layer = 2
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Hitbox" unique_id=2008348850]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-shape = SubResource("CapsuleShape3D_b0k6i")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.161901, 0)
+shape = SubResource("CapsuleShape3D_xxsvc")
 
 [node name="Body" type="RigidBody3D" parent="." unique_id=1538686578]
 collision_layer = 2
 collision_mask = 9
 freeze = true
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Body" unique_id=127093620]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-shape = SubResource("CapsuleShape3D_acqhf")
-
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Body" unique_id=806433980]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Body" unique_id=1206395688]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.161901, 0)
+shape = SubResource("CapsuleShape3D_xxsvc")
 
 [node name="FadeTweenAnchor" type="Node" parent="." unique_id=675649598]
 

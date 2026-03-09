@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://dl6xmfyam4tbg" path="res://Scenes/car.tscn" id="1_ebmjs"]
 [ext_resource type="PackedScene" uid="uid://dk4xotctmfubu" path="res://Scenes/hud.tscn" id="1_wrm1d"]
 [ext_resource type="Texture2D" uid="uid://c2nrftaf3uekj" path="res://Assets/Images/icon.svg" id="2_qxrlw"]
+[ext_resource type="Script" uid="uid://mcf1qdid2p7l" path="res://Scripts/npc_manager.gd" id="3_wowpa"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wrm1d"]
 albedo_texture = ExtResource("2_qxrlw")
@@ -35,6 +36,9 @@ point_count = 4
 
 [node name="Car" parent="." unique_id=293859819 instance=ExtResource("1_ebmjs")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12.899231, 0)
+
+[node name="NPCContainer" type="Node" parent="." unique_id=845274865]
+script = ExtResource("3_wowpa")
 
 [node name="Ground" type="MeshInstance3D" parent="." unique_id=1878889067]
 transform = Transform3D(518.5352, 0, 0, 0, 1, 0, 0, 0, 654.6784, 0, 1.0540295, 0)
@@ -643,6 +647,7 @@ mesh = SubResource("BoxMesh_qxrlw")
 shape = SubResource("BoxShape3D_wrm1d")
 
 [node name="SpawnZones" type="Node3D" parent="." unique_id=267868316]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 
 [node name="Marker3D" type="Marker3D" parent="SpawnZones" unique_id=1569418298]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -53.04, 2, 117.83129)
@@ -676,3 +681,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 86.8672, 2, -48.555084)
 
 [node name="Marker3D11" type="Marker3D" parent="SpawnZones" unique_id=114374105]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.741043, 2, -64.959045)
+
+[node name="Marker3D12" type="Marker3D" parent="SpawnZones" unique_id=993721018]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.69469404, 11.350659, 6.755638)

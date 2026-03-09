@@ -84,3 +84,8 @@ stop_timer_test={
 3d_physics/layer_2="NPCs"
 3d_physics/layer_3="Props"
 3d_physics/layer_4="World"
+
+[rendering]
+
+anti_aliasing/quality/msaa_2d=1
+anti_aliasing/quality/msaa_3d=1
