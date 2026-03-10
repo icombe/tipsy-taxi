@@ -19,16 +19,18 @@ material = SubResource("StandardMaterial3D_wrm1d")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_3dryh"]
 
+[sub_resource type="BoxMesh" id="BoxMesh_qxrlw"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wrm1d"]
+
 [sub_resource type="Curve3D" id="Curve3D_3dryh"]
 _data = {
-"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -194.148, 0, -110.95, -24.38, 0, 19.926, 24.379562, -6.1714478, -19.926224, -156.415, 0, -181.828, -21.92543, -1.184021, 0.62945557, 21.925, 0, -0.629, -98.852, 0, -212.042, 0, 0, 0, 0, 0, 0, -8.934, 0, -212.247),
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -126.147, 0, -104.687, -7.478, 0, 39.264, 7.478, 0, -39.264, -168.731, 0, -209.924, -17.803, 0, 3.209, 17.803, 0, -3.209, -111.452, 0, -276.726, 0, 0, 0, 0, 0, 0, -10.874, 0, -289.004),
 "tilts": PackedFloat32Array(0, 0, 0, 0)
 }
 point_count = 4
 
-[sub_resource type="BoxMesh" id="BoxMesh_qxrlw"]
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_wrm1d"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wowpa"]
 
 [node name="Game" type="Node3D" unique_id=1150273483]
 
@@ -419,25 +421,6 @@ shape = SubResource("BoxShape3D_3dryh")
 [node name="Roads" type="Node3D" parent="." unique_id=500021030]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.78541183, 0, 0)
 
-[node name="Path3D" type="Path3D" parent="Roads" unique_id=1512367969]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
-curve = SubResource("Curve3D_3dryh")
-
-[node name="CSGPolygon3D" type="CSGPolygon3D" parent="Roads/Path3D" unique_id=1901178300]
-use_collision = true
-polygon = PackedVector2Array(0, 0, 0, 2, 12, 2, 12, 0)
-mode = 2
-path_node = NodePath("..")
-path_interval_type = 0
-path_interval = 0.19
-path_simplify_angle = 0.0
-path_rotation = 2
-path_rotation_accurate = false
-path_local = false
-path_continuous_u = true
-path_u_distance = 1.0
-path_joined = false
-
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Roads" unique_id=1049660078]
 transform = Transform3D(19.30965, 0.05163876, 0, -0.99845856, 0.99866575, 0, 0, 0, 27.200499, 22.145418, 7.139817, 4.9733543)
 mesh = SubResource("BoxMesh_qxrlw")
@@ -645,6 +628,25 @@ mesh = SubResource("BoxMesh_qxrlw")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Roads/MeshInstance3D7/StaticBody3D" unique_id=1031734419]
 shape = SubResource("BoxShape3D_wrm1d")
+
+[node name="Path3D" type="Path3D" parent="Roads" unique_id=641096902]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6373291, 0)
+curve = SubResource("Curve3D_3dryh")
+
+[node name="CSGPolygon3D" type="CSGPolygon3D" parent="Roads/Path3D" unique_id=1131941403]
+polygon = PackedVector2Array(0, 0, 0, 4, 12, 4, 12, 0)
+mode = 2
+path_node = NodePath("..")
+path_interval_type = 0
+path_interval = 1.0
+path_simplify_angle = 0.0
+path_rotation = 2
+path_rotation_accurate = false
+path_local = false
+path_continuous_u = true
+path_u_distance = 1.0
+path_joined = false
+material = SubResource("StandardMaterial3D_wowpa")
 
 [node name="SpawnZones" type="Node3D" parent="." unique_id=267868316]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
