@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dq5pekp2in6v5" path="res://Scripts/Car/car.gd" id="1_go66d"]
 [ext_resource type="Script" uid="uid://dwptl6ugqpec0" path="res://Scripts/Car/camera_pivot.gd" id="2_1sfmx"]
+[ext_resource type="Shader" uid="uid://clbdyv3cyfwl7" path="res://Scripts/Shaders/weird_sphere.gdshader" id="3_ts3sh"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_wrm1d"]
 size = Vector3(1.5, 0.5, 3)
@@ -24,6 +25,25 @@ top_radius = 0.4
 bottom_radius = 0.4
 height = 0.25
 radial_segments = 12
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_afscr"]
+render_priority = 0
+shader = ExtResource("3_ts3sh")
+shader_parameter/sphere_color = Color(0, 0, 0, 0)
+shader_parameter/wave_amplitude = 0.010000000475
+shader_parameter/wave_frequency = 19.397
+shader_parameter/wave_speed = 3.618
+shader_parameter/chroma_amount = 1.0
+shader_parameter/stars_enabled = false
+shader_parameter/star_field_scale = 4.377
+shader_parameter/star_size = 0.008
+shader_parameter/star_intensity = 1.0
+shader_parameter/star_axis_speed = 0.051
+shader_parameter/star_move_mode = 1
+
+[sub_resource type="QuadMesh" id="QuadMesh_nkh8f"]
+material = SubResource("ShaderMaterial_afscr")
+size = Vector2(3, 3)
 
 [node name="Car" type="VehicleBody3D" unique_id=293859819 groups=["player_car"]]
 collision_mask = 15
@@ -110,3 +130,7 @@ script = ExtResource("2_1sfmx")
 
 [node name="Camera3D" type="Camera3D" parent="CameraPivot" unique_id=941457565]
 transform = Transform3D(-1, 5.113862e-08, -7.090545e-08, 1.4859138e-08, 0.89868695, 0.43859076, 8.615073e-08, 0.43859076, -0.89868695, 0, 4.084, -5.387)
+
+[node name="ShaderPane" type="MeshInstance3D" parent="CameraPivot/Camera3D" unique_id=1826501132]
+transform = Transform3D(1, -1.0658141e-14, 7.1054274e-15, 0, 0.99999976, 0, -7.1054274e-15, 0, 0.99999976, 6.67913e-08, 0.20154476, -0.79661894)
+mesh = SubResource("QuadMesh_nkh8f")

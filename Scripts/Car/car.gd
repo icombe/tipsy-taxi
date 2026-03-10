@@ -1,10 +1,30 @@
 extends VehicleBody3D
 
+@onready var shader_pane: MeshInstance3D = $CameraPivot/Camera3D/ShaderPane
+
 var max_rpm = 10000 # 500 # 2000
 var max_torque = 300 #1000 # 600
+var material : Material
+var drunk_amount: float = 0.0
+var total_time: float = 0.0
+var frequency: float = 0.4
+var amplitude: float = 0.7
+
+func _ready():
+	material = shader_pane.get_active_material(0) as ShaderMaterial
 
 func _physics_process(delta: float) -> void:
-	steering = lerp(steering, Input.get_axis("right", "left") * 0.3, delta * 5) # 0.4-0.5
+	
+	total_time += delta
+	
+	var oscillation_amount = cos(total_time * frequency * 2.0 * PI) * amplitude
+	
+	var wave_amplitude = drunk_amount*0.02
+	material.set_shader_parameter("wave_amplitude", wave_amplitude)
+	
+	var steering_input = Input.get_axis("right", "left") + oscillation_amount*drunk_amount
+	
+	steering = lerp(steering, steering_input * 0.3, delta * 5) # 0.4-0.5
 	var acceleration = Input.get_axis("back", "forward")
 	var rpm : float = 0.0
 	
@@ -21,6 +41,10 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("stop_timer_test"):
 		print("Y pressed")
 		DeliveryTimer.stop_timer()
+	
+	if Input.is_action_just_pressed("drink"):
+		print("E pressed")
+		drunk_amount += 0.1
 	
 	if acceleration != -1.0:
 		rpm = $BackLeftWheel.get_rpm()
