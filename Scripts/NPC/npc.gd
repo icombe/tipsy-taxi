@@ -16,13 +16,17 @@ enum NpcState {
 @export var face_turn_speed: float = 8.0
 @export var ragdoll_fade_duration_seconds: float = 10.0
 @export var ragdoll_hold_before_fade_seconds: float = 4.0
+@export var ragdoll_mass: float = 40.0
 @export var ragdoll_impulse_scale: float = 5.0
 @export var ragdoll_upward_impulse: float = 3.5
 @export var ragdoll_torque_impulse_strength: float = 6.0
-@export var physical_bone_simulator: PhysicalBoneSimulator3D = null
+
+const NPC_BODY_COLLISION_LAYER := 2
+const NPC_BODY_COLLISION_MASK := 9
 
 @onready var _visual_root: Node3D = $VisualRoot
 @onready var _hitbox: Area3D = $Hitbox
+@onready var _body: RigidBody3D = $Body
 @onready var _respawn_timer: Timer = $RespawnTimer
 @onready var _despawn_timer: Timer = $DespawnTimer
 
@@ -31,6 +35,7 @@ var home_transform: Transform3D
 var car_seat_offset: Vector3 = Vector3(0.45, 1.0, 0.15)
 
 var _player_car: Node3D = null
+var _is_visual_reparented_to_body: bool = false
 var _fade_tween: Tween = null
 
 func _ready() -> void:
@@ -38,8 +43,9 @@ func _ready() -> void:
 	_hitbox.body_entered.connect(_on_hitbox_body_entered)
 	_respawn_timer.timeout.connect(_on_respawn_timer_timeout)
 	_despawn_timer.timeout.connect(_on_despawn_timer_timeout)
+	_body.mass = ragdoll_mass
 	_ensure_player_car_reference()
-	_set_ragdoll_enabled(false)
+	_set_body_physics_enabled(false)
 	_set_visual_transparency(0.0)
 
 func _process(delta: float) -> void:
@@ -77,7 +83,7 @@ func pickup_into_car(car: Node3D) -> void:
 	# TODO: later display NPC seated inside the car interior.
 	visible = false
 	_set_hitbox_active(false)
-	_set_ragdoll_enabled(false)
+	_set_body_physics_enabled(false)
 
 func drop_off_at(world_position: Vector3, cooldown_seconds: float) -> void:
 	global_position = world_position
@@ -106,13 +112,13 @@ func hit_by_car(car_linear_velocity: Vector3) -> void:
 	horizontal_velocity.y = 0.0
 	var impact_direction := horizontal_velocity.normalized()
 	if impact_direction.length_squared() < 0.001:
-		impact_direction = Vector3.FORWARD.rotated(Vector3.UP, rotation.y)
+		impact_direction = (global_position - _body.global_position).normalized()
 
 	var impact_speed := maxf(horizontal_velocity.length(), 8.0)
 	var impulse := (impact_direction * impact_speed * ragdoll_impulse_scale) + Vector3.UP * ragdoll_upward_impulse
 	var torque_dir := Vector3(randf_range(-1.0, 1.0), randf_range(0.2, 1.0), randf_range(-1.0, 1.0)).normalized()
 
-	_start_physical_ragdoll(impulse, torque_dir)
+	_start_rigidbody_ragdoll(impulse, torque_dir)
 
 	_despawn_timer.stop()
 	_despawn_timer.wait_time = ragdoll_hold_before_fade_seconds + ragdoll_fade_duration_seconds
@@ -152,7 +158,11 @@ func _on_respawn_timer_timeout() -> void:
 		emit_signal("cooldown_finished", self)
 
 func _respawn_to_home() -> void:
-	_set_ragdoll_enabled(false)
+	if _is_visual_reparented_to_body:
+		_visual_root.reparent(self, true)
+		_is_visual_reparented_to_body = false
+
+	_set_body_physics_enabled(false)
 
 	global_transform = home_transform
 	_set_visual_transparency(0.0)
@@ -160,17 +170,14 @@ func _respawn_to_home() -> void:
 	_set_hitbox_active(true)
 	state = NpcState.IDLE
 
-func _start_physical_ragdoll(impulse: Vector3, torque_dir: Vector3) -> void:
-	if not physical_bone_simulator:
-		return
+func _start_rigidbody_ragdoll(impulse: Vector3, torque_dir: Vector3) -> void:
+	if not _is_visual_reparented_to_body:
+		_visual_root.reparent(_body, true)
+		_is_visual_reparented_to_body = true
 
-	_set_ragdoll_enabled(true)
-
-	for child in physical_bone_simulator.get_children():
-		if child is PhysicalBone3D:
-			var bone := child as PhysicalBone3D
-			bone.linear_velocity += impulse
-			bone.angular_velocity += torque_dir * ragdoll_torque_impulse_strength
+	_set_body_physics_enabled(true)
+	_body.apply_central_impulse(impulse)
+	_body.apply_torque_impulse(torque_dir * ragdoll_torque_impulse_strength)
 
 func _set_hitbox_active(is_active: bool) -> void:
 	_hitbox.set_deferred("monitoring", is_active)
@@ -181,15 +188,20 @@ func _ensure_player_car_reference() -> void:
 	if not cars.is_empty():
 		_player_car = cars[0] as Node3D
 
-func _set_ragdoll_enabled(is_enabled: bool) -> void:
-	if not physical_bone_simulator:
-		return
-
+func _set_body_physics_enabled(is_enabled: bool) -> void:
 	if is_enabled:
-		physical_bone_simulator.physical_bones_start_simulation()
+		_body.collision_layer = NPC_BODY_COLLISION_LAYER
+		_body.collision_mask = NPC_BODY_COLLISION_MASK
+		_body.freeze = false
+		_body.sleeping = false
 		return
 
-	physical_bone_simulator.physical_bones_stop_simulation()
+	_body.collision_layer = 0
+	_body.collision_mask = 0
+	_body.freeze = true
+	_body.sleeping = true
+	_body.linear_velocity = Vector3.ZERO
+	_body.angular_velocity = Vector3.ZERO
 
 func _set_visual_transparency(value: float) -> void:
 	var clamped_value := clampf(value, 0.0, 1.0)
