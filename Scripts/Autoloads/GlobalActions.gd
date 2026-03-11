@@ -2,6 +2,7 @@ extends Node
 
 signal toggle_options_requested
 signal quit_requested
+signal toggle_shader_requested
 signal impairment_changed(percent: float, multiplier: float)
 signal impairment_marker_reached(marker_percent: int)
 signal impairment_marker_crossed(marker_percent: int, crossed_up: bool)
@@ -43,6 +44,9 @@ func _unhandled_input(event):
 		emit_signal("toggle_options_requested")
 
 func _input(event):
+	if event.is_action_pressed("toggle_shader"):
+		emit_signal("toggle_shader_requested")
+
 	if _drink_enabled and event.is_action_pressed("drink"):
 		add_impairment(drink_amount_percent)
 

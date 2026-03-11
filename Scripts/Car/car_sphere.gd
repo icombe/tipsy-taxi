@@ -6,7 +6,8 @@ extends Node3D
 @onready var wheel_front_right: MeshInstance3D = $"taxi/wheel-front-right"
 @onready var wheel_front_left: MeshInstance3D = $"taxi/wheel-front-left"
 @onready var body_mesh: MeshInstance3D = $taxi/body
-@onready var follow_camera: Camera3D = $"CameraPivot#Camera3D"
+@onready var follow_camera: Camera3D = $"CameraPivot"
+@onready var shader_pane: MeshInstance3D = $"CameraPivot/ShaderPane"
 
 # CAR FEEL TUNING
 @export var acceleration: float = 60.0 # forward engine force
@@ -39,6 +40,8 @@ extends Node3D
 @export var camera_pan_reset_delay: float = 1.2 # seconds to hold before auto-reset
 @export var camera_pan_reset_speed: float = 2.6 # radians/second toward default
 @export var camera_pan_max_yaw_degrees: float = 110.0
+@export var drunk_steer_frequency: float = 0.4
+@export var drunk_steer_amplitude: float = 0.7
 
 var sphere_offset := Vector3(0, -1, 0)
 # User input
@@ -51,13 +54,24 @@ var _camera_pan_hold_timer: float = 0.0
 var _is_camera_dragging: bool = false
 var _camera_pan_radius: float = 0.0
 var _camera_pan_height: float = 0.0
+var _shader_material: ShaderMaterial = null
+var _drunk_time: float = 0.0
 
 func _ready() -> void:
 	ground_ray.add_exception(ball)
+	add_to_group("player_car")
+	if not GlobalActions.toggle_shader_requested.is_connected(_on_toggle_shader_requested):
+		GlobalActions.toggle_shader_requested.connect(_on_toggle_shader_requested)
 	if is_instance_valid(follow_camera):
 		_camera_default_local_position = follow_camera.position
 		_camera_pan_radius = Vector2(_camera_default_local_position.x, _camera_default_local_position.z).length()
 		_camera_pan_height = _camera_default_local_position.y
+	if is_instance_valid(shader_pane):
+		_shader_material = shader_pane.get_active_material(0) as ShaderMaterial
+
+func _exit_tree() -> void:
+	if GlobalActions.toggle_shader_requested.is_connected(_on_toggle_shader_requested):
+		GlobalActions.toggle_shader_requested.disconnect(_on_toggle_shader_requested)
 
 func _input(event: InputEvent) -> void:
 	if not is_instance_valid(follow_camera):
@@ -85,10 +99,16 @@ func _physics_process(delta: float) -> void:
 	# Keep the visual car and camera rig attached to the rolling physics body.
 	global_position = ball.global_position + sphere_offset
 	_update_follow_camera_pan(delta)
+	_drunk_time += delta
+	var impairment_ratio := GlobalActions.get_impairment_ratio()
+	var oscillation_amount := cos(_drunk_time * drunk_steer_frequency * TAU) * drunk_steer_amplitude
+	if _shader_material:
+		_shader_material.set_shader_parameter("wave_amplitude", impairment_ratio * 0.02)
 
 	# Sample controls in physics step so force + steering use the same frame.
 	var throttle_input := Input.get_action_strength("forward") - Input.get_action_strength("back")
 	var steer_input := Input.get_action_strength("left") - Input.get_action_strength("right")
+	steer_input += oscillation_amount * impairment_ratio
 
 	var forward_dir := car_mesh.global_transform.basis.z.normalized()
 	var right_dir := car_mesh.global_transform.basis.x.normalized()
@@ -216,6 +236,13 @@ func _update_follow_camera_pan(delta: float) -> void:
 	var panned_dir := behind_dir.rotated(Vector3.UP, _camera_pan_yaw)
 	follow_camera.global_position = global_position + panned_dir * _camera_pan_radius + Vector3.UP * _camera_pan_height
 	follow_camera.look_at(global_position + Vector3.UP * 1.2, Vector3.UP)
+
+func get_impact_velocity() -> Vector3:
+	return ball.linear_velocity
+
+func _on_toggle_shader_requested() -> void:
+	if is_instance_valid(shader_pane):
+		shader_pane.visible = not shader_pane.visible
 	
 func align_with_y(xform, new_y):
 	xform.basis.y = new_y
