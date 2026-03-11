@@ -6,6 +6,7 @@ extends Node3D
 @onready var wheel_front_right: MeshInstance3D = $"taxi/wheel-front-right"
 @onready var wheel_front_left: MeshInstance3D = $"taxi/wheel-front-left"
 @onready var body_mesh: MeshInstance3D = $taxi/body
+@onready var follow_camera: Camera3D = $"CameraPivot#Camera3D"
 
 # CAR FEEL TUNING
 @export var acceleration: float = 60.0 # forward engine force
@@ -34,19 +35,56 @@ extends Node3D
 @export var handbrake_brake_force = 9.0 # how quickly handbrake scrubs speed when held straight
 @export var drift_entry_rate = 4.0 # how quickly drift handling ramps in
 @export var drift_exit_rate = 6.0 # how quickly drift handling ramps out
+@export var camera_pan_sensitivity: float = 0.005 # radians per mouse pixel
+@export var camera_pan_reset_delay: float = 1.2 # seconds to hold before auto-reset
+@export var camera_pan_reset_speed: float = 2.6 # radians/second toward default
+@export var camera_pan_max_yaw_degrees: float = 110.0
 
 var sphere_offset := Vector3(0, -1, 0)
 # User input
 var speed_input = 0.0
 var rotate_input = 0.0
 var drift_blend: float = 0.0
+var _camera_default_local_position: Vector3 = Vector3.ZERO
+var _camera_pan_yaw: float = 0.0
+var _camera_pan_hold_timer: float = 0.0
+var _is_camera_dragging: bool = false
+var _camera_pan_radius: float = 0.0
+var _camera_pan_height: float = 0.0
 
 func _ready() -> void:
 	ground_ray.add_exception(ball)
+	if is_instance_valid(follow_camera):
+		_camera_default_local_position = follow_camera.position
+		_camera_pan_radius = Vector2(_camera_default_local_position.x, _camera_default_local_position.z).length()
+		_camera_pan_height = _camera_default_local_position.y
+
+func _input(event: InputEvent) -> void:
+	if not is_instance_valid(follow_camera):
+		return
+
+	if event.is_action_pressed("camera_pan"):
+		_is_camera_dragging = true
+		_camera_pan_hold_timer = camera_pan_reset_delay
+		return
+
+	if event.is_action_released("camera_pan"):
+		_is_camera_dragging = false
+		_camera_pan_hold_timer = camera_pan_reset_delay
+		return
+
+	if event is InputEventMouseMotion and Input.is_action_pressed("camera_pan"):
+		_is_camera_dragging = true
+		var mouse_motion := event as InputEventMouseMotion
+		_camera_pan_yaw -= mouse_motion.relative.x * camera_pan_sensitivity
+		var max_pan := deg_to_rad(camera_pan_max_yaw_degrees)
+		_camera_pan_yaw = clampf(_camera_pan_yaw, -max_pan, max_pan)
+		_camera_pan_hold_timer = camera_pan_reset_delay
 
 func _physics_process(delta: float) -> void:
 	# Keep the visual car and camera rig attached to the rolling physics body.
 	global_position = ball.global_position + sphere_offset
+	_update_follow_camera_pan(delta)
 
 	# Sample controls in physics step so force + steering use the same frame.
 	var throttle_input := Input.get_action_strength("forward") - Input.get_action_strength("back")
@@ -157,6 +195,27 @@ func _physics_process(delta: float) -> void:
 		var n = ground_ray.get_collision_normal()
 		var xform = align_with_y(car_mesh.global_transform, n.normalized())
 		car_mesh.global_transform = car_mesh.global_transform.interpolate_with(xform, interpolation_speed * delta)
+
+func _update_follow_camera_pan(delta: float) -> void:
+	if not is_instance_valid(follow_camera):
+		return
+
+	if not _is_camera_dragging:
+		if _camera_pan_hold_timer > 0.0:
+			_camera_pan_hold_timer = maxf(_camera_pan_hold_timer - delta, 0.0)
+		else:
+			_camera_pan_yaw = move_toward(_camera_pan_yaw, 0.0, camera_pan_reset_speed * delta)
+
+	var forward := car_mesh.global_transform.basis.z
+	forward.y = 0.0
+	if forward.length_squared() < 0.0001:
+		forward = Vector3.FORWARD
+	forward = forward.normalized()
+
+	var behind_dir := -forward
+	var panned_dir := behind_dir.rotated(Vector3.UP, _camera_pan_yaw)
+	follow_camera.global_position = global_position + panned_dir * _camera_pan_radius + Vector3.UP * _camera_pan_height
+	follow_camera.look_at(global_position + Vector3.UP * 1.2, Vector3.UP)
 	
 func align_with_y(xform, new_y):
 	xform.basis.y = new_y
