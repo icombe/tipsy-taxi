@@ -36,8 +36,8 @@ point_count = 4
 
 [node name="HUD" parent="." unique_id=345740194 instance=ExtResource("1_wrm1d")]
 
-[node name="Car" parent="." unique_id=293859819 instance=ExtResource("1_ebmjs")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12.899231, 0)
+[node name="CarSphere" parent="." unique_id=1820419133 instance=ExtResource("1_ebmjs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12.842577, 0)
 
 [node name="NPCContainer" type="Node" parent="." unique_id=845274865]
 script = ExtResource("3_wowpa")

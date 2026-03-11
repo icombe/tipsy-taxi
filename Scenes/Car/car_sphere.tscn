@@ -3,7 +3,6 @@
 [ext_resource type="PackedScene" uid="uid://d3lvutvpd6pfw" path="res://Assets/Models/taxi.glb" id="1_eylar"]
 [ext_resource type="Script" uid="uid://op62t3ac1q72" path="res://Scripts/Car/car_sphere.gd" id="1_lqq7m"]
 [ext_resource type="Script" uid="uid://dwptl6ugqpec0" path="res://Scripts/Car/camera_pivot.gd" id="3_cam"]
-[ext_resource type="Shader" uid="uid://clbdyv3cyfwl7" path="res://Scripts/Shaders/weird_sphere.gdshader" id="4_idljg"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_lqq7m"]
 bounce = 0.05
@@ -11,26 +10,7 @@ bounce = 0.05
 [sub_resource type="SphereShape3D" id="SphereShape3D_7v5b4"]
 radius = 1.0
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_afscr"]
-render_priority = 0
-shader = ExtResource("4_idljg")
-shader_parameter/sphere_color = Color(0, 0, 0, 0)
-shader_parameter/wave_amplitude = 0.010000000475
-shader_parameter/wave_frequency = 19.397
-shader_parameter/wave_speed = 3.618
-shader_parameter/chroma_amount = 1.0
-shader_parameter/stars_enabled = false
-shader_parameter/star_field_scale = 4.377
-shader_parameter/star_size = 0.008
-shader_parameter/star_intensity = 1.0
-shader_parameter/star_axis_speed = 0.051
-shader_parameter/star_move_mode = 1
-
-[sub_resource type="QuadMesh" id="QuadMesh_yidsx"]
-material = SubResource("ShaderMaterial_afscr")
-size = Vector2(3, 3)
-
-[node name="CarSphere" type="Node3D" unique_id=1820419133 groups=["player_car"]]
+[node name="CarSphere" type="Node3D" unique_id=1820419133]
 script = ExtResource("1_lqq7m")
 acceleration = 75.0
 steering = 19.0
@@ -53,13 +33,11 @@ drift_max_speed = 52.0
 handbrake_brake_force = 11.0
 drift_entry_rate = 2.8
 drift_exit_rate = 6.5
-drunk_steer_frequency = 0.2
-drunk_steer_amplitude = 0.4
 
 [node name="Ball" type="RigidBody3D" parent="." unique_id=1042766579]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 top_level = true
-collision_mask = 14
+collision_mask = 15
 physics_material_override = SubResource("PhysicsMaterial_lqq7m")
 gravity_scale = 10.0
 linear_damp = 0.2
@@ -76,12 +54,8 @@ target_position = Vector3(0, -3, 0)
 [node name="CameraPivot" type="Node3D" parent="taxi" unique_id=906432495]
 script = ExtResource("3_cam")
 
-[node name="CameraPivot" type="Camera3D" parent="." unique_id=786908626]
+[node name="CameraPivot#Camera3D" type="Camera3D" parent="." unique_id=786908626]
 transform = Transform3D(-1, 5.113862e-08, -7.090545e-08, 1.3831137e-08, 0.89339495, 0.4492722, 8.632173e-08, 0.4492722, -0.89339495, 0, 4.02507, -6.0582833)
 current = true
-
-[node name="ShaderPane" type="MeshInstance3D" parent="CameraPivot" unique_id=1106035334]
-transform = Transform3D(1, -1.0658141e-14, 7.1054274e-15, 0, 0.99999976, 0, -7.1054274e-15, 0, 0.99999976, 6.67913e-08, 0.20154476, -0.79661894)
-mesh = SubResource("QuadMesh_yidsx")
 
 [editable path="taxi"]
