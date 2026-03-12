@@ -16,14 +16,26 @@ func _ready() -> void:
 	_select_next_pickup_npc()
 
 func _find_player_car() -> void:
-	var cars := get_tree().get_nodes_in_group("player_car")
-	if not cars.is_empty():
-		_player_car = cars[0] as Node3D
-		return
-
 	var fallback_car := get_node_or_null("../Car") as Node3D
 	if fallback_car:
 		_player_car = fallback_car
+		return
+
+	var cars := get_tree().get_nodes_in_group("player_car")
+	if not cars.is_empty():
+		_player_car = cars[0] as Node3D
+
+func _get_car_impact_velocity(car: Node3D) -> Vector3:
+	if not car:
+		return Vector3.ZERO
+
+	if car.has_method("get_impact_velocity"):
+		return car.call("get_impact_velocity") as Vector3
+
+	if car is VehicleBody3D:
+		return (car as VehicleBody3D).linear_velocity
+
+	return Vector3.ZERO
 
 func _spawn_npcs_from_markers() -> void:
 	for child in get_children():
@@ -89,8 +101,8 @@ func _select_next_pickup_npc() -> void:
 
 func _on_npc_car_contacted(npc: Node3D, car: Node3D) -> void:
 	if _carried_npc and npc != _carried_npc:
-		if npc and npc.has_method("hit_by_car") and car is VehicleBody3D:
-			npc.call("hit_by_car", (car as VehicleBody3D).linear_velocity)
+		if npc and npc.has_method("hit_by_car"):
+			npc.call("hit_by_car", _get_car_impact_velocity(car))
 		return
 
 	if npc == _active_pickup_npc and not _carried_npc:
@@ -99,8 +111,8 @@ func _on_npc_car_contacted(npc: Node3D, car: Node3D) -> void:
 		npc.call("pickup_into_car", car)
 		DeliveryTimer.start_timer(delivery_time_seconds)
 	else:
-		if npc and npc.has_method("hit_by_car") and car is VehicleBody3D:
-			npc.call("hit_by_car", (car as VehicleBody3D).linear_velocity)
+		if npc and npc.has_method("hit_by_car"):
+			npc.call("hit_by_car", _get_car_impact_velocity(car))
 
 func _on_npc_available_again(_npc: Node3D) -> void:
 	if not _active_pickup_npc and not _carried_npc:

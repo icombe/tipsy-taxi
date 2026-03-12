@@ -44,9 +44,7 @@ func _hook_ui_recursive(node: Node) -> void:
 	for child in node.get_children():
 		_hook_ui_recursive(child)
 
-# -------------------------
 # Buttons
-# -------------------------
 func _hook_button(b: BaseButton) -> void:
 	if not b.pressed.is_connected(_play_click):
 		b.pressed.connect(_play_click)
@@ -54,9 +52,7 @@ func _hook_button(b: BaseButton) -> void:
 	if hover_sound and not b.mouse_entered.is_connected(_play_hover):
 		b.mouse_entered.connect(_play_hover)
 
-# -------------------------
 # Sliders (HSlider/VSlider)
-# -------------------------
 func _hook_slider(s: Slider) -> void:
 	# Hover sound when mouse enters the slider area
 	if hover_sound and not s.mouse_entered.is_connected(_play_hover):
@@ -74,9 +70,7 @@ func _on_slider_gui_input(event: InputEvent, _s: Slider) -> void:
 		if mb.button_index == MOUSE_BUTTON_LEFT and not mb.pressed:
 			_play_click()
 
-# -------------------------
 # Audio helpers
-# -------------------------
 func _play_click() -> void:
 	if click_sound:
 		_click_player.stream = click_sound

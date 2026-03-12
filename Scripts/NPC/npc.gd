@@ -138,10 +138,23 @@ func _face_toward_car(delta: float) -> void:
 	rotation.y = lerp_angle(rotation.y, target_yaw, clampf(face_turn_speed * delta, 0.0, 1.0))
 
 func _on_hitbox_body_entered(body: Node) -> void:
-	if not body or not body.is_in_group("player_car"):
+	if not body:
 		return
 
-	emit_signal("car_contacted", self, body as Node3D)
+	var car_node := _resolve_player_car_node(body)
+	if not car_node:
+		return
+
+	emit_signal("car_contacted", self, car_node)
+
+func _resolve_player_car_node(body: Node) -> Node3D:
+	var current := body
+	while current:
+		if current is Node3D and current.is_in_group("player_car"):
+			return current as Node3D
+		current = current.get_parent()
+
+	return null
 
 func _on_despawn_timer_timeout() -> void:
 	if _fade_tween:

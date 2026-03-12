@@ -42,6 +42,11 @@ var rotate_input = 0.0
 var drift_blend: float = 0.0
 
 func _ready() -> void:
+	# Ball is top_level, so it ignores parent placement unless we place it explicitly at startup.
+	ball.global_position = global_position - sphere_offset
+	ball.linear_velocity = Vector3.ZERO
+	ball.angular_velocity = Vector3.ZERO
+
 	ground_ray.add_exception(ball)
 
 func _physics_process(delta: float) -> void:
