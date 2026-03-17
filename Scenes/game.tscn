@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://mubkkev4itg6"]
 
-[ext_resource type="PackedScene" uid="uid://bmoueionbcl0m" path="res://Scenes/Car/car_sphere.tscn" id="1_ebmjs"]
+[ext_resource type="PackedScene" uid="uid://dl6xmfyam4tbg" path="res://Scenes/Car/car.tscn" id="1_ebmjs"]
 [ext_resource type="PackedScene" uid="uid://dk4xotctmfubu" path="res://Scenes/GUI/hud.tscn" id="1_wrm1d"]
 [ext_resource type="Texture2D" uid="uid://c2nrftaf3uekj" path="res://Assets/Images/icon.svg" id="2_qxrlw"]
 [ext_resource type="Script" uid="uid://mcf1qdid2p7l" path="res://Scripts/NPC/npc_manager.gd" id="3_wowpa"]
@@ -32,12 +32,26 @@ point_count = 4
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wowpa"]
 
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_3dryh"]
+radius = 1.409
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3dryh"]
+transparency = 1
+blend_mode = 1
+albedo_color = Color(0.5380237, 0.99999994, 0.57558376, 1)
+disable_receive_shadows = true
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_wowpa"]
+material = SubResource("StandardMaterial3D_3dryh")
+top_radius = 2.0
+bottom_radius = 2.0
+
 [node name="Game" type="Node3D" unique_id=1150273483]
 
 [node name="HUD" parent="." unique_id=345740194 instance=ExtResource("1_wrm1d")]
 
-[node name="CarSphere" parent="." unique_id=1820419133 instance=ExtResource("1_ebmjs")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12.842577, 0)
+[node name="Car" parent="." unique_id=293859819 instance=ExtResource("1_ebmjs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12.899231, 0)
 
 [node name="NPCContainer" type="Node" parent="." unique_id=845274865]
 script = ExtResource("3_wowpa")
@@ -450,7 +464,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, -2.910383e-11, 0, 1, 0.00016100332, 0,
 shape = SubResource("BoxShape3D_wrm1d")
 
 [node name="MeshInstance3D14" type="MeshInstance3D" parent="Roads" unique_id=1010177390]
-transform = Transform3D(-9.999927, 0, 0.764446, 0, 1, 0, -0.0382223, 0, -199.99854, -103.654, 2, -10.574585)
+transform = Transform3D(-13.999897, 0, 0.764446, 0, 1, 0, -0.05351122, 0, -199.99854, -103.654, 2, -10.574585)
 mesh = SubResource("BoxMesh_qxrlw")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Roads/MeshInstance3D14" unique_id=386449431]
@@ -459,7 +473,7 @@ mesh = SubResource("BoxMesh_qxrlw")
 shape = SubResource("BoxShape3D_wrm1d")
 
 [node name="MeshInstance3D22" type="MeshInstance3D" parent="Roads" unique_id=323583927]
-transform = Transform3D(-9.999927, 0, 0.382223, 0, 1, 0, -0.0382223, 0, -99.99927, 85.346, 2, -54.574585)
+transform = Transform3D(-13.999897, 0, 0.382223, 0, 1, 0, -0.05351122, 0, -99.99927, 85.346, 2, -54.574585)
 mesh = SubResource("BoxMesh_qxrlw")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Roads/MeshInstance3D22" unique_id=2052849043]
@@ -477,7 +491,7 @@ mesh = SubResource("BoxMesh_qxrlw")
 shape = SubResource("BoxShape3D_wrm1d")
 
 [node name="MeshInstance3D16" type="MeshInstance3D" parent="Roads" unique_id=776169497]
-transform = Transform3D(-2.8260708, 0, -88.21269, 0, 1, 0, 5.292762, 0, -47.10118, -51.654, 2, 117.425)
+transform = Transform3D(-4.7101183, 0, -88.21269, 0, 1, 0, 8.821269, 0, -47.10118, -51.654, 2, 117.425)
 mesh = SubResource("BoxMesh_qxrlw")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Roads/MeshInstance3D16" unique_id=2127958173]
@@ -486,7 +500,7 @@ mesh = SubResource("BoxMesh_qxrlw")
 shape = SubResource("BoxShape3D_wrm1d")
 
 [node name="MeshInstance3D23" type="MeshInstance3D" parent="Roads" unique_id=156054870]
-transform = Transform3D(-5.9996614, 0, 1.0628841, 0, 1, 0, -0.06377272, 0, -99.99438, 90.346, 2, 117.425)
+transform = Transform3D(-9.999435, 0, 1.062889, 0, 1, 0, -0.106288895, 0, -99.99435, 90.346, 2, 117.425)
 mesh = SubResource("BoxMesh_qxrlw")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Roads/MeshInstance3D23" unique_id=367290358]
@@ -495,7 +509,7 @@ mesh = SubResource("BoxMesh_qxrlw")
 shape = SubResource("BoxShape3D_wrm1d")
 
 [node name="MeshInstance3D19" type="MeshInstance3D" parent="Roads" unique_id=92519675]
-transform = Transform3D(3.467403, 0, -81.61073, 0, 1, 0, 4.8966446, 0, 57.790054, 46.017624, 2, -73.93474)
+transform = Transform3D(5.7790036, 0, -81.61073, 0, 1, 0, 8.161074, 0, 57.790035, 46.017624, 2, -73.93474)
 mesh = SubResource("BoxMesh_qxrlw")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Roads/MeshInstance3D19" unique_id=339214335]
@@ -504,7 +518,7 @@ mesh = SubResource("BoxMesh_qxrlw")
 shape = SubResource("BoxShape3D_wrm1d")
 
 [node name="MeshInstance3D17" type="MeshInstance3D" parent="Roads" unique_id=2014094609]
-transform = Transform3D(6, 0, 0, 0, 1, 0, 0, 0, 80, -103.00326, 2, 227.91801)
+transform = Transform3D(10, 0, 0, 0, 1, 0, 0, 0, 80, -103.00326, 2, 227.91801)
 mesh = SubResource("BoxMesh_qxrlw")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Roads/MeshInstance3D17" unique_id=546845580]
@@ -513,7 +527,7 @@ mesh = SubResource("BoxMesh_qxrlw")
 shape = SubResource("BoxShape3D_wrm1d")
 
 [node name="MeshInstance3D15" type="MeshInstance3D" parent="Roads" unique_id=65159441]
-transform = Transform3D(-4.371139e-07, 0, 200, 0, 1, 0, -10, 0, -8.742278e-06, -107.654, 2, 187.42542)
+transform = Transform3D(-6.119594e-07, 0, 200, 0, 1, 0, -14, 0, -8.742278e-06, -107.654, 2, 187.42542)
 mesh = SubResource("BoxMesh_qxrlw")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Roads/MeshInstance3D15" unique_id=671593011]
@@ -531,7 +545,7 @@ mesh = SubResource("BoxMesh_qxrlw")
 shape = SubResource("BoxShape3D_wrm1d")
 
 [node name="MeshInstance3D8" type="MeshInstance3D" parent="Roads" unique_id=1183401900]
-transform = Transform3D(20, 0, 0, 0, 1.034, 0, 0, 0, 700, -1.455, 2, 8.176)
+transform = Transform3D(25, 0, 0, 0, 1.034, 0, 0, 0, 700, -1.455, 2, 8.176)
 mesh = SubResource("BoxMesh_qxrlw")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Roads/MeshInstance3D8" unique_id=1308435822]
@@ -634,7 +648,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6373291, 0)
 curve = SubResource("Curve3D_3dryh")
 
 [node name="CSGPolygon3D" type="CSGPolygon3D" parent="Roads/Path3D" unique_id=1131941403]
-polygon = PackedVector2Array(0, 0, 0, 4, 12, 4, 12, 0)
+polygon = PackedVector2Array(0, 0, 0, 4, 14, 4, 14, 0)
 mode = 2
 path_node = NodePath("..")
 path_interval_type = 0
@@ -651,38 +665,111 @@ material = SubResource("StandardMaterial3D_wowpa")
 [node name="SpawnZones" type="Node3D" parent="." unique_id=267868316]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 
-[node name="Marker3D" type="Marker3D" parent="SpawnZones" unique_id=1569418298]
+[node name="Marker3D" type="Area3D" parent="SpawnZones" unique_id=673261426]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -53.04, 2, 117.83129)
+collision_layer = 0
 
-[node name="Marker3D2" type="Marker3D" parent="SpawnZones" unique_id=1501426826]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SpawnZones/Marker3D" unique_id=2050152894]
+shape = SubResource("CylinderShape3D_3dryh")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="SpawnZones/Marker3D" unique_id=593289747]
+mesh = SubResource("CylinderMesh_wowpa")
+
+[node name="Marker3D2" type="Area3D" parent="SpawnZones" unique_id=1420254541]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -104.27374, 2, 229.71393)
 
-[node name="Marker3D3" type="Marker3D" parent="SpawnZones" unique_id=1199321580]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SpawnZones/Marker3D2" unique_id=2010345890]
+shape = SubResource("CylinderShape3D_3dryh")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="SpawnZones/Marker3D2" unique_id=2124597564]
+mesh = SubResource("CylinderMesh_wowpa")
+
+[node name="Marker3D3" type="Area3D" parent="SpawnZones" unique_id=195522047]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 89.82597, 2, 114.24167)
 
-[node name="Marker3D4" type="Marker3D" parent="SpawnZones" unique_id=770710637]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SpawnZones/Marker3D3" unique_id=1763724131]
+shape = SubResource("CylinderShape3D_3dryh")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="SpawnZones/Marker3D3" unique_id=665179298]
+mesh = SubResource("CylinderMesh_wowpa")
+
+[node name="Marker3D4" type="Area3D" parent="SpawnZones" unique_id=593130516]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.113861084, 2, 277.0574)
 
-[node name="Marker3D5" type="Marker3D" parent="SpawnZones" unique_id=2083121586]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SpawnZones/Marker3D4" unique_id=1042378442]
+shape = SubResource("CylinderShape3D_3dryh")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="SpawnZones/Marker3D4" unique_id=2144234775]
+mesh = SubResource("CylinderMesh_wowpa")
+
+[node name="Marker3D5" type="Area3D" parent="SpawnZones" unique_id=1221638568]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -173.26685, 2, 277.0574)
 
-[node name="Marker3D6" type="Marker3D" parent="SpawnZones" unique_id=417886881]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SpawnZones/Marker3D5" unique_id=2054918330]
+shape = SubResource("CylinderShape3D_3dryh")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="SpawnZones/Marker3D5" unique_id=1748803190]
+mesh = SubResource("CylinderMesh_wowpa")
+
+[node name="Marker3D6" type="Area3D" parent="SpawnZones" unique_id=1171066299]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -104.20546, 2, 10.316818)
 
-[node name="Marker3D7" type="Marker3D" parent="SpawnZones" unique_id=85216984]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SpawnZones/Marker3D6" unique_id=1109822696]
+shape = SubResource("CylinderShape3D_3dryh")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="SpawnZones/Marker3D6" unique_id=1337222973]
+mesh = SubResource("CylinderMesh_wowpa")
+
+[node name="Marker3D7" type="Area3D" parent="SpawnZones" unique_id=1495047683]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -193.57442, 2, -45.761307)
 
-[node name="Marker3D8" type="Marker3D" parent="SpawnZones" unique_id=688760748]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SpawnZones/Marker3D7" unique_id=1223994188]
+shape = SubResource("CylinderShape3D_3dryh")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="SpawnZones/Marker3D7" unique_id=913183919]
+mesh = SubResource("CylinderMesh_wowpa")
+
+[node name="Marker3D8" type="Area3D" parent="SpawnZones" unique_id=1473069654]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.856186, 2, -246.7347)
 
-[node name="Marker3D9" type="Marker3D" parent="SpawnZones" unique_id=2002216973]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SpawnZones/Marker3D8" unique_id=1227030655]
+shape = SubResource("CylinderShape3D_3dryh")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="SpawnZones/Marker3D8" unique_id=212438434]
+mesh = SubResource("CylinderMesh_wowpa")
+
+[node name="Marker3D9" type="Area3D" parent="SpawnZones" unique_id=950642590]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 180.07469, 2, 29.98317)
 
-[node name="Marker3D10" type="Marker3D" parent="SpawnZones" unique_id=1642253041]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SpawnZones/Marker3D9" unique_id=629869711]
+shape = SubResource("CylinderShape3D_3dryh")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="SpawnZones/Marker3D9" unique_id=1984851376]
+mesh = SubResource("CylinderMesh_wowpa")
+
+[node name="Marker3D10" type="Area3D" parent="SpawnZones" unique_id=1192247602]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 86.8672, 2, -48.555084)
 
-[node name="Marker3D11" type="Marker3D" parent="SpawnZones" unique_id=114374105]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SpawnZones/Marker3D10" unique_id=881691967]
+shape = SubResource("CylinderShape3D_3dryh")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="SpawnZones/Marker3D10" unique_id=673453348]
+mesh = SubResource("CylinderMesh_wowpa")
+
+[node name="Marker3D11" type="Area3D" parent="SpawnZones" unique_id=649962068]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.741043, 2, -64.959045)
 
-[node name="Marker3D12" type="Marker3D" parent="SpawnZones" unique_id=993721018]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SpawnZones/Marker3D11" unique_id=1599666212]
+shape = SubResource("CylinderShape3D_3dryh")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="SpawnZones/Marker3D11" unique_id=1933015024]
+mesh = SubResource("CylinderMesh_wowpa")
+
+[node name="Marker3D12" type="Area3D" parent="SpawnZones" unique_id=715119563]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.69469404, 11.350659, 6.755638)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SpawnZones/Marker3D12" unique_id=776809394]
+shape = SubResource("CylinderShape3D_3dryh")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="SpawnZones/Marker3D12" unique_id=1439035871]
+mesh = SubResource("CylinderMesh_wowpa")
