@@ -23,9 +23,48 @@ uniform float star_intensity: hint_range(0.0, 1.0) = 1.0;
 uniform float star_axis_speed: hint_range(0.0, 0.5) = 0.051;  
 uniform int star_move_mode: hint_range(0, 3) = 1;  
 
+// Double vision parameters
+group_uniforms double;
+uniform float double_offset: hint_range(0.0, 0.1) = 0.1;
+uniform float double_angle: hint_range(0.0, 6.28318) = 0.0;
+uniform float double_intensity: hint_range(0.0, 1.0) = 0.5;
+
+group_uniforms blur;
+uniform float blur_amount: hint_range(0.0, 1) = 0.004;
+uniform int blur_samples: hint_range(1, 8) = 4;
+
 // Helper function for random number generation.
 float random(vec2 st) {
     return fract(sin(dot(st, vec2(12.9898, 78.233))) * 43758.5453123);
+}
+
+vec3 blur_sample_chromatic(
+    sampler2D tex,
+    vec2 uv_r,
+    vec2 uv_g,
+    vec2 uv_b,
+    vec2 dir,
+    float amount,
+    int samples
+) {
+    float r = 0.0;
+    float g = 0.0;
+    float b = 0.0;
+    float total = 0.0;
+
+    for (int i = -samples; i <= samples; i++) {
+        float t = float(i) / float(samples);
+        float weight = 1.0 - abs(t);
+        vec2 offset = dir * t * amount;
+
+        r += texture(tex, uv_r + offset).r * weight;
+        g += texture(tex, uv_g + offset).g * weight;
+        b += texture(tex, uv_b + offset).b * weight;
+
+        total += weight;
+    }
+
+    return vec3(r, g, b) / total;
 }
 
 void fragment() {
@@ -42,10 +81,68 @@ void fragment() {
     vec2 blue_uv  = distorted_uv - wave_offset * chroma_amount;
     vec2 green_uv = distorted_uv;
     
-    float r = texture(screen_texture, red_uv).r;
-    float g = texture(screen_texture, green_uv).g;
-    float b = texture(screen_texture, blue_uv).b;
-    vec4 scene_color = vec4(r, g, b, 1.0);
+// Double vision direction
+vec2 dv_dir = vec2(cos(double_angle), sin(double_angle)) * double_offset;
+
+// Blur direction (perpendicular looks nice)
+vec2 blur_dir = vec2(-dv_dir.y, dv_dir.x);
+
+// --- FIRST SAMPLE ---
+vec2 red_uv_1   = red_uv   + dv_dir;
+vec2 green_uv_1 = green_uv + dv_dir;
+vec2 blue_uv_1  = blue_uv  + dv_dir;
+
+float r1 = texture(screen_texture, red_uv_1).r;
+float g1 = texture(screen_texture, green_uv_1).g;
+float b1 = texture(screen_texture, blue_uv_1).b;
+
+//vec3 col1 = vec3(r1, g1, b1);
+// --- FIRST EYE (blurred) ---
+vec3 col1 = blur_sample_chromatic(
+    screen_texture,
+    red_uv_1,
+    green_uv_1,
+    blue_uv_1,
+    blur_dir,
+    blur_amount,
+    blur_samples
+);
+
+// --- SECOND SAMPLE ---
+vec2 red_uv_2   = red_uv   - dv_dir;
+vec2 green_uv_2 = green_uv - dv_dir;
+vec2 blue_uv_2  = blue_uv  - dv_dir;
+
+float r2 = texture(screen_texture, red_uv_2).r;
+float g2 = texture(screen_texture, green_uv_2).g;
+float b2 = texture(screen_texture, blue_uv_2).b;
+
+//vec3 col2 = vec3(r2, g2, b2);
+// --- SECOND EYE (blurred) ---
+vec3 col2 = blur_sample_chromatic(
+    screen_texture,
+    red_uv_2,
+    green_uv_2,
+    blue_uv_2,
+    blur_dir,
+    blur_amount,
+    blur_samples
+);
+
+// Blend the two images
+vec3 doubled = mix(col1, col2, 0.5);
+
+// Blend with original (intensity control)
+//vec3 original = vec3(
+    //texture(screen_texture, red_uv).r,
+    //texture(screen_texture, green_uv).g,
+    //texture(screen_texture, blue_uv).b
+//);
+
+//vec3 final_scene = mix(original, doubled, double_intensity);
+vec3 final_scene = doubled;
+
+vec4 scene_color = vec4(final_scene, 1.0);
     
     // Mix the scene color with the sphere tint.
     vec3 final_color = mix(scene_color.rgb, sphere_color.rgb, sphere_color.a);
