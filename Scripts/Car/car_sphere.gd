@@ -34,24 +34,68 @@ extends Node3D
 @export var handbrake_brake_force = 9.0 # how quickly handbrake scrubs speed when held straight
 @export var drift_entry_rate = 4.0 # how quickly drift handling ramps in
 @export var drift_exit_rate = 6.0 # how quickly drift handling ramps out
+@export var ground_align_speed: float = 10.0
+@export var ground_normal_smoothing: float = 14.0
 
-var sphere_offset := Vector3(0, -1, 0)
+@export var sphere_offset: Vector3 = Vector3(0, -1, 0)
 # User input
 var speed_input = 0.0
 var rotate_input = 0.0
 var drift_blend: float = 0.0
+var _mesh_global_scale: Vector3 = Vector3.ONE
+var _smoothed_ground_normal: Vector3 = Vector3.UP
+var _has_ground_sample: bool = false
+
+func _current_scaled_offset() -> Vector3:
+	# Keep mesh centered on the physics sphere even when the car root is scaled.
+	return sphere_offset * car_mesh.global_basis.get_scale().y
+
+func _update_smoothed_ground_normal(delta: float, grounded: bool) -> void:
+	var blend := clampf(ground_normal_smoothing * delta, 0.0, 1.0)
+	if grounded:
+		var normal := ground_ray.get_collision_normal().normalized()
+		if _has_ground_sample:
+			# Use linear blend + normalize to avoid slerp axis normalization failures on edge-case normals.
+			_smoothed_ground_normal = _smoothed_ground_normal.lerp(normal, blend).normalized()
+		else:
+			_smoothed_ground_normal = normal
+			_has_ground_sample = true
+	else:
+		_smoothed_ground_normal = _smoothed_ground_normal.lerp(Vector3.UP, blend).normalized()
+		_has_ground_sample = false
+
+func _align_basis_with_up(current_basis: Basis, new_up: Vector3) -> Basis:
+	var up := new_up.normalized()
+	var forward := current_basis.z - (up * current_basis.z.dot(up))
+	if forward.length_squared() < 0.0001:
+		forward = current_basis.x.cross(up)
+	if forward.length_squared() < 0.0001:
+		forward = Vector3.FORWARD
+	forward = forward.normalized()
+
+	var right := up.cross(forward).normalized()
+	forward = right.cross(up).normalized()
+	return Basis(right, up, forward).orthonormalized()
+
+func _restore_mesh_global_scale() -> void:
+	var normalized_basis := car_mesh.global_basis.orthonormalized()
+	car_mesh.global_basis = normalized_basis.scaled(_mesh_global_scale)
 
 func _ready() -> void:
 	# Ball is top_level, so it ignores parent placement unless we place it explicitly at startup.
-	ball.global_position = global_position - sphere_offset
+	var offset := _current_scaled_offset()
+	ball.global_position = global_position - offset
 	ball.linear_velocity = Vector3.ZERO
 	ball.angular_velocity = Vector3.ZERO
+
+	_mesh_global_scale = car_mesh.global_basis.get_scale()
 
 	ground_ray.add_exception(ball)
 
 func _physics_process(delta: float) -> void:
 	# Keep the visual car and camera rig attached to the rolling physics body.
-	global_position = ball.global_position + sphere_offset
+	var offset := _current_scaled_offset()
+	global_position = ball.global_position + offset
 
 	# Sample controls in physics step so force + steering use the same frame.
 	var throttle_input := Input.get_action_strength("forward") - Input.get_action_strength("back")
@@ -147,9 +191,8 @@ func _physics_process(delta: float) -> void:
 			active_turn_speed *= lerpf(1.0, drift_turn_speed_multiplier, drift_steer_blend)
 			turn_angle *= lerpf(1.0, drift_steer_multiplier, drift_steer_blend)
 
-		var new_basis = car_mesh.global_transform.basis.rotated(car_mesh.global_transform.basis.y, turn_angle)
-		car_mesh.global_transform.basis = car_mesh.global_transform.basis.slerp(new_basis, active_turn_speed * delta)
-		car_mesh.global_transform = car_mesh.global_transform.orthonormalized()
+		var new_basis := car_mesh.global_basis.rotated(car_mesh.global_basis.y, turn_angle)
+		car_mesh.global_basis = car_mesh.global_basis.slerp(new_basis, clampf(active_turn_speed * delta, 0.0, 1.0))
 		
 		# Tilt the car body
 		var t = -rotate_input * absf(forward_speed) / maxf(body_tilt, 0.001)
@@ -157,14 +200,8 @@ func _physics_process(delta: float) -> void:
 	else:
 		body_mesh.rotation.z = lerpf(body_mesh.rotation.z, 0.0, interpolation_speed * delta)
 		
-	# Align with ground only when raycast has a valid hit.
-	if grounded:
-		var n = ground_ray.get_collision_normal()
-		var xform = align_with_y(car_mesh.global_transform, n.normalized())
-		car_mesh.global_transform = car_mesh.global_transform.interpolate_with(xform, interpolation_speed * delta)
-	
-func align_with_y(xform, new_y):
-	xform.basis.y = new_y
-	xform.basis.x = -xform.basis.z.cross(new_y)
-	xform.basis = xform.basis.orthonormalized()
-	return xform
+	# Smooth and stabilize orientation through slope transitions.
+	_update_smoothed_ground_normal(delta, grounded)
+	var target_basis := _align_basis_with_up(car_mesh.global_basis.orthonormalized(), _smoothed_ground_normal)
+	car_mesh.global_basis = car_mesh.global_basis.slerp(target_basis, clampf(ground_align_speed * delta, 0.0, 1.0))
+	_restore_mesh_global_scale()
