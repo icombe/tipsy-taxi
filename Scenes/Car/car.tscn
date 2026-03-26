@@ -141,3 +141,6 @@ transform = Transform3D(-1, 5.113862e-08, -7.090545e-08, 1.4859138e-08, 0.898686
 transform = Transform3D(1, -1.0658141e-14, 7.1054274e-15, 0, 0.99999976, 0, -7.1054274e-15, 0, 0.99999976, 6.67913e-08, 0.20154476, -0.79661894)
 mesh = SubResource("QuadMesh_nkh8f")
 script = ExtResource("4_afscr")
+
+[node name="ArrowAnchor" type="Node3D" parent="." unique_id=395319858]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6996024, -0.20365286)
