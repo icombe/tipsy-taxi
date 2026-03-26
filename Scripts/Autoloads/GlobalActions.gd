@@ -11,7 +11,7 @@ signal impairment_tier_changed(previous_tier: int, new_tier: int)
 const IMPAIRMENT_MARKERS := [25, 50, 75, 100]
 
 @export_range(0.1, 100.0, 0.1) var drink_amount_percent: float = 20.0
-@export_range(0.1, 100.0, 0.1) var impairment_decay_per_second: float = 6.0
+@export_range(0.1, 100.0, 0.1) var impairment_decay_per_second: float = 1.0 # 6
 @export_range(0.0, 5.0, 0.01) var multiplier_scale: float = 1.0
 
 var impairment_percent: float = 0.0
