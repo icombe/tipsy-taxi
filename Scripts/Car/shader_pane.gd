@@ -3,7 +3,7 @@ extends MeshInstance3D
 var material: ShaderMaterial
 
 var frequency: float = 0.1
-var amplitude: float = 0.1
+var amplitude: float = 0.08 
 var total_time: float = 0.0
 
 # Called when the node enters the scene tree for the first time.
