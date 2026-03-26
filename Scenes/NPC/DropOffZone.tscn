@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://cm235r3t68ug0"]
+
+[ext_resource type="Script" uid="uid://blk1jc20qpcvi" path="res://Scenes/NPC/drop_off_zone.gd" id="1_b8xcb"]
+
+[node name="DropOffZone" type="Node3D" unique_id=2073571813]
+script = ExtResource("1_b8xcb")
+npc_manager_path = NodePath(".")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=753847178]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=617823650]
