@@ -9,6 +9,17 @@
 radius = 0.33154297
 height = 2.4143066
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bjna2"]
+albedo_color = Color(1, 1, 0, 1)
+emission_enabled = true
+emission_energy_multiplier = 2.0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_0s07e"]
+material = SubResource("StandardMaterial3D_bjna2")
+top_radius = 0.3
+bottom_radius = 0.0
+height = 1.5
+
 [node name="NPC" type="Node3D" unique_id=1098403523 groups=["npcs"]]
 process_mode = 1
 script = ExtResource("1_xxsvc")
@@ -50,3 +61,8 @@ wait_time = 5.0
 one_shot = true
 
 [node name="ArrowAnchor" type="Node3D" parent="." unique_id=1464813649]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.600361, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ArrowAnchor" unique_id=868552677]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.203589, 0)
+mesh = SubResource("CylinderMesh_0s07e")

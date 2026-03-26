@@ -10,6 +10,10 @@ func add_points(base_points: int):
 	score += final_points
 	emit_signal("score_updated", score)
 
+func add_raw_points(points: int):
+	score += max(points, 0)
+	emit_signal("score_updated", score)
+
 func add_delivery():
 	add_points(100)
 

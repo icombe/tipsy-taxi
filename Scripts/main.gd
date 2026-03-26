@@ -31,8 +31,7 @@ func _ready() -> void:
 	_set_state(AppState.TITLE)
 
 func _on_start_requested() -> void:
-	GlobalActions.reset_impairment()
-	ScoreManager.reset_score()
+	_restart_game()
 	_set_state(AppState.PLAYING)
 
 func _on_restart_requested() -> void:

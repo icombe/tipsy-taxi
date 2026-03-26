@@ -3,17 +3,49 @@ extends Node
 @export var npc_scene: PackedScene = preload("res://Scenes/NPC/npc.tscn")
 @export var delivery_time_seconds: float = 60.0
 @export var post_dropoff_cooldown_seconds: float = 10.0
+@export var minimum_dropoff_distance: float = 120.0
+@export var base_delivery_points: int = 250
+@export var impairment_multiplier_scale: float = 1.0
+@export var guidance_yaw_offset_degrees: float = 0.0
 
 var _npcs: Array[Node3D] = []
+var _spawn_points: Array[Node3D] = []
 var _active_pickup_npc: Node3D = null
 var _carried_npc: Node3D = null
 var _player_car: Node3D = null
+var _dropoff_zone: Node3D = null
+var _active_dropoff_position: Vector3 = Vector3.ZERO
+var _guidance_target_position: Vector3 = Vector3.ZERO
+var _guidance_arrow_pivot: Node3D = null
+var _trip_elapsed_seconds: float = 0.0
+var _trip_impairment_integral: float = 0.0
+var _game_over: bool = false
 
 func _ready() -> void:
 	randomize()
 	_find_player_car()
+	_find_dropoff_zone()
+	_connect_timer_signals()
+	_ensure_guidance_arrow()
 	_spawn_npcs_from_markers()
 	_select_next_pickup_npc()
+	set_process(true)
+
+func _process(delta: float) -> void:
+	if _carried_npc and not _game_over:
+		_trip_elapsed_seconds += delta
+		_trip_impairment_integral += GlobalActions.get_impairment_ratio() * delta
+
+	_update_guidance_arrow()
+
+func _connect_timer_signals() -> void:
+	if DeliveryTimer.has_signal("timer_expired") and not DeliveryTimer.timer_expired.is_connected(_on_delivery_timer_expired):
+		DeliveryTimer.timer_expired.connect(_on_delivery_timer_expired)
+
+func _find_dropoff_zone() -> void:
+	_dropoff_zone = get_node_or_null("../DropOffZone") as Node3D
+	if _dropoff_zone and _dropoff_zone.has_method("set_zone_active"):
+		_dropoff_zone.call("set_zone_active", false)
 
 func _find_player_car() -> void:
 	var fallback_car := get_node_or_null("../Car") as Node3D
@@ -24,6 +56,78 @@ func _find_player_car() -> void:
 	var cars := get_tree().get_nodes_in_group("player_car")
 	if not cars.is_empty():
 		_player_car = cars[0] as Node3D
+
+func _ensure_guidance_arrow() -> void:
+	if not _player_car:
+		return
+
+	var anchor := _player_car.get_node_or_null("ArrowAnchor") as Node3D
+	if not anchor:
+		anchor = _player_car
+
+	if is_instance_valid(_guidance_arrow_pivot):
+		return
+
+	_guidance_arrow_pivot = Node3D.new()
+	_guidance_arrow_pivot.name = "GuidanceArrow"
+	_guidance_arrow_pivot.position = Vector3.ZERO
+	anchor.add_child(_guidance_arrow_pivot)
+
+	var arrow_mesh := MeshInstance3D.new()
+	arrow_mesh.name = "ArrowVisual"
+	var arrow_tip := CylinderMesh.new()
+	arrow_tip.top_radius = 0.0
+	arrow_tip.bottom_radius = 0.22
+	arrow_tip.height = 0.65
+	arrow_mesh.mesh = arrow_tip
+	arrow_mesh.rotation_degrees = Vector3(90.0, 0.0, 0.0)
+	arrow_mesh.position = Vector3(0.0, 0.0, 0.65)
+
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = Color(0.98, 0.75, 0.12, 1.0)
+	mat.emission_enabled = true
+	mat.emission = Color(0.98, 0.75, 0.12, 1.0)
+	arrow_mesh.material_override = mat
+	_guidance_arrow_pivot.add_child(arrow_mesh)
+	_guidance_arrow_pivot.visible = _guidance_target_position != Vector3.ZERO and not _game_over
+
+func _set_guidance_target(position: Vector3, is_active: bool) -> void:
+	_guidance_target_position = position
+	if not is_instance_valid(_guidance_arrow_pivot):
+		_ensure_guidance_arrow()
+	if is_instance_valid(_guidance_arrow_pivot):
+		_guidance_arrow_pivot.visible = is_active
+
+func _update_guidance_arrow() -> void:
+	if not _player_car:
+		_find_player_car()
+	if not _player_car:
+		return
+
+	if not is_instance_valid(_guidance_arrow_pivot):
+		_ensure_guidance_arrow()
+	if not is_instance_valid(_guidance_arrow_pivot):
+		return
+
+	if not _guidance_arrow_pivot.visible:
+		return
+
+	if _carried_npc and is_instance_valid(_dropoff_zone):
+		_guidance_target_position = (_dropoff_zone as Node3D).global_position
+
+	var parent_node := _guidance_arrow_pivot.get_parent() as Node3D
+	if not parent_node:
+		return
+
+	var local_target := parent_node.to_local(_guidance_target_position)
+	var to_target_local := local_target - _guidance_arrow_pivot.position
+	to_target_local.y = 0.0
+	if to_target_local.length_squared() < 0.01:
+		return
+
+	# Keep guidance rotation planar and deterministic for stable directional feedback.
+	var yaw := atan2(to_target_local.x, to_target_local.z)
+	_guidance_arrow_pivot.rotation.y = yaw + deg_to_rad(guidance_yaw_offset_degrees)
 
 func _get_car_impact_velocity(car: Node3D) -> Vector3:
 	if not car:
@@ -42,6 +146,7 @@ func _spawn_npcs_from_markers() -> void:
 		child.queue_free()
 
 	_npcs.clear()
+	_spawn_points.clear()
 	_active_pickup_npc = null
 	_carried_npc = null
 
@@ -51,19 +156,21 @@ func _spawn_npcs_from_markers() -> void:
 		return
 
 	for marker in spawn_root.get_children():
-		if not marker is Marker3D:
+		if not marker is Node3D:
 			continue
+
+		_spawn_points.append(marker as Node3D)
 
 		var npc := npc_scene.instantiate() as Node3D
 		if not npc:
 			continue
 
 		add_child(npc)
-		npc.global_transform = (marker as Marker3D).global_transform
+		npc.global_transform = (marker as Node3D).global_transform
 		_npcs.append(npc)
 
 		if npc.has_method("set_home_transform"):
-			npc.call("set_home_transform", (marker as Marker3D).global_transform)
+			npc.call("set_home_transform", (marker as Node3D).global_transform)
 		if npc.has_method("set_player_car") and _player_car:
 			npc.call("set_player_car", _player_car)
 		if npc.has_method("set_awaiting_pickup"):
@@ -76,8 +183,34 @@ func _spawn_npcs_from_markers() -> void:
 		if npc.has_signal("cooldown_finished"):
 			npc.connect("cooldown_finished", _on_npc_available_again)
 
+func _pick_dropoff_position_for(pickup_position: Vector3) -> Vector3:
+	if _spawn_points.is_empty():
+		return pickup_position + Vector3(0.0, 0.0, 60.0)
+
+	var candidates: Array[Node3D] = []
+	var fallback_marker: Node3D = _spawn_points[0]
+	var farthest_distance_sq := -1.0
+
+	for marker in _spawn_points:
+		if not is_instance_valid(marker):
+			continue
+
+		var distance_sq := pickup_position.distance_squared_to(marker.global_position)
+		if distance_sq > farthest_distance_sq:
+			farthest_distance_sq = distance_sq
+			fallback_marker = marker
+
+		if distance_sq >= minimum_dropoff_distance * minimum_dropoff_distance:
+			candidates.append(marker)
+
+	if candidates.is_empty():
+		return fallback_marker.global_position
+
+	var random_marker := candidates[randi() % candidates.size()]
+	return random_marker.global_position
+
 func _select_next_pickup_npc() -> void:
-	if _carried_npc:
+	if _carried_npc or _game_over:
 		return
 
 	var eligible: Array[Node3D] = []
@@ -89,6 +222,7 @@ func _select_next_pickup_npc() -> void:
 
 	if eligible.is_empty():
 		_active_pickup_npc = null
+		_set_guidance_target(Vector3.ZERO, false)
 		return
 
 	for npc in _npcs:
@@ -98,8 +232,16 @@ func _select_next_pickup_npc() -> void:
 	_active_pickup_npc = eligible[randi() % eligible.size()]
 	if _active_pickup_npc and _active_pickup_npc.has_method("set_awaiting_pickup"):
 		_active_pickup_npc.call("set_awaiting_pickup", true)
+		_active_dropoff_position = _pick_dropoff_position_for(_active_pickup_npc.global_position)
+		_set_guidance_target(_active_pickup_npc.global_position, true)
+
+	if _dropoff_zone and _dropoff_zone.has_method("set_zone_active"):
+		_dropoff_zone.call("set_zone_active", false)
 
 func _on_npc_car_contacted(npc: Node3D, car: Node3D) -> void:
+	if _game_over:
+		return
+
 	if _carried_npc and npc != _carried_npc:
 		if npc and npc.has_method("hit_by_car"):
 			npc.call("hit_by_car", _get_car_impact_velocity(car))
@@ -109,6 +251,16 @@ func _on_npc_car_contacted(npc: Node3D, car: Node3D) -> void:
 		_carried_npc = npc
 		_active_pickup_npc = null
 		npc.call("pickup_into_car", car)
+		_trip_elapsed_seconds = 0.0
+		_trip_impairment_integral = 0.0
+		if _dropoff_zone and _dropoff_zone.has_method("set_dropoff_position"):
+			_dropoff_zone.call("set_dropoff_position", _active_dropoff_position)
+		if _dropoff_zone and _dropoff_zone.has_method("set_zone_active"):
+			_dropoff_zone.call("set_zone_active", true)
+		if is_instance_valid(_dropoff_zone):
+			_set_guidance_target((_dropoff_zone as Node3D).global_position, true)
+		else:
+			_set_guidance_target(_active_dropoff_position, true)
 		DeliveryTimer.start_timer(delivery_time_seconds)
 	else:
 		if npc and npc.has_method("hit_by_car"):
@@ -118,11 +270,44 @@ func _on_npc_available_again(_npc: Node3D) -> void:
 	if not _active_pickup_npc and not _carried_npc:
 		_select_next_pickup_npc()
 
-func on_player_entered_dropoff(dropoff_position: Vector3) -> void:
-	if not _carried_npc:
+func on_player_entered_dropoff(_dropoff_position: Vector3) -> void:
+	if not _carried_npc or _game_over:
 		return
 
-	_carried_npc.call("drop_off_at", dropoff_position, post_dropoff_cooldown_seconds)
+	var time_ratio := clampf(DeliveryTimer.time_remaining / maxf(delivery_time_seconds, 0.001), 0.0, 1.0)
+	var average_impairment_ratio := 0.0
+	if _trip_elapsed_seconds > 0.001:
+		average_impairment_ratio = clampf(_trip_impairment_integral / _trip_elapsed_seconds, 0.0, 1.0)
+	var impairment_multiplier := 1.0 + (average_impairment_ratio * impairment_multiplier_scale)
+	var awarded_points := int(round(base_delivery_points * time_ratio * impairment_multiplier))
+
+	if ScoreManager.has_method("add_raw_points"):
+		ScoreManager.add_raw_points(awarded_points)
+	else:
+		ScoreManager.add_points(awarded_points)
+
+	_carried_npc.call("drop_off_at", _active_dropoff_position, post_dropoff_cooldown_seconds)
 	_carried_npc = null
+	_trip_elapsed_seconds = 0.0
+	_trip_impairment_integral = 0.0
 	DeliveryTimer.stop_timer()
+
+	if _dropoff_zone and _dropoff_zone.has_method("set_zone_active"):
+		_dropoff_zone.call("set_zone_active", false)
+	_set_guidance_target(Vector3.ZERO, false)
 	_select_next_pickup_npc()
+
+func _on_delivery_timer_expired() -> void:
+	if _game_over:
+		return
+
+	_game_over = true
+	if _dropoff_zone and _dropoff_zone.has_method("set_zone_active"):
+		_dropoff_zone.call("set_zone_active", false)
+	_set_guidance_target(Vector3.ZERO, false)
+
+	for npc in _npcs:
+		if is_instance_valid(npc) and npc.has_method("set_awaiting_pickup"):
+			npc.call("set_awaiting_pickup", false)
+
+	push_warning("Delivery failed: timer expired. Game loop halted.")

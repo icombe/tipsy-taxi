@@ -10,7 +10,7 @@
 bounce = 0.05
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_7v5b4"]
-radius = 1.0
+radius = 1.5
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_sphere_fx"]
 render_priority = 0
@@ -37,8 +37,9 @@ material = SubResource("ShaderMaterial_sphere_fx")
 size = Vector2(3, 3)
 
 [node name="CarSphere" type="Node3D" unique_id=1820419133 groups=["player_car"]]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
 script = ExtResource("1_lqq7m")
-acceleration = 75.0
+acceleration = 85.0
 steering = 19.0
 steering_high_speed = 5.5
 turn_speed = 4.0
@@ -61,7 +62,7 @@ drift_entry_rate = 2.8
 drift_exit_rate = 6.5
 
 [node name="Ball" type="RigidBody3D" parent="." unique_id=1042766579]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 top_level = true
 collision_mask = 15
 physics_material_override = SubResource("PhysicsMaterial_lqq7m")
@@ -90,5 +91,6 @@ mesh = SubResource("QuadMesh_sphere_fx")
 script = ExtResource("4_shdr")
 
 [node name="ArrowAnchor" type="Node3D" parent="." unique_id=282526731]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7759962, -0.20365286)
 
 [editable path="taxi"]
