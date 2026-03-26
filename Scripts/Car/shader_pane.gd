@@ -3,7 +3,7 @@ extends MeshInstance3D
 var material: ShaderMaterial
 
 var frequency: float = 0.1
-var amplitude: float = 0.08 
+var amplitude: float = 0.04 
 var total_time: float = 0.0
 
 # Called when the node enters the scene tree for the first time.
@@ -22,7 +22,7 @@ func _process(delta: float) -> void:
 	var oscillation_amount = cos(total_time * frequency * 2.0 * PI) * amplitude
 	var impairment_ratio := GlobalActions.get_impairment_ratio()
 	
-	var wave_amplitude = impairment_ratio * 0.02
+	var wave_amplitude = impairment_ratio * 0.01
 	if material:
 		material.set_shader_parameter("wave_amplitude", wave_amplitude)
 		material.set_shader_parameter("double_offset", oscillation_amount*impairment_ratio)

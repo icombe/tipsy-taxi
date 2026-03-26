@@ -38,12 +38,12 @@ size = Vector2(3, 3)
 
 [node name="CarSphere" type="Node3D" unique_id=1820419133 groups=["player_car"]]
 script = ExtResource("1_lqq7m")
-acceleration = 75.0
+acceleration = 750.0
 steering = 19.0
 steering_high_speed = 5.5
 turn_speed = 4.0
 turn_stop_limit = 0.35
-max_speed = 1000.0
+max_speed = 100000000.0
 max_reverse_speed = 16.0
 lateral_grip = 18.0
 rolling_resistance = 5.0

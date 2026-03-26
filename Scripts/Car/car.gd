@@ -25,6 +25,7 @@ func _physics_process(delta: float) -> void:
 	steering = lerp(steering, steering_input * 0.3, delta * 5) # 0.4-0.5
 	var acceleration = Input.get_axis("back", "forward")
 	var rpm : float = 0.0
+	var handbrake_pressed := Input.get_action_strength("handbrake") > 0.1
 	
 	# If testing for score use return
 	if Input.is_action_just_pressed("ui_accept"):
@@ -40,7 +41,7 @@ func _physics_process(delta: float) -> void:
 		print("Y pressed")
 		DeliveryTimer.stop_timer()
 	
-	if acceleration != -1.0:
+	if acceleration != -1.0 and !handbrake_pressed:
 		rpm = $BackLeftWheel.get_rpm()
 		$BackLeftWheel.engine_force = acceleration * max_torque * (1 - rpm/max_rpm) 
 		rpm = $BackRightWheel.get_rpm()
@@ -56,25 +57,35 @@ func _physics_process(delta: float) -> void:
 		$BackRightWheel.brake = 0
 	else:
 		if (global_transform.basis.z.dot(linear_velocity) > 0.5):
-			if $BackLeftWheel.get_skidinfo() != 1.0:
-				$BackLeftWheel.brake = 0
+			if handbrake_pressed:
+				$BackLeftWheel.brake = 10
+				$BackRightWheel.brake = 10
+				$FrontLeftWheel.brake = 10
+				$FrontRightWheel.brake = 10
+				$FrontLeftWheel.engine_force = 0
+				$FrontRightWheel.engine_force = 0
+				$BackLeftWheel.engine_force = 0
+				$BackRightWheel.engine_force = 0
 			else:
-				$BackLeftWheel.brake = braking_power
-				
-			if $BackRightWheel.get_skidinfo() != 1.0:
-				$BackRightWheel.brake = 0
-			else:
-				$BackRightWheel.brake = braking_power
-				
-			if $FrontLeftWheel.get_skidinfo() != 1.0:
-				$FrontLeftWheel.brake = 0
-			else:
-				$FrontLeftWheel.brake = braking_power
-				
-			if $FrontRightWheel.get_skidinfo() != 1.0:
-				$FrontRightWheel.brake = 0
-			else:
-				$FrontRightWheel.brake = braking_power
+				if $BackLeftWheel.get_skidinfo() != 1.0:
+					$BackLeftWheel.brake = 0
+				else:
+					$BackLeftWheel.brake = braking_power
+					
+				if $BackRightWheel.get_skidinfo() != 1.0:
+					$BackRightWheel.brake = 0
+				else:
+					$BackRightWheel.brake = braking_power
+					
+				if $FrontLeftWheel.get_skidinfo() != 1.0:
+					$FrontLeftWheel.brake = 0
+				else:
+					$FrontLeftWheel.brake = braking_power
+					
+				if $FrontRightWheel.get_skidinfo() != 1.0:
+					$FrontRightWheel.brake = 0
+				else:
+					$FrontRightWheel.brake = braking_power
 		else:
 			#print("reversing")
 			rpm = $BackLeftWheel.get_rpm()
@@ -85,7 +96,6 @@ func _physics_process(delta: float) -> void:
 			$FrontLeftWheel.engine_force = acceleration * max_torque * (1 - rpm/max_rpm) 
 			rpm = $FrontRightWheel.get_rpm()
 			$FrontRightWheel.engine_force = acceleration * max_torque * (1 - rpm/max_rpm)
-
 	
 	#if $BackLeftWheel.get_skidinfo() != 1.0 && acceleration == 1.0:
 		#print("guh")
