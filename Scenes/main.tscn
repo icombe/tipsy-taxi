@@ -5,6 +5,11 @@
 [ext_resource type="PackedScene" uid="uid://mubkkev4itg6" path="res://Scenes/game.tscn" id="5_kry3j"]
 [ext_resource type="PackedScene" uid="uid://8mlsgks2h34p" path="res://Scenes/GUI/options_menu.tscn" id="10_hptm8"]
 
+[sub_resource type="Environment" id="Environment_jjvhh"]
+glow_enabled = true
+
+[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_kry3j"]
+
 [node name="Main" type="Node" unique_id=519290397]
 script = ExtResource("1_kry3j")
 
@@ -18,3 +23,7 @@ visible = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.004531145, 0, 0)
 
 [node name="MusicManager" type="AudioStreamPlayer2D" parent="." unique_id=9712394]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1754490211]
+environment = SubResource("Environment_jjvhh")
+camera_attributes = SubResource("CameraAttributesPractical_kry3j")

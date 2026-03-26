@@ -6,6 +6,7 @@ var active: bool = false
 signal timer_updated(time_left)
 signal timer_started
 signal timer_stopped
+signal timer_expired
 
 func start_timer(seconds: float):
 	time_remaining = seconds
@@ -20,7 +21,10 @@ func stop_timer():
 func _process(delta):
 	if active:
 		time_remaining -= delta
-		emit_signal("timer_updated", time_remaining)
 		if time_remaining <= 0:
 			time_remaining = 0
+			emit_signal("timer_updated", time_remaining)
+			emit_signal("timer_expired")
 			stop_timer()
+		else:
+			emit_signal("timer_updated", time_remaining)

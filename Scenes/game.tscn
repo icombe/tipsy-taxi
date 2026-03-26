@@ -58,7 +58,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12.03478, 0)
 script = ExtResource("3_wowpa")
 
 [node name="DropOffZone" parent="." unique_id=2073571813 instance=ExtResource("4_wowpa")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.942606, 44.980225)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5446625, 44.980225)
 npc_manager_path = NodePath("../NPCContainer")
 
 [node name="Ground" type="MeshInstance3D" parent="." unique_id=1878889067]

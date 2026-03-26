@@ -14,7 +14,17 @@ func _ready() -> void:
 		push_error("DropOffZone: Missing child Area3D named 'Area3D'.")
 		return
 
+	set_zone_active(false)
 	_trigger_area.body_entered.connect(_on_body_entered)
+
+func set_dropoff_position(world_position: Vector3) -> void:
+	global_position = world_position
+
+func set_zone_active(is_active: bool) -> void:
+	visible = is_active
+	if _trigger_area:
+		_trigger_area.set_deferred("monitoring", is_active)
+		_trigger_area.set_deferred("monitorable", is_active)
 
 func _on_body_entered(body: Node) -> void:
 	if not body.is_in_group("player_car"):
