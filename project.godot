@@ -27,7 +27,7 @@ buses/default_bus_layout="uid://bqcka8j36mhrn"
 GlobalActions="*res://Scripts/Autoloads/GlobalActions.gd"
 UIAudio="*uid://uk7dveytomyk"
 ScoreManager="*uid://cr2ye0xg3ipjd"
-DeliveryTimer="*uid://4n6bnedhb43j"
+DeliveryTimer="*res://Scripts/DeliveryTimer.gd"
 
 [display]
 

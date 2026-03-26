@@ -1,9 +1,10 @@
 [gd_scene format=3 uid="uid://mubkkev4itg6"]
 
-[ext_resource type="PackedScene" uid="uid://dl6xmfyam4tbg" path="res://Scenes/Car/car.tscn" id="1_ebmjs"]
 [ext_resource type="PackedScene" uid="uid://dk4xotctmfubu" path="res://Scenes/GUI/hud.tscn" id="1_wrm1d"]
 [ext_resource type="Texture2D" uid="uid://c2nrftaf3uekj" path="res://Assets/Images/icon.svg" id="2_qxrlw"]
+[ext_resource type="PackedScene" uid="uid://bmoueionbcl0m" path="res://Scenes/Car/car_sphere.tscn" id="2_wowpa"]
 [ext_resource type="Script" uid="uid://mcf1qdid2p7l" path="res://Scripts/NPC/npc_manager.gd" id="3_wowpa"]
+[ext_resource type="PackedScene" uid="uid://cm235r3t68ug0" path="res://Scenes/NPC/DropOffZone.tscn" id="4_wowpa"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wrm1d"]
 albedo_texture = ExtResource("2_qxrlw")
@@ -50,11 +51,15 @@ bottom_radius = 2.0
 
 [node name="HUD" parent="." unique_id=345740194 instance=ExtResource("1_wrm1d")]
 
-[node name="Car" parent="." unique_id=293859819 instance=ExtResource("1_ebmjs")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12.899231, 0)
+[node name="CarSphere" parent="." unique_id=1820419133 instance=ExtResource("2_wowpa")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12.105927, 0)
 
 [node name="NPCContainer" type="Node" parent="." unique_id=845274865]
 script = ExtResource("3_wowpa")
+
+[node name="DropOffZone" parent="." unique_id=2073571813 instance=ExtResource("4_wowpa")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.942606, 44.980225)
+npc_manager_path = NodePath("../NPCContainer")
 
 [node name="Ground" type="MeshInstance3D" parent="." unique_id=1878889067]
 transform = Transform3D(518.5352, 0, 0, 0, 1, 0, 0, 0, 654.6784, 0, 1.0540295, 0)
@@ -673,6 +678,7 @@ collision_layer = 0
 shape = SubResource("CylinderShape3D_3dryh")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="SpawnZones/Marker3D" unique_id=593289747]
+visible = false
 mesh = SubResource("CylinderMesh_wowpa")
 
 [node name="Marker3D2" type="Area3D" parent="SpawnZones" unique_id=1420254541]
@@ -682,6 +688,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -104.27374, 2, 229.71393)
 shape = SubResource("CylinderShape3D_3dryh")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="SpawnZones/Marker3D2" unique_id=2124597564]
+visible = false
 mesh = SubResource("CylinderMesh_wowpa")
 
 [node name="Marker3D3" type="Area3D" parent="SpawnZones" unique_id=195522047]
@@ -691,6 +698,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 89.82597, 2, 114.24167)
 shape = SubResource("CylinderShape3D_3dryh")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="SpawnZones/Marker3D3" unique_id=665179298]
+visible = false
 mesh = SubResource("CylinderMesh_wowpa")
 
 [node name="Marker3D4" type="Area3D" parent="SpawnZones" unique_id=593130516]
@@ -700,6 +708,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.113861084, 2, 277.0574)
 shape = SubResource("CylinderShape3D_3dryh")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="SpawnZones/Marker3D4" unique_id=2144234775]
+visible = false
 mesh = SubResource("CylinderMesh_wowpa")
 
 [node name="Marker3D5" type="Area3D" parent="SpawnZones" unique_id=1221638568]
@@ -709,6 +718,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -173.26685, 2, 277.0574)
 shape = SubResource("CylinderShape3D_3dryh")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="SpawnZones/Marker3D5" unique_id=1748803190]
+visible = false
 mesh = SubResource("CylinderMesh_wowpa")
 
 [node name="Marker3D6" type="Area3D" parent="SpawnZones" unique_id=1171066299]
@@ -718,6 +728,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -104.20546, 2, 10.316818)
 shape = SubResource("CylinderShape3D_3dryh")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="SpawnZones/Marker3D6" unique_id=1337222973]
+visible = false
 mesh = SubResource("CylinderMesh_wowpa")
 
 [node name="Marker3D7" type="Area3D" parent="SpawnZones" unique_id=1495047683]
@@ -727,6 +738,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -193.57442, 2, -45.761307)
 shape = SubResource("CylinderShape3D_3dryh")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="SpawnZones/Marker3D7" unique_id=913183919]
+visible = false
 mesh = SubResource("CylinderMesh_wowpa")
 
 [node name="Marker3D8" type="Area3D" parent="SpawnZones" unique_id=1473069654]
@@ -736,6 +748,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.856186, 2, -246.7347)
 shape = SubResource("CylinderShape3D_3dryh")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="SpawnZones/Marker3D8" unique_id=212438434]
+visible = false
 mesh = SubResource("CylinderMesh_wowpa")
 
 [node name="Marker3D9" type="Area3D" parent="SpawnZones" unique_id=950642590]
@@ -745,6 +758,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 180.07469, 2, 29.98317)
 shape = SubResource("CylinderShape3D_3dryh")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="SpawnZones/Marker3D9" unique_id=1984851376]
+visible = false
 mesh = SubResource("CylinderMesh_wowpa")
 
 [node name="Marker3D10" type="Area3D" parent="SpawnZones" unique_id=1192247602]
@@ -754,6 +768,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 86.8672, 2, -48.555084)
 shape = SubResource("CylinderShape3D_3dryh")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="SpawnZones/Marker3D10" unique_id=673453348]
+visible = false
 mesh = SubResource("CylinderMesh_wowpa")
 
 [node name="Marker3D11" type="Area3D" parent="SpawnZones" unique_id=649962068]
@@ -763,6 +778,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.741043, 2, -64.959045)
 shape = SubResource("CylinderShape3D_3dryh")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="SpawnZones/Marker3D11" unique_id=1933015024]
+visible = false
 mesh = SubResource("CylinderMesh_wowpa")
 
 [node name="Marker3D12" type="Area3D" parent="SpawnZones" unique_id=715119563]
@@ -772,4 +788,5 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.69469404, 11.350659, 6.755
 shape = SubResource("CylinderShape3D_3dryh")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="SpawnZones/Marker3D12" unique_id=1439035871]
+visible = false
 mesh = SubResource("CylinderMesh_wowpa")

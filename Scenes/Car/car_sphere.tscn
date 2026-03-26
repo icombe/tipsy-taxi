@@ -10,7 +10,7 @@ bounce = 0.05
 [sub_resource type="SphereShape3D" id="SphereShape3D_7v5b4"]
 radius = 1.0
 
-[node name="CarSphere" type="Node3D" unique_id=1820419133]
+[node name="CarSphere" type="Node3D" unique_id=1820419133 groups=["player_car"]]
 script = ExtResource("1_lqq7m")
 acceleration = 75.0
 steering = 19.0
@@ -57,5 +57,7 @@ script = ExtResource("3_cam")
 [node name="CameraPivot#Camera3D" type="Camera3D" parent="." unique_id=786908626]
 transform = Transform3D(-1, 5.113862e-08, -7.090545e-08, 1.3831137e-08, 0.89339495, 0.4492722, 8.632173e-08, 0.4492722, -0.89339495, 0, 4.02507, -6.0582833)
 current = true
+
+[node name="ArrowAnchor" type="Node3D" parent="." unique_id=282526731]
 
 [editable path="taxi"]
