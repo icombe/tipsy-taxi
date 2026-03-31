@@ -253,8 +253,9 @@ func _on_npc_car_contacted(npc: Node3D, car: Node3D) -> void:
 		npc.call("pickup_into_car", car)
 		_trip_elapsed_seconds = 0.0
 		_trip_impairment_integral = 0.0
-		if _dropoff_zone and _dropoff_zone.has_method("set_dropoff_position"):
-			_dropoff_zone.call("set_dropoff_position", _active_dropoff_position)
+		if is_instance_valid(_dropoff_zone):
+			# Use the manually placed Game child DropOffZone as the single active destination.
+			_active_dropoff_position = (_dropoff_zone as Node3D).global_position
 		if _dropoff_zone and _dropoff_zone.has_method("set_zone_active"):
 			_dropoff_zone.call("set_zone_active", true)
 		if is_instance_valid(_dropoff_zone):

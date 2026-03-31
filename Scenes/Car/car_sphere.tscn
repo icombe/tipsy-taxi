@@ -39,7 +39,7 @@ size = Vector2(3, 3)
 [node name="CarSphere" type="Node3D" unique_id=1820419133 groups=["player_car"]]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
 script = ExtResource("1_lqq7m")
-acceleration = 85.0
+acceleration = 105.0
 steering = 19.0
 steering_high_speed = 5.5
 turn_speed = 4.0
@@ -61,7 +61,7 @@ handbrake_brake_force = 11.0
 drift_entry_rate = 2.8
 drift_exit_rate = 6.5
 
-[node name="Ball" type="RigidBody3D" parent="." unique_id=1042766579]
+[node name="Ball" type="RigidBody3D" parent="." unique_id=1042766579 groups=["player_car"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 top_level = true
 collision_mask = 15
@@ -82,7 +82,7 @@ target_position = Vector3(0, -3, 0)
 script = ExtResource("3_cam")
 
 [node name="CameraPivot#Camera3D" type="Camera3D" parent="taxi/CameraPivot" unique_id=786908626]
-transform = Transform3D(-0.6666667, 3.4092405e-08, -4.72703e-08, 7.021995e-09, 0.58375555, 0.3219844, 5.7857278e-08, 0.3219844, -0.58375555, 0, 5.187024, -8.064399)
+transform = Transform3D(-0.6666667, 3.4092402e-08, -4.72703e-08, 7.021995e-09, 0.5837555, 0.32198438, 5.7857278e-08, 0.32198438, -0.5837555, 0, 5.3272295, -8.064399)
 current = true
 
 [node name="ShaderPane" type="MeshInstance3D" parent="taxi/CameraPivot/CameraPivot#Camera3D" unique_id=1799231121]
@@ -91,6 +91,6 @@ mesh = SubResource("QuadMesh_sphere_fx")
 script = ExtResource("4_shdr")
 
 [node name="ArrowAnchor" type="Node3D" parent="." unique_id=282526731]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7759962, -0.20365286)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5920513, -0.20365286)
 
 [editable path="taxi"]
