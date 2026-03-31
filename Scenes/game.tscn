@@ -20,6 +20,15 @@ material = SubResource("StandardMaterial3D_wrm1d")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_3dryh"]
 
+[sub_resource type="Curve3D" id="Curve3D_wowpa"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -66.897, 0, -174.811, -17.742, 0, 27.391, 17.742126, 0.12463379, -27.39096, 149.388, 0, -164.371, 30.06, 0, 49.095, -30.06, 0, -49.095, 147.222, 0, -282.317, 0, 0, 0, 0, 0, 0, -64.305, 0, -316.689),
+"tilts": PackedFloat32Array(0, 0, 0, 0)
+}
+point_count = 4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wowpa"]
+
 [sub_resource type="BoxMesh" id="BoxMesh_qxrlw"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_wrm1d"]
@@ -31,7 +40,12 @@ _data = {
 }
 point_count = 4
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wowpa"]
+[sub_resource type="Curve3D" id="Curve3D_i6g32"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 88.10921, -1.2041626, -272.67404, 0.13689423, 0.26971436, -57.741318, -0.137, 0, 57.741, 43.703, -1, -203.785, 0, 0, 0, 0, 0, 0, 87.07007, -1.1549339, -115.37319),
+"tilts": PackedFloat32Array(0, 0, 0)
+}
+point_count = 3
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_3dryh"]
 radius = 1.409
@@ -62,7 +76,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5446625, 44.980225)
 npc_manager_path = NodePath("../NPCContainer")
 
 [node name="Ground" type="MeshInstance3D" parent="." unique_id=1878889067]
-transform = Transform3D(518.5352, 0, 0, 0, 1, 0, 0, 0, 654.6784, 0, 1.0540295, 0)
+transform = Transform3D(518.5352, 0, 0, 0, 1, 0, 0, 0, 654.6784, 0, 1.8, 0)
 mesh = SubResource("BoxMesh_ebmjs")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Ground" unique_id=743971524]
@@ -440,6 +454,26 @@ shape = SubResource("BoxShape3D_3dryh")
 [node name="Roads" type="Node3D" parent="." unique_id=500021030]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.78541183, 0, 0)
 
+[node name="Path3D3" type="Path3D" parent="Roads" unique_id=1752098380]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.749092, -0.5302582, 23.105957)
+curve = SubResource("Curve3D_wowpa")
+
+[node name="CSGPolygon3D" type="CSGPolygon3D" parent="Roads/Path3D3" unique_id=1512252759]
+use_collision = true
+polygon = PackedVector2Array(0, 0, 0, 4, 14, 4, 14, 0)
+mode = 2
+path_node = NodePath("../../Path3D3")
+path_interval_type = 0
+path_interval = 1.0
+path_simplify_angle = 0.0
+path_rotation = 2
+path_rotation_accurate = false
+path_local = false
+path_continuous_u = true
+path_u_distance = 1.0
+path_joined = false
+material = SubResource("StandardMaterial3D_wowpa")
+
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Roads" unique_id=1049660078]
 transform = Transform3D(19.30965, 0.05163876, 0, -0.99845856, 0.99866575, 0, 0, 0, 27.200499, 22.145418, 7.139817, 4.9733543)
 mesh = SubResource("BoxMesh_qxrlw")
@@ -653,6 +687,26 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6373291, 0)
 curve = SubResource("Curve3D_3dryh")
 
 [node name="CSGPolygon3D" type="CSGPolygon3D" parent="Roads/Path3D" unique_id=1131941403]
+use_collision = true
+polygon = PackedVector2Array(0, 0, 0, 4, 14, 4, 14, 0)
+mode = 2
+path_node = NodePath("..")
+path_interval_type = 0
+path_interval = 1.0
+path_simplify_angle = 0.0
+path_rotation = 2
+path_rotation_accurate = false
+path_local = false
+path_continuous_u = true
+path_u_distance = 1.0
+path_joined = false
+material = SubResource("StandardMaterial3D_wowpa")
+
+[node name="Path3D2" type="Path3D" parent="Roads" unique_id=1659727841]
+curve = SubResource("Curve3D_i6g32")
+
+[node name="CSGPolygon3D" type="CSGPolygon3D" parent="Roads/Path3D2" unique_id=1779363347]
+use_collision = true
 polygon = PackedVector2Array(0, 0, 0, 4, 14, 4, 14, 0)
 mode = 2
 path_node = NodePath("..")
