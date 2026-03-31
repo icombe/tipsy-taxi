@@ -7,6 +7,7 @@ extends Node
 @export var base_delivery_points: int = 250
 @export var impairment_multiplier_scale: float = 1.0
 @export var guidance_yaw_offset_degrees: float = 0.0
+@export var debug_force_marker3d12_first: bool = true
 
 var _npcs: Array[Node3D] = []
 var _spawn_points: Array[Node3D] = []
@@ -229,7 +230,20 @@ func _select_next_pickup_npc() -> void:
 		if is_instance_valid(npc) and npc.has_method("set_awaiting_pickup"):
 			npc.call("set_awaiting_pickup", false)
 
-	_active_pickup_npc = eligible[randi() % eligible.size()]
+	if debug_force_marker3d12_first and not eligible.is_empty():
+		# Debug: always pick the NPC spawned at Marker3D12 (last marker at high Y position)
+		var marker3d12_npc = null
+		for npc in eligible:
+			if is_instance_valid(npc) and npc.global_position.y > 10.0:
+				marker3d12_npc = npc
+				break
+		if marker3d12_npc:
+			_active_pickup_npc = marker3d12_npc
+			print("DEBUG: Selected NPC at Marker3D12 for pickup: ", marker3d12_npc.global_position)
+		else:
+			_active_pickup_npc = eligible[randi() % eligible.size()]
+	else:
+		_active_pickup_npc = eligible[randi() % eligible.size()]
 	if _active_pickup_npc and _active_pickup_npc.has_method("set_awaiting_pickup"):
 		_active_pickup_npc.call("set_awaiting_pickup", true)
 		_active_dropoff_position = _pick_dropoff_position_for(_active_pickup_npc.global_position)
