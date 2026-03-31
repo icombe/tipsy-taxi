@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://mubkkev4itg6"]
 
-[ext_resource type="PackedScene" uid="uid://dl6xmfyam4tbg" path="res://Scenes/Car/car.tscn" id="1_ebmjs"]
 [ext_resource type="PackedScene" uid="uid://dk4xotctmfubu" path="res://Scenes/GUI/hud.tscn" id="1_wrm1d"]
 [ext_resource type="Texture2D" uid="uid://c2nrftaf3uekj" path="res://Assets/Images/icon.svg" id="2_qxrlw"]
+[ext_resource type="PackedScene" uid="uid://bmoueionbcl0m" path="res://Scenes/Car/car_sphere.tscn" id="2_wowpa"]
 [ext_resource type="Script" uid="uid://mcf1qdid2p7l" path="res://Scripts/NPC/npc_manager.gd" id="3_wowpa"]
 [ext_resource type="PackedScene" uid="uid://cm235r3t68ug0" path="res://Scenes/NPC/DropOffZone.tscn" id="4_wowpa"]
 
@@ -51,8 +51,8 @@ bottom_radius = 2.0
 
 [node name="HUD" parent="." unique_id=345740194 instance=ExtResource("1_wrm1d")]
 
-[node name="Car" parent="." unique_id=293859819 instance=ExtResource("1_ebmjs")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12.03478, 0)
+[node name="CarSphere" parent="." unique_id=1820419133 instance=ExtResource("2_wowpa")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 11.831022, 0)
 
 [node name="NPCContainer" type="Node" parent="." unique_id=845274865]
 script = ExtResource("3_wowpa")

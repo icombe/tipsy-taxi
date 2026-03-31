@@ -77,10 +77,6 @@ func _align_basis_with_up(current_basis: Basis, new_up: Vector3) -> Basis:
 	forward = right.cross(up).normalized()
 	return Basis(right, up, forward).orthonormalized()
 
-func _restore_mesh_global_scale() -> void:
-	var normalized_basis := car_mesh.global_basis.orthonormalized()
-	car_mesh.global_basis = normalized_basis.scaled(_mesh_global_scale)
-
 func _ready() -> void:
 	# Ball is top_level, so it ignores parent placement unless we place it explicitly at startup.
 	var offset := _current_scaled_offset()
@@ -182,6 +178,9 @@ func _physics_process(delta: float) -> void:
 	# Rotate wheels
 	wheel_front_right.rotation.y = rotate_input
 	wheel_front_left.rotation.y = rotate_input
+
+	# Always rotate using an orthonormal basis, then reapply visual scale once.
+	var current_rot_basis := car_mesh.global_basis.orthonormalized()
 	
 	# Rotate car mesh while moving so thrust direction can change.
 	if planar_speed > turn_stop_limit:
@@ -191,8 +190,8 @@ func _physics_process(delta: float) -> void:
 			active_turn_speed *= lerpf(1.0, drift_turn_speed_multiplier, drift_steer_blend)
 			turn_angle *= lerpf(1.0, drift_steer_multiplier, drift_steer_blend)
 
-		var new_basis := car_mesh.global_basis.rotated(car_mesh.global_basis.y, turn_angle)
-		car_mesh.global_basis = car_mesh.global_basis.slerp(new_basis, clampf(active_turn_speed * delta, 0.0, 1.0))
+		var new_basis := current_rot_basis.rotated(current_rot_basis.y, turn_angle).orthonormalized()
+		current_rot_basis = current_rot_basis.slerp(new_basis, clampf(active_turn_speed * delta, 0.0, 1.0)).orthonormalized()
 		
 		# Tilt the car body
 		var t = -rotate_input * absf(forward_speed) / maxf(body_tilt, 0.001)
@@ -202,6 +201,6 @@ func _physics_process(delta: float) -> void:
 		
 	# Smooth and stabilize orientation through slope transitions.
 	_update_smoothed_ground_normal(delta, grounded)
-	var target_basis := _align_basis_with_up(car_mesh.global_basis.orthonormalized(), _smoothed_ground_normal)
-	car_mesh.global_basis = car_mesh.global_basis.slerp(target_basis, clampf(ground_align_speed * delta, 0.0, 1.0))
-	_restore_mesh_global_scale()
+	var target_basis := _align_basis_with_up(current_rot_basis, _smoothed_ground_normal)
+	current_rot_basis = current_rot_basis.slerp(target_basis, clampf(ground_align_speed * delta, 0.0, 1.0)).orthonormalized()
+	car_mesh.global_basis = current_rot_basis.scaled(_mesh_global_scale)

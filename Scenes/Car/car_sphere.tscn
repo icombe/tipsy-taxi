@@ -82,7 +82,7 @@ target_position = Vector3(0, -3, 0)
 script = ExtResource("3_cam")
 
 [node name="CameraPivot#Camera3D" type="Camera3D" parent="taxi/CameraPivot" unique_id=786908626]
-transform = Transform3D(-1, 5.113862e-08, -7.090545e-08, 1.3831137e-08, 0.89339495, 0.4492722, 8.632173e-08, 0.4492722, -0.89339495, 0, 4.02507, -6.0582833)
+transform = Transform3D(-0.6666667, 3.4092405e-08, -4.72703e-08, 7.021995e-09, 0.58375555, 0.3219844, 5.7857278e-08, 0.3219844, -0.58375555, 0, 5.187024, -8.064399)
 current = true
 
 [node name="ShaderPane" type="MeshInstance3D" parent="taxi/CameraPivot/CameraPivot#Camera3D" unique_id=1799231121]
