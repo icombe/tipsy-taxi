@@ -16,13 +16,15 @@ emission_energy_multiplier = 2.0
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_0s07e"]
 material = SubResource("StandardMaterial3D_bjna2")
-top_radius = 0.3
+top_radius = 0.2
 bottom_radius = 0.0
 height = 1.5
 
 [node name="NPC" type="Node3D" unique_id=1098403523 groups=["npcs"]]
 process_mode = 1
 script = ExtResource("1_xxsvc")
+ragdoll_mass = 0.3
+ragdoll_upward_impulse = 10.0
 
 [node name="VisualRoot" type="Node3D" parent="." unique_id=1262428454]
 
@@ -41,7 +43,7 @@ shape = SubResource("CapsuleShape3D_xxsvc")
 
 [node name="Body" type="RigidBody3D" parent="." unique_id=1538686578]
 collision_layer = 2
-collision_mask = 9
+collision_mask = 11
 freeze = true
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Body" unique_id=806433980]

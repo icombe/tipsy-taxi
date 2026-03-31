@@ -5,8 +5,23 @@
 [ext_resource type="PackedScene" uid="uid://mubkkev4itg6" path="res://Scenes/game.tscn" id="5_kry3j"]
 [ext_resource type="PackedScene" uid="uid://8mlsgks2h34p" path="res://Scenes/GUI/options_menu.tscn" id="10_hptm8"]
 
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_jjvhh"]
+sky_top_color = Color(0.05457159, 0.3757209, 1, 1)
+sky_curve = 0.10980647
+ground_bottom_color = Color(0.26912484, 0.00036148602, 0.37169695, 1)
+ground_curve = 0.04141059
+
+[sub_resource type="Sky" id="Sky_kry3j"]
+sky_material = SubResource("ProceduralSkyMaterial_jjvhh")
+
 [sub_resource type="Environment" id="Environment_jjvhh"]
+background_mode = 2
+sky = SubResource("Sky_kry3j")
+tonemap_mode = 4
 glow_enabled = true
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.005
+volumetric_fog_albedo = Color(0, 0, 0, 1)
 
 [sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_kry3j"]
 
@@ -27,3 +42,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.004531145, 0, 0)
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1754490211]
 environment = SubResource("Environment_jjvhh")
 camera_attributes = SubResource("CameraAttributesPractical_kry3j")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=1728462301]
+transform = Transform3D(1, 0, 0, 0, 0.0065449765, 0.9999786, 0, -0.9999786, 0.0065449765, 0, 37.469833, 0)
+sky_mode = 1

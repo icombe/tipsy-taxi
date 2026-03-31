@@ -25,7 +25,7 @@ enum NpcState {
 @export var arrow_anchor_bobble_height: float = 0.4
 
 const NPC_BODY_COLLISION_LAYER := 2
-const NPC_BODY_COLLISION_MASK := 9
+const NPC_BODY_COLLISION_MASK := 11
 
 @onready var _visual_root: Node3D = $VisualRoot
 @onready var _hitbox: Area3D = $Hitbox
@@ -124,11 +124,12 @@ func set_awaiting_pickup(is_active: bool) -> void:
 	visible = true
 	_set_pickup_indicator_visible(is_active)
 	if _arrow_anchor:
-		_arrow_anchor.visible = is_active
+		# Only show arrow for the active pickup target
+		_arrow_anchor.visible = (is_active and state == NpcState.AWAITING_PICKUP)
 		_bobble_time = 0.0
 
 func can_be_selected_for_pickup() -> bool:
-	return state == NpcState.IDLE or state == NpcState.AWAITING_PICKUP
+	return (state == NpcState.IDLE or state == NpcState.AWAITING_PICKUP) and visible
 
 func pickup_into_car(car: Node3D) -> void:
 	_player_car = car
@@ -140,10 +141,13 @@ func pickup_into_car(car: Node3D) -> void:
 	_set_pickup_indicator_visible(false)
 
 func drop_off_at(world_position: Vector3, cooldown_seconds: float) -> void:
-	global_position = world_position
+	# Drop off NPC in a radius around the car, not exactly on it
+	var offset := Vector3(randf_range(-3.0, 3.0), 0.0, randf_range(-3.0, 3.0))
+	global_position = world_position + offset
 	state = NpcState.COOLDOWN
 	visible = true
-	_set_hitbox_active(false)
+	_set_hitbox_active(true)
+	_set_body_physics_enabled(false)
 	_set_visual_transparency(0.0)
 	_set_pickup_indicator_visible(false)
 	if _arrow_anchor:
@@ -236,6 +240,8 @@ func _respawn_to_home() -> void:
 		_is_visual_reparented_to_body = false
 
 	_set_body_physics_enabled(false)
+	_body.linear_velocity = Vector3.ZERO
+	_body.angular_velocity = Vector3.ZERO
 
 	global_transform = home_transform
 	_set_visual_transparency(0.0)
