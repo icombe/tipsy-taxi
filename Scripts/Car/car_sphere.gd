@@ -46,6 +46,10 @@ var _mesh_global_scale: Vector3 = Vector3.ONE
 var _smoothed_ground_normal: Vector3 = Vector3.UP
 var _has_ground_sample: bool = false
 
+var total_time: float = 0.0
+var frequency: float = 0.4
+var amplitude: float = 0.7
+
 func _current_scaled_offset() -> Vector3:
 	# Keep mesh centered on the physics sphere even when the car root is scaled.
 	return sphere_offset * car_mesh.global_basis.get_scale().y
@@ -89,6 +93,10 @@ func _ready() -> void:
 	ground_ray.add_exception(ball)
 
 func _physics_process(delta: float) -> void:
+	total_time += delta
+	var oscillation_amount = cos(total_time * frequency * 2.0 * PI) * amplitude
+	var impairment_ratio := GlobalActions.get_impairment_ratio()
+	
 	# Keep the visual car and camera rig attached to the rolling physics body.
 	var offset := _current_scaled_offset()
 	global_position = ball.global_position + offset
@@ -96,7 +104,8 @@ func _physics_process(delta: float) -> void:
 	# Sample controls in physics step so force + steering use the same frame.
 	var throttle_input := Input.get_action_strength("forward") - Input.get_action_strength("back")
 	var steer_input := Input.get_action_strength("left") - Input.get_action_strength("right")
-
+	steer_input += oscillation_amount*impairment_ratio
+	
 	var forward_dir := car_mesh.global_transform.basis.z.normalized()
 	var right_dir := car_mesh.global_transform.basis.x.normalized()
 	var velocity := ball.linear_velocity
