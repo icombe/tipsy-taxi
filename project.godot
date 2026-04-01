@@ -25,15 +25,15 @@ buses/default_bus_layout="uid://bqcka8j36mhrn"
 [autoload]
 
 GlobalActions="*res://Scripts/Autoloads/GlobalActions.gd"
-UIAudio="*uid://uk7dveytomyk"
-ScoreManager="*uid://cr2ye0xg3ipjd"
+UIAudio="*res://Scripts/Autoloads/UIAudio.gd"
+ScoreManager="*res://Scripts/Autoloads/ScoreManager.gd"
 DeliveryTimer="*res://Scripts/DeliveryTimer.gd"
 
 [display]
 
 window/size/viewport_width=1920
 window/size/viewport_height=1080
-window/size/mode=3
+window/size/initial_position_type=0
 
 [input]
 
