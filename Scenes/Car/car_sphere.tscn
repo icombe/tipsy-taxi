@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://2vx81lc7foys" path="res://Scripts/Car/shader_pane.gd" id="4_shdr"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_lqq7m"]
+friction = 0.0
 bounce = 0.05
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_7v5b4"]
@@ -40,10 +41,12 @@ size = Vector2(3, 3)
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
 script = ExtResource("1_lqq7m")
 acceleration = 68.0
+brake_force = 10.0
 steering = 19.0
 steering_high_speed = 5.5
 turn_speed = 4.0
 turn_stop_limit = 0.35
+body_tilt = 75.0
 max_speed = 1450.0
 max_reverse_speed = 16.0
 lateral_grip = 18.0
@@ -66,7 +69,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 top_level = true
 collision_mask = 15
 physics_material_override = SubResource("PhysicsMaterial_lqq7m")
-gravity_scale = 7.0
+gravity_scale = 2.0
 linear_damp = 0.2
 angular_damp = 12.0
 
@@ -76,6 +79,7 @@ shape = SubResource("SphereShape3D_7v5b4")
 [node name="taxi" parent="." unique_id=1905642617 instance=ExtResource("1_eylar")]
 
 [node name="RayCast3D" type="RayCast3D" parent="taxi" unique_id=1813649694]
+transform = Transform3D(1, 0, 0, 0, 0.7129582, 0, 0, 0, 1, 0, 0.6130794, 0)
 target_position = Vector3(0, -3, 0)
 
 [node name="CameraPivot" type="Node3D" parent="taxi" unique_id=906432495]

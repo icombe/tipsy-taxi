@@ -50,6 +50,8 @@ var total_time: float = 0.0
 var frequency: float = 0.4
 var amplitude: float = 0.7
 
+var prev_suspension_length := 0
+
 func _current_scaled_offset() -> Vector3:
 	# Keep mesh centered on the physics sphere even when the car root is scaled.
 	return sphere_offset * car_mesh.global_basis.get_scale().y
@@ -130,49 +132,51 @@ func _physics_process(delta: float) -> void:
 		steer_angle *= lerpf(1.0, drift_steer_multiplier, drift_steer_blend)
 	rotate_input = steer_input * deg_to_rad(steer_angle)
 	speed_input = throttle_input
+	
+	if grounded:		
+		if handbrake_pressed and steer_amount < 0.1:
+			 #Handbrake without steering should scrub speed.
+			ball.apply_central_force(-planar_velocity * handbrake_brake_force)
 
-	if handbrake_pressed and steer_amount < 0.1:
-		# Handbrake without steering should scrub speed.
-		ball.apply_central_force(-planar_velocity * handbrake_brake_force)
+		# Forward/reverse drive + braking logic.
+		
+		if throttle_input > 0.0:
+			if forward_speed < max_speed:
+				var drive_force: float = acceleration
+				if drifting:
+					drive_force *= drift_drive_multiplier
+				ball.apply_central_force(forward_dir * throttle_input * drive_force)
+		elif throttle_input < 0.0:
+			if forward_speed > 1.0:
+				ball.apply_central_force(-forward_dir * absf(throttle_input) * brake_force)
+			elif forward_speed > -max_reverse_speed:
+				ball.apply_central_force(forward_dir * throttle_input * reverse_acceleration)
+		#else:
+			#if drifting:
+				## Preserve momentum in drifts with gentle world-space drag.
+				#ball.apply_central_force(-planar_velocity * drift_coast_resistance)
+			#else:
+				## No throttle: add longitudinal damping for normal coasting feel.
+				#ball.apply_central_force(-forward_dir * forward_speed * rolling_resistance)
 
-	# Forward/reverse drive + braking logic.
-	if throttle_input > 0.0:
-		if forward_speed < max_speed:
-			var drive_force: float = acceleration
-			if drifting:
-				drive_force *= drift_drive_multiplier
-			ball.apply_central_force(forward_dir * throttle_input * drive_force)
-	elif throttle_input < 0.0:
-		if forward_speed > 1.0:
-			ball.apply_central_force(-forward_dir * absf(throttle_input) * brake_force)
-		elif forward_speed > -max_reverse_speed:
-			ball.apply_central_force(forward_dir * throttle_input * reverse_acceleration)
-	else:
+		# Reduce side-slip to fake tire grip.
+		var active_lateral_grip: float = lateral_grip
 		if drifting:
-			# Preserve momentum in drifts with gentle world-space drag.
-			ball.apply_central_force(-planar_velocity * drift_coast_resistance)
-		else:
-			# No throttle: add longitudinal damping for normal coasting feel.
-			ball.apply_central_force(-forward_dir * forward_speed * rolling_resistance)
+			active_lateral_grip = drift_lateral_grip
+		ball.apply_central_force(-right_dir * lateral_speed * active_lateral_grip)
 
-	# Reduce side-slip to fake tire grip.
-	var active_lateral_grip: float = lateral_grip
-	if drifting:
-		active_lateral_grip = drift_lateral_grip
-	ball.apply_central_force(-right_dir * lateral_speed * active_lateral_grip)
+		if drifting:
+			# Add controlled yaw so long drifts are easier to hold.
+			var yaw_strength := steer_input * clampf(planar_speed / maxf(drift_max_speed, 0.001), 0.15, 1.0) * drift_steer_blend
+			ball.apply_torque(car_mesh.global_transform.basis.y * yaw_strength * drift_yaw_torque)
 
-	if drifting:
-		# Add controlled yaw so long drifts are easier to hold.
-		var yaw_strength := steer_input * clampf(planar_speed / maxf(drift_max_speed, 0.001), 0.15, 1.0) * drift_steer_blend
-		ball.apply_torque(car_mesh.global_transform.basis.y * yaw_strength * drift_yaw_torque)
+			# Kill low-speed spin-outs so drift exits stay smooth.
+			if planar_speed < drift_min_speed * 0.85:
+				ball.apply_torque(car_mesh.global_transform.basis.y * -ball.angular_velocity.y * drift_spin_damping)
 
-		# Kill low-speed spin-outs so drift exits stay smooth.
-		if planar_speed < drift_min_speed * 0.85:
-			ball.apply_torque(car_mesh.global_transform.basis.y * -ball.angular_velocity.y * drift_spin_damping)
-
-	if grounded and planar_speed > turn_stop_limit:
+	#if grounded and planar_speed > turn_stop_limit:
 		# Extra downward force helps reduce bouncing and improves planted feel.
-		ball.apply_central_force(-car_mesh.global_transform.basis.y * planar_speed * downforce)
+		#ball.apply_central_force(-car_mesh.global_transform.basis.y * planar_speed * downforce)
 
 	# Clamp forward and reverse speeds independently.
 	var active_max_speed: float = max_speed
@@ -203,7 +207,7 @@ func _physics_process(delta: float) -> void:
 		current_rot_basis = current_rot_basis.slerp(new_basis, clampf(active_turn_speed * delta, 0.0, 1.0)).orthonormalized()
 		
 		# Tilt the car body
-		var t = -rotate_input * absf(forward_speed) / maxf(body_tilt, 0.001)
+		var t = rotate_input * absf(forward_speed) / maxf(body_tilt, 0.001)
 		body_mesh.rotation.z = lerpf(body_mesh.rotation.z, t, interpolation_speed * delta)
 	else:
 		body_mesh.rotation.z = lerpf(body_mesh.rotation.z, 0.0, interpolation_speed * delta)
