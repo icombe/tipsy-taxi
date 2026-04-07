@@ -49,16 +49,34 @@ func _find_dropoff_zone() -> void:
 		_dropoff_zone.call("set_zone_active", false)
 
 func _find_player_car() -> void:
+	var candidates: Array[Node3D] = []
+
 	var fallback_car := get_node_or_null("../Car") as Node3D
 	if fallback_car:
-		_player_car = fallback_car
-		return
+		candidates.append(fallback_car)
+
+	var fallback_car_sphere := get_node_or_null("../CarSphere") as Node3D
+	if fallback_car_sphere:
+		candidates.append(fallback_car_sphere)
 
 	var cars := get_tree().get_nodes_in_group("player_car")
-	if not cars.is_empty():
-		_player_car = cars[0] as Node3D
+	for car_node in cars:
+		if car_node is Node3D:
+			candidates.append(car_node as Node3D)
+
+	for candidate in candidates:
+		if not is_instance_valid(candidate):
+			continue
+		if candidate.get_node_or_null("ArrowAnchor") is Node3D:
+			_player_car = candidate
+			return
+
+	if not candidates.is_empty():
+		_player_car = candidates[0]
 
 func _ensure_guidance_arrow() -> void:
+	if not _player_car:
+		_find_player_car()
 	if not _player_car:
 		return
 
@@ -67,6 +85,12 @@ func _ensure_guidance_arrow() -> void:
 		anchor = _player_car
 
 	if is_instance_valid(_guidance_arrow_pivot):
+		var current_parent := _guidance_arrow_pivot.get_parent()
+		if current_parent != anchor:
+			if current_parent:
+				current_parent.remove_child(_guidance_arrow_pivot)
+			anchor.add_child(_guidance_arrow_pivot)
+			_guidance_arrow_pivot.position = Vector3.ZERO
 		return
 
 	_guidance_arrow_pivot = Node3D.new()
@@ -105,8 +129,7 @@ func _update_guidance_arrow() -> void:
 	if not _player_car:
 		return
 
-	if not is_instance_valid(_guidance_arrow_pivot):
-		_ensure_guidance_arrow()
+	_ensure_guidance_arrow()
 	if not is_instance_valid(_guidance_arrow_pivot):
 		return
 
