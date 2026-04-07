@@ -19,6 +19,7 @@ var score_multiplier: float = 1.0
 var _drink_enabled: bool = false
 var _impairment_tier: int = 0
 
+
 func _ready():
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	set_process(true)

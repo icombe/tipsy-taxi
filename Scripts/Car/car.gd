@@ -8,6 +8,10 @@ var total_time: float = 0.0
 var frequency: float = 0.4
 var amplitude: float = 0.7
 
+# For tracking the jump
+var was_on_floor: bool = true
+var airtime: float = 0.0
+
 func _ready():
 	pass
 
@@ -101,3 +105,29 @@ func _physics_process(delta: float) -> void:
 		#print("guh")
 		#var current_direction = global_basis.z.normalized()
 		#apply_force(current_direction*2000)
+	# For jumping
+	var on_floor = (
+		$BackLeftWheel.is_in_contact() or
+		$BackRightWheel.is_in_contact() or
+		$FrontLeftWheel.is_in_contact() or
+		$FrontRightWheel.is_in_contact()
+	)
+
+	# Airtime
+	if !on_floor:
+		airtime += delta
+
+	# detect landing
+	if on_floor and !was_on_floor:
+
+		if airtime > 0.3:
+			ScoreManager.add_stunt_bonus("jump")
+			print("Jump bonus!")
+
+		if airtime > 0.8:
+			ScoreManager.add_stunt_bonus("big_jump")
+			print("BIG jump bonus!")
+
+		airtime = 0.0
+
+	was_on_floor = on_floor
