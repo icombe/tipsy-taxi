@@ -67,14 +67,12 @@ bottom_radius = 2.0
 
 [node name="CarSphere" parent="." unique_id=1820419133 instance=ExtResource("2_wowpa")]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 11.831022, 0)
-acceleration = 105.0
-reverse_acceleration = 40.0
-brake_force = 90.0
+acceleration = 15.0
 max_speed = 1000.0
-lateral_grip = 18.0
-rolling_resistance = 5.0
-downforce = 3.0
-drift_coast_resistance = 0.25
+lateral_grip = 5.0
+rolling_resistance = 1.0
+drift_lateral_grip = 1.0
+drift_steer_multiplier = 0.7
 drift_max_speed = 52.0
 
 [node name="NPCContainer" type="Node" parent="." unique_id=845274865]
@@ -86,10 +84,11 @@ npc_manager_path = NodePath("../NPCContainer")
 
 [node name="Ground" type="MeshInstance3D" parent="." unique_id=1878889067]
 transform = Transform3D(518.5352, 0, 0, 0, 1, 0, 0, 0, 654.6784, 0, 1.8, 0)
+layers = 9
 mesh = SubResource("BoxMesh_ebmjs")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Ground" unique_id=743971524]
-collision_layer = 8
+collision_layer = 9
 collision_mask = 7
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Ground/StaticBody3D" unique_id=261091293]
