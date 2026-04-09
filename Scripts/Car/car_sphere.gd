@@ -105,8 +105,8 @@ func _physics_process(delta: float) -> void:
 
 	# Sample controls in physics step so force + steering use the same frame.
 	var throttle_input := Input.get_action_strength("forward") - Input.get_action_strength("back")
-	var steer_input := Input.get_action_strength("left") - Input.get_action_strength("right")
-	steer_input += oscillation_amount*impairment_ratio
+	var raw_steer_input := Input.get_action_strength("left") - Input.get_action_strength("right")
+	raw_steer_input += oscillation_amount * impairment_ratio
 	
 	var forward_dir := car_mesh.global_transform.basis.z.normalized()
 	var right_dir := car_mesh.global_transform.basis.x.normalized()
@@ -114,6 +114,10 @@ func _physics_process(delta: float) -> void:
 	var planar_velocity := Vector3(velocity.x, 0.0, velocity.z)
 	var planar_speed := planar_velocity.length()
 	var forward_speed := velocity.dot(forward_dir)
+	var steer_input := raw_steer_input
+	var is_reversing := (forward_speed < -0.5 and throttle_input <= 0.05) or (throttle_input < -0.05 and forward_speed < 0.5)
+	if is_reversing:
+		steer_input *= -1.0
 	var lateral_speed := velocity.dot(right_dir)
 	var grounded := ground_ray.is_colliding()
 	var handbrake_pressed := Input.get_action_strength("handbrake") > 0.1
