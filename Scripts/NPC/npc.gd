@@ -20,7 +20,6 @@ enum NpcState {
 @export var ragdoll_impulse_scale: float = 14.0
 @export var ragdoll_upward_impulse: float = 8.0
 @export var ragdoll_torque_impulse_strength: float = 6.0
-@export var pickup_indicator_height: float = 3.2
 @export var arrow_anchor_bobble_speed: float = 3.0
 @export var arrow_anchor_bobble_height: float = 0.4
 
@@ -33,6 +32,7 @@ const NPC_BODY_COLLISION_MASK := 11
 @onready var _respawn_timer: Timer = $RespawnTimer
 @onready var _despawn_timer: Timer = $DespawnTimer
 @onready var _arrow_anchor: Node3D = $ArrowAnchor
+@onready var _pickup_indicator_arrow: Node3D = $ArrowAnchor.get_node_or_null("Arrow") as Node3D
 
 var state: NpcState = NpcState.IDLE
 var home_transform: Transform3D
@@ -41,7 +41,6 @@ var car_seat_offset: Vector3 = Vector3(0.45, 1.0, 0.15)
 var _player_car: Node3D = null
 var _is_visual_reparented_to_body: bool = false
 var _fade_tween: Tween = null
-var _pickup_indicator: MeshInstance3D = null
 var _arrow_anchor_home_y: float = 0.0
 var _bobble_time: float = 0.0
 
@@ -54,7 +53,8 @@ func _ready() -> void:
 	_ensure_player_car_reference()
 	_set_body_physics_enabled(false)
 	_set_visual_transparency(0.0)
-	_create_pickup_indicator()
+	_set_pickup_indicator_visible(false)
+	_arrow_anchor.visible = false
 	_arrow_anchor_home_y = _arrow_anchor.position.y
 
 func _process(delta: float) -> void:
@@ -68,9 +68,6 @@ func _process(delta: float) -> void:
 	if state in [NpcState.IDLE, NpcState.AWAITING_PICKUP, NpcState.AWAITING_DROPOFF, NpcState.COOLDOWN] and _player_car:
 		_face_toward_car(delta)
 
-	if _pickup_indicator and _pickup_indicator.visible:
-		_pickup_indicator.global_position = global_position + Vector3.UP * pickup_indicator_height
-
 	if state == NpcState.AWAITING_PICKUP and _arrow_anchor:
 		_bobble_time += delta
 		var bobble_offset := sin(_bobble_time * arrow_anchor_bobble_speed * TAU) * arrow_anchor_bobble_height
@@ -80,33 +77,9 @@ func _process(delta: float) -> void:
 		if _arrow_anchor:
 			_arrow_anchor.position.y = _arrow_anchor_home_y
 
-func _create_pickup_indicator() -> void:
-	if _pickup_indicator:
-		return
-
-	_pickup_indicator = MeshInstance3D.new()
-	var mesh := SphereMesh.new()
-	mesh.radius = 0.42
-	mesh.height = 0.84
-	_pickup_indicator.mesh = mesh
-
-	var material := StandardMaterial3D.new()
-	material.albedo_color = Color(1.0, 0.85, 0.1, 1.0)
-	material.emission_enabled = true
-	material.emission = Color(1.0, 0.85, 0.1, 1.0)
-	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	material.cull_mode = BaseMaterial3D.CULL_DISABLED
-	material.no_depth_test = true
-	_pickup_indicator.material_override = material
-
-	_pickup_indicator.top_level = true
-	_pickup_indicator.position = Vector3.ZERO
-	_pickup_indicator.visible = false
-	_arrow_anchor.add_child(_pickup_indicator)
-
 func _set_pickup_indicator_visible(indicator_visible: bool) -> void:
-	if _pickup_indicator:
-		_pickup_indicator.visible = indicator_visible
+	if _pickup_indicator_arrow:
+		_pickup_indicator_arrow.visible = indicator_visible
 
 func set_player_car(car: Node3D) -> void:
 	_player_car = car
