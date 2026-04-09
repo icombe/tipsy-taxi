@@ -2,26 +2,24 @@
 
 [ext_resource type="Script" uid="uid://dhd7dhssvxp2y" path="res://Scripts/main.gd" id="1_kry3j"]
 [ext_resource type="PackedScene" uid="uid://bbfxoiwswjw3f" path="res://Scenes/GUI/title_screen.tscn" id="2_jjvhh"]
+[ext_resource type="Texture2D" uid="uid://c3ky632iutf0k" path="res://Assets/Images/Sky/kloofendal_48d_partly_cloudy_puresky_4k.exr" id="5_21xkr"]
 [ext_resource type="PackedScene" uid="uid://mubkkev4itg6" path="res://Scenes/game.tscn" id="5_kry3j"]
 [ext_resource type="PackedScene" uid="uid://8mlsgks2h34p" path="res://Scenes/GUI/options_menu.tscn" id="10_hptm8"]
 
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_jjvhh"]
-sky_top_color = Color(0.05457159, 0.3757209, 1, 1)
-sky_curve = 0.10980647
-ground_bottom_color = Color(0.26912484, 0.00036148602, 0.37169695, 1)
-ground_curve = 0.04141059
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_6bp64"]
+panorama = ExtResource("5_21xkr")
 
 [sub_resource type="Sky" id="Sky_kry3j"]
-sky_material = SubResource("ProceduralSkyMaterial_jjvhh")
+sky_material = SubResource("PanoramaSkyMaterial_6bp64")
 
 [sub_resource type="Environment" id="Environment_jjvhh"]
 background_mode = 2
 sky = SubResource("Sky_kry3j")
-tonemap_mode = 4
+ambient_light_source = 3
+ambient_light_color = Color(0.98, 0.99, 1, 1)
+ambient_light_sky_contribution = 0.85
+ambient_light_energy = 0.4
 glow_enabled = true
-volumetric_fog_enabled = true
-volumetric_fog_density = 0.005
-volumetric_fog_albedo = Color(0, 0, 0, 1)
 
 [sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_kry3j"]
 
@@ -44,5 +42,9 @@ environment = SubResource("Environment_jjvhh")
 camera_attributes = SubResource("CameraAttributesPractical_kry3j")
 
 [node name="Sun" type="DirectionalLight3D" parent="." unique_id=1728462301]
-transform = Transform3D(1, 0, 0, 0, 0.0065449765, 0.9999786, 0, -0.9999786, 0.0065449765, 0, 37.469833, 0)
+transform = Transform3D(0.21390001, 0.9740131, -0.07446745, -4.440892e-16, 0.076231785, 0.9970901, 0.9768555, -0.21327758, 0.01630598, 0, 92.23566, 0)
+light_color = Color(1, 0.98, 0.93, 1)
+light_specular = 0.8
+shadow_enabled = true
+shadow_opacity = 0.55
 sky_mode = 1

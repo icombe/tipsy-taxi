@@ -14,6 +14,11 @@ bounce = 0.05
 [sub_resource type="SphereShape3D" id="SphereShape3D_7v5b4"]
 radius = 1.5
 
+[sub_resource type="CameraAttributesPhysical" id="CameraAttributesPhysical_8venp"]
+auto_exposure_enabled = true
+frustum_focus_distance = 13.0
+frustum_focal_length = 16.0
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_sphere_fx"]
 render_priority = 0
 shader = ExtResource("2_shdr")
@@ -36,52 +41,7 @@ shader_parameter/blur_samples = 8
 
 [sub_resource type="QuadMesh" id="QuadMesh_sphere_fx"]
 material = SubResource("ShaderMaterial_sphere_fx")
-size = Vector2(3, 3)
-
-[sub_resource type="Gradient" id="Gradient_6h6aj"]
-offsets = PackedFloat32Array(0, 0.35, 1)
-colors = PackedColorArray(0.92, 0.94, 0.97, 0, 0.75, 0.77, 0.8, 0.8, 0.5, 0.52, 0.55, 0)
-
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_1d4g1"]
-gradient = SubResource("Gradient_6h6aj")
-
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_8venp"]
-direction = Vector3(0, 1, 0)
-spread = 28.0
-initial_velocity_min = 0.5
-initial_velocity_max = 1.9
-angular_velocity_min = -30.0
-angular_velocity_max = 30.0
-gravity = Vector3(0, 0.5, 0)
-linear_accel_min = -0.2
-linear_accel_max = 0.35
-radial_accel_min = -0.12
-radial_accel_max = 0.22
-damping_min = 0.8
-damping_max = 1.7
-scale_min = 0.22
-scale_max = 0.85
-color_ramp = SubResource("GradientTexture1D_1d4g1")
-turbulence_enabled = true
-turbulence_noise_scale = 50.0
-turbulence_influence_min = 0.030000001
-turbulence_influence_max = 0.24900001
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1e22j"]
-transparency = 3
-alpha_hash_scale = 1.0
-alpha_antialiasing_mode = 0
-cull_mode = 2
-no_depth_test = true
-shading_mode = 0
-vertex_color_use_as_albedo = true
-albedo_color = Color(0.86, 0.88, 0.92, 1)
-disable_receive_shadows = true
-billboard_mode = 1
-
-[sub_resource type="QuadMesh" id="QuadMesh_pj2b6"]
-material = SubResource("StandardMaterial3D_1e22j")
-size = Vector2(1.9, 1.9)
+size = Vector2(5, 5)
 
 [node name="CarSphere" type="Node3D" unique_id=1820419133 groups=["player_car"]]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
@@ -137,16 +97,9 @@ current = true
 
 [node name="ShaderPane" type="MeshInstance3D" parent="taxi/CameraPivot/CameraPivot#Camera3D" unique_id=1799231121]
 transform = Transform3D(1, -1.0658141e-14, 7.1054274e-15, 0, 0.99999976, 0, -7.1054274e-15, 0, 0.99999976, 6.67913e-08, 0.20154476, -0.79661894)
+visible = false
 mesh = SubResource("QuadMesh_sphere_fx")
 script = ExtResource("4_shdr")
-
-[node name="GPUParticles3D" type="GPUParticles3D" parent="taxi" unique_id=250796656]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.7669353)
-visible = false
-amount = 50
-lifetime = 2.0
-process_material = SubResource("ParticleProcessMaterial_8venp")
-draw_pass_1 = SubResource("QuadMesh_pj2b6")
 
 [node name="ArrowAnchor" type="Node3D" parent="." unique_id=282526731]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5920513, -0.20365286)
@@ -154,4 +107,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5920513, -0.20365286)
 [node name="carArrow" parent="ArrowAnchor" unique_id=1376687971 instance=ExtResource("6_8venp")]
 transform = Transform3D(-0.15, 0, 2.2649372e-08, 0, 0.15, 0, -2.2649372e-08, 0, -0.15, 0, 0.09479046, 0)
 
+[node name="Cube" parent="ArrowAnchor/carArrow" index="0" unique_id=1272829862]
+cast_shadow = 0
+
 [editable path="taxi"]
+[editable path="ArrowAnchor/carArrow"]
