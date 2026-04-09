@@ -7,6 +7,7 @@ extends Node
 @export var base_delivery_points: int = 250
 @export var impairment_multiplier_scale: float = 1.0
 @export var guidance_yaw_offset_degrees: float = 0.0
+@export var guidance_turn_lerp_speed: float = 8.0
 @export var debug_force_marker3d12_first: bool = true
 
 var _npcs: Array[Node3D] = []
@@ -38,7 +39,7 @@ func _process(delta: float) -> void:
 		_trip_elapsed_seconds += delta
 		_trip_impairment_integral += GlobalActions.get_impairment_ratio() * delta
 
-	_update_guidance_arrow()
+	_update_guidance_arrow(delta)
 
 func _connect_timer_signals() -> void:
 	if DeliveryTimer.has_signal("timer_expired") and not DeliveryTimer.timer_expired.is_connected(_on_delivery_timer_expired):
@@ -106,7 +107,7 @@ func _set_guidance_target(position: Vector3, is_active: bool) -> void:
 	if is_instance_valid(_guidance_arrow_visual):
 		_guidance_arrow_visual.visible = is_active
 
-func _update_guidance_arrow() -> void:
+func _update_guidance_arrow(delta: float) -> void:
 	if not _player_car:
 		_find_player_car()
 	if not _player_car:
@@ -133,8 +134,9 @@ func _update_guidance_arrow() -> void:
 		return
 
 	# Keep guidance rotation planar and deterministic for stable directional feedback.
-	var yaw := atan2(to_target_local.x, to_target_local.z)
-	_guidance_arrow_pivot.rotation.y = yaw + deg_to_rad(guidance_yaw_offset_degrees)
+	var target_yaw := atan2(to_target_local.x, to_target_local.z) + deg_to_rad(guidance_yaw_offset_degrees)
+	var lerp_weight := clampf(guidance_turn_lerp_speed * delta, 0.0, 1.0)
+	_guidance_arrow_pivot.rotation.y = lerp_angle(_guidance_arrow_pivot.rotation.y, target_yaw, lerp_weight)
 
 func _get_car_impact_velocity(car: Node3D) -> Vector3:
 	if not car:
