@@ -10,6 +10,16 @@ font_size = 46
 outline_size = 8
 outline_color = Color(0, 0, 0, 1)
 
+[sub_resource type="LabelSettings" id="LabelSettings_score_popup_value"]
+font_size = 88
+outline_size = 24
+outline_color = Color(0.02, 0.02, 0.02, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_score_popup_detail"]
+font_size = 44
+outline_size = 20
+outline_color = Color(0.02, 0.02, 0.02, 1)
+
 [node name="HUD" type="CanvasLayer" unique_id=345740194]
 
 [node name="ScoreControl" type="Control" parent="." unique_id=1209088530]
@@ -97,9 +107,55 @@ layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -20.0
-offset_right = 20.0
-offset_bottom = 23.0
+offset_left = -80.0
+offset_top = 7.0
+offset_right = 80.0
+offset_bottom = 71.0
 grow_horizontal = 2
+text = "Time: 0"
 label_settings = SubResource("LabelSettings_qxrlw")
+horizontal_alignment = 1
+
+[node name="ScorePopup" type="Control" parent="." unique_id=2041028080]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="PopupTemplate" type="Control" parent="ScorePopup" unique_id=1472017840]
+custom_minimum_size = Vector2(300, 110)
+anchors_preset = 0
+offset_left = 1036.0
+offset_top = 379.0
+offset_right = 1336.0
+offset_bottom = 489.0
+pivot_offset = Vector2(150, 55)
+mouse_filter = 2
+
+[node name="ValueLabel" type="Label" parent="ScorePopup/PopupTemplate" unique_id=201646475]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 66.0
+grow_horizontal = 2
+text = "+000"
+label_settings = SubResource("LabelSettings_score_popup_value")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DetailLabel" type="Label" parent="ScorePopup/PopupTemplate" unique_id=1571801989]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -11.0
+offset_bottom = 50.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "BASE x 1.00"
+label_settings = SubResource("LabelSettings_score_popup_detail")
 horizontal_alignment = 1

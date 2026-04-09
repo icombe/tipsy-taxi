@@ -310,7 +310,7 @@ func on_player_entered_dropoff(_dropoff_position: Vector3) -> void:
 	awarded_points = maxi(awarded_points, 1)
 
 	if ScoreManager.has_method("add_raw_points"):
-		ScoreManager.add_raw_points(awarded_points)
+		ScoreManager.add_raw_points(awarded_points, "dropoff", _active_dropoff_position, true, time_points, truncated_multiplier)
 	else:
 		ScoreManager.add_points(awarded_points)
 
