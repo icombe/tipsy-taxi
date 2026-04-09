@@ -11,10 +11,7 @@ func add_points(base_points: int):
 	emit_signal("score_updated", score)
 
 func add_raw_points(points: int):
-	# score += max(points, 0)
-	# emit_signal("score_updated", score)
-	var final_points = int(points * multiplier)
-	score += max(final_points, 0)
+	score += max(points, 0)
 	emit_signal("score_updated", score)
 
 func add_delivery():

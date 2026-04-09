@@ -68,11 +68,12 @@ bottom_radius = 2.0
 [node name="CarSphere" parent="." unique_id=1820419133 instance=ExtResource("2_wowpa")]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 11.831022, 0)
 acceleration = 15.0
+reverse_acceleration = 15.0
 max_speed = 1000.0
 lateral_grip = 5.0
 rolling_resistance = 1.0
 drift_lateral_grip = 1.0
-drift_steer_multiplier = 0.7
+drift_steer_multiplier = 1.15
 drift_max_speed = 52.0
 
 [node name="NPCContainer" type="Node" parent="." unique_id=845274865]

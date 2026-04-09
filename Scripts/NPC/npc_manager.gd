@@ -4,8 +4,7 @@ extends Node
 @export var delivery_time_seconds: float = 60.0
 @export var post_dropoff_cooldown_seconds: float = 10.0
 @export var minimum_dropoff_distance: float = 120.0
-@export var base_delivery_points: int = 250
-@export var impairment_multiplier_scale: float = 1.0
+@export var base_delivery_points: int = 200
 @export var guidance_yaw_offset_degrees: float = 0.0
 @export var guidance_turn_lerp_speed: float = 8.0
 @export var debug_force_marker3d12_first: bool = true
@@ -297,12 +296,18 @@ func on_player_entered_dropoff(_dropoff_position: Vector3) -> void:
 	if not _carried_npc or _game_over:
 		return
 
-	var time_ratio := clampf(DeliveryTimer.time_remaining / maxf(delivery_time_seconds, 0.001), 0.0, 1.0)
+	var delivery_duration := maxf(delivery_time_seconds, 0.001)
+	var time_used_ratio := clampf(_trip_elapsed_seconds / delivery_duration, 0.0, 1.0)
+	var time_points := int(floor(float(base_delivery_points) * (1.0 - time_used_ratio)))
+	time_points = maxi(time_points, 1)
+
 	var average_impairment_ratio := 0.0
 	if _trip_elapsed_seconds > 0.001:
 		average_impairment_ratio = clampf(_trip_impairment_integral / _trip_elapsed_seconds, 0.0, 1.0)
-	var impairment_multiplier := 1.0 + (average_impairment_ratio * impairment_multiplier_scale)
-	var awarded_points := int(round(base_delivery_points * time_ratio * impairment_multiplier))
+	var impairment_multiplier := 1.0 + (average_impairment_ratio * 2.0)
+	var truncated_multiplier = floor(impairment_multiplier * 100.0) / 100.0
+	var awarded_points := int(floor(float(time_points) * truncated_multiplier))
+	awarded_points = maxi(awarded_points, 1)
 
 	if ScoreManager.has_method("add_raw_points"):
 		ScoreManager.add_raw_points(awarded_points)

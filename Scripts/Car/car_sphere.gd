@@ -9,7 +9,7 @@ extends Node3D
 
 # CAR FEEL TUNING
 @export var acceleration: float = 60.0 # forward engine force
-@export var reverse_acceleration: float = 40.0 # reverse engine force
+@export var reverse_acceleration: float = 60.0 # reverse engine force
 @export var brake_force: float = 100.0 # braking force when moving opposite input
 @export var steering: float = 21.0 # turn ammount in degrees
 @export var steering_high_speed: float = 9.0 # steering angle at top speed
@@ -24,7 +24,7 @@ extends Node3D
 @export var downforce: float = 2.0 # extra ground stickiness at speed
 @export var drift_min_speed = 8.0 # minimum speed to start drifting
 @export var drift_lateral_grip = 3.0 # low grip while handbrake is held
-@export var drift_steer_multiplier = 1.35 # steering boost in drift mode
+@export var drift_steer_multiplier = 1.15 # steering boost in drift mode
 @export var drift_turn_speed_multiplier = 2.4 # extra chassis yaw speed while drifting
 @export var drift_yaw_torque = 220.0 # extra yaw rotation while drifting
 @export var drift_coast_resistance = 0.5 # lower coast drag while drifting
