@@ -446,13 +446,14 @@ mesh = SubResource("BoxMesh_wrm1d")
 shape = SubResource("BoxShape3D_3dryh")
 
 [node name="Roads" type="Node3D" parent="." unique_id=500021030]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.78541183, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.78541183, -0.15006828, 0)
 
 [node name="Path3D3" type="Path3D" parent="Roads" unique_id=1752098380]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.749092, -0.5302582, 23.105957)
 curve = SubResource("Curve3D_wowpa")
 
 [node name="CSGPolygon3D" type="CSGPolygon3D" parent="Roads/Path3D3" unique_id=1512252759]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.27, 0)
 use_collision = true
 polygon = PackedVector2Array(0, 0, 0, 4, 14, 4, 14, 0)
 mode = 2
@@ -681,6 +682,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6373291, 0)
 curve = SubResource("Curve3D_3dryh")
 
 [node name="CSGPolygon3D" type="CSGPolygon3D" parent="Roads/Path3D" unique_id=1131941403]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
 use_collision = true
 polygon = PackedVector2Array(0, 0, 0, 4, 14, 4, 14, 0)
 mode = 2
@@ -700,6 +702,7 @@ material = SubResource("StandardMaterial3D_wowpa")
 curve = SubResource("Curve3D_i6g32")
 
 [node name="CSGPolygon3D" type="CSGPolygon3D" parent="Roads/Path3D2" unique_id=1779363347]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.185, 0)
 use_collision = true
 polygon = PackedVector2Array(0, 0, 0, 4, 14, 4, 14, 0)
 mode = 2
