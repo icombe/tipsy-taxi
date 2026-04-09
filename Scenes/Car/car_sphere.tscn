@@ -14,11 +14,6 @@ bounce = 0.05
 [sub_resource type="SphereShape3D" id="SphereShape3D_7v5b4"]
 radius = 1.5
 
-[sub_resource type="CameraAttributesPhysical" id="CameraAttributesPhysical_8venp"]
-auto_exposure_enabled = true
-frustum_focus_distance = 13.0
-frustum_focal_length = 16.0
-
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_sphere_fx"]
 render_priority = 0
 shader = ExtResource("2_shdr")
@@ -97,7 +92,6 @@ current = true
 
 [node name="ShaderPane" type="MeshInstance3D" parent="taxi/CameraPivot/CameraPivot#Camera3D" unique_id=1799231121]
 transform = Transform3D(1, -1.0658141e-14, 7.1054274e-15, 0, 0.99999976, 0, -7.1054274e-15, 0, 0.99999976, 6.67913e-08, 0.20154476, -0.79661894)
-visible = false
 mesh = SubResource("QuadMesh_sphere_fx")
 script = ExtResource("4_shdr")
 
