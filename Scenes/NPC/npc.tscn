@@ -20,7 +20,7 @@ emission_energy_multiplier = 0.7
 process_mode = 1
 script = ExtResource("1_xxsvc")
 ragdoll_mass = 0.3
-ragdoll_upward_impulse = 10.0
+ragdoll_upward_impulse = 2.0
 
 [node name="VisualRoot" type="Node3D" parent="." unique_id=1262428454]
 

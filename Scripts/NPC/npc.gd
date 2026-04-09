@@ -43,6 +43,8 @@ var _is_visual_reparented_to_body: bool = false
 var _fade_tween: Tween = null
 var _arrow_anchor_home_y: float = 0.0
 var _bobble_time: float = 0.0
+var _visual_root_home_transform: Transform3D
+var _body_home_transform: Transform3D
 
 func _ready() -> void:
 	home_transform = global_transform
@@ -51,6 +53,8 @@ func _ready() -> void:
 	_despawn_timer.timeout.connect(_on_despawn_timer_timeout)
 	_body.mass = ragdoll_mass
 	_ensure_player_car_reference()
+	_visual_root_home_transform = _visual_root.transform
+	_body_home_transform = _body.transform
 	_set_body_physics_enabled(false)
 	_set_visual_transparency(0.0)
 	_set_pickup_indicator_visible(false)
@@ -131,10 +135,12 @@ func drop_off_at(world_position: Vector3, cooldown_seconds: float) -> void:
 	_respawn_timer.start()
 
 func hit_by_car(car_linear_velocity: Vector3) -> void:
-	if state == NpcState.IN_CAR or state == NpcState.AWAITING_DROPOFF or state == NpcState.RAGDOLL:
+	if state == NpcState.IN_CAR or state == NpcState.AWAITING_PICKUP or state == NpcState.AWAITING_DROPOFF or state == NpcState.RAGDOLL:
 		return
 
 	state = NpcState.RAGDOLL
+	_respawn_timer.stop()
+	_despawn_timer.stop()
 	_set_hitbox_active(false)
 	visible = true
 	_set_pickup_indicator_visible(false)
@@ -212,11 +218,15 @@ func _respawn_to_home() -> void:
 		_visual_root.reparent(self, true)
 		_is_visual_reparented_to_body = false
 
+	_respawn_timer.stop()
+	_despawn_timer.stop()
 	_set_body_physics_enabled(false)
-	_body.linear_velocity = Vector3.ZERO
-	_body.angular_velocity = Vector3.ZERO
 
 	global_transform = home_transform
+	_visual_root.transform = _visual_root_home_transform
+	_body.transform = _body_home_transform
+	_body.linear_velocity = Vector3.ZERO
+	_body.angular_velocity = Vector3.ZERO
 	_set_visual_transparency(0.0)
 	visible = true
 	_set_hitbox_active(true)
