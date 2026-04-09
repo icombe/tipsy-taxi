@@ -7,7 +7,7 @@
 [sub_resource type="PlaceholderMesh" id="PlaceholderMesh_b0k6i"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_xxsvc"]
-radius = 0.33154297
+radius = 0.20117188
 height = 2.4143066
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0s07e"]

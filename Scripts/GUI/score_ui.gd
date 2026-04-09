@@ -9,13 +9,12 @@ extends Control
 @export var popup_minor_duration: float = 1.1
 @export var popup_major_duration: float = 1.8
 @export var popup_spawn_jitter_px: float = 24.0
+@export var popup_stack_spacing_px: float = 14.0
 
 const POPUP_TIER_MINOR := 0
 const POPUP_TIER_MAJOR := 1
 
-const COLOR_POSITIVE_MINOR := Color(0.93, 0.95, 1.0, 1.0)
-const COLOR_POSITIVE_MAJOR := Color(1.0, 0.45, 0.2, 1.0)
-const COLOR_NEGATIVE := Color(1.0, 0.35, 0.35, 1.0)
+const COLOR_NEGATIVE := Color(1.0, 0.0, 0.0, 1.0)
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -43,6 +42,7 @@ func _on_score_event(delta: int, reason: String, world_position: Vector3, has_wo
 	var popup := score_popup_template.duplicate() as Control
 	if not popup:
 		return
+	var stack_index := _get_popup_stack_index()
 
 	popup.visible = true
 	popup.scale = Vector2.ONE * 0.88
@@ -66,34 +66,55 @@ func _on_score_event(delta: int, reason: String, world_position: Vector3, has_wo
 	if detail_label:
 		detail_label.text = _build_detail_text(reason, base_points, multiplier_used, is_negative)
 
-	_position_popup(popup, world_position, has_world_position)
+	_position_popup(popup, world_position, has_world_position, stack_index)
 	_animate_popup(popup, tier, is_negative)
 
+func _get_popup_stack_index() -> int:
+	if not score_popup_layer:
+		return 0
+
+	var active_count := 0
+	for child in score_popup_layer.get_children():
+		if child == score_popup_template:
+			continue
+		if child is Control:
+			active_count += 1
+
+	return active_count
+
 func _pick_popup_tier(reason: String, magnitude: int, multiplier_used: float) -> int:
+	if reason == "npc_hit_penalty":
+		return POPUP_TIER_MINOR
 	if reason == "dropoff":
 		return POPUP_TIER_MAJOR
 	if magnitude >= 150 or multiplier_used >= 2.0:
 		return POPUP_TIER_MAJOR
 	return POPUP_TIER_MINOR
 
-func _apply_popup_style(tier: int, is_negative: bool, value_label: Label, detail_label: Label) -> void:
-	var value_color := COLOR_POSITIVE_MINOR
-	var detail_color := Color(0.83, 0.87, 0.95, 1.0)
+func _apply_popup_style(_tier: int, is_negative: bool, value_label: Label, detail_label: Label) -> void:
+	if not is_negative:
+		return
 
-	if is_negative:
-		value_color = COLOR_NEGATIVE
-		detail_color = Color(1.0, 0.72, 0.72, 1.0)
-	elif tier == POPUP_TIER_MAJOR:
-		value_color = COLOR_POSITIVE_MAJOR
-		detail_color = Color(1.0, 0.77, 0.61, 1.0)
+	_set_label_font_color(value_label, COLOR_NEGATIVE)
+	_set_label_font_color(detail_label, COLOR_NEGATIVE)
 
-	if value_label:
-		value_label.add_theme_color_override("font_color", value_color)
-	if detail_label:
-		detail_label.add_theme_color_override("font_color", detail_color)
+func _set_label_font_color(label: Label, color: Color) -> void:
+	if not label:
+		return
+
+	if label.label_settings:
+		var unique_settings := label.label_settings.duplicate() as LabelSettings
+		if unique_settings:
+			unique_settings.font_color = color
+			label.label_settings = unique_settings
+			return
+
+	label.add_theme_color_override("font_color", color)
 
 func _build_detail_text(reason: String, base_points: int, multiplier_used: float, is_negative: bool) -> String:
 	if reason == "dropoff":
+		return "%d x %.2f" % [base_points, multiplier_used]
+	if reason == "npc_hit_penalty":
 		return "%d x %.2f" % [base_points, multiplier_used]
 
 	if is_negative:
@@ -106,7 +127,7 @@ func _build_detail_text(reason: String, base_points: int, multiplier_used: float
 		return "Score"
 	return pretty_reason
 
-func _position_popup(popup: Control, _world_position: Vector3, _has_world_position: bool) -> void:
+func _position_popup(popup: Control, _world_position: Vector3, _has_world_position: bool, stack_index: int) -> void:
 	var viewport_size := get_viewport_rect().size
 	var half_size := popup.size * 0.5
 
@@ -115,6 +136,8 @@ func _position_popup(popup: Control, _world_position: Vector3, _has_world_positi
 		viewport_size.x * (2.0 / 3.0),
 		viewport_size.y * (1.0 / 3.0)
 	)
+	target_position.y += float(stack_index) * (popup.size.y + popup_stack_spacing_px)
+	target_position.y = clampf(target_position.y, half_size.y, viewport_size.y - half_size.y)
 	popup.position = target_position - half_size
 
 func _animate_popup(popup: Control, tier: int, is_negative: bool) -> void:

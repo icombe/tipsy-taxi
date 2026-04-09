@@ -790,3 +790,5 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.69469404, 10.764536, 6.755
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SpawnZones/Marker3D12" unique_id=776809394]
 shape = SubResource("CylinderShape3D_3dryh")
+
+[node name="DropoffZones" type="Node3D" parent="." unique_id=525197069]

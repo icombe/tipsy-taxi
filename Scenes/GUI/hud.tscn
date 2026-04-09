@@ -7,16 +7,18 @@
 
 [sub_resource type="LabelSettings" id="LabelSettings_qxrlw"]
 font_size = 46
-outline_size = 8
+outline_size = 14
 outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_score_popup_value"]
 font_size = 88
+font_color = Color(1, 1, 0.32156864, 1)
 outline_size = 24
 outline_color = Color(0.02, 0.02, 0.02, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_score_popup_detail"]
 font_size = 44
+font_color = Color(1, 1, 0.32086813, 1)
 outline_size = 20
 outline_color = Color(0.02, 0.02, 0.02, 1)
 

@@ -5,6 +5,7 @@ extends Node
 @export var post_dropoff_cooldown_seconds: float = 10.0
 @export var minimum_dropoff_distance: float = 120.0
 @export var base_delivery_points: int = 200
+@export var npc_hit_penalty_base_points: int = 50
 @export var guidance_yaw_offset_degrees: float = 0.0
 @export var guidance_turn_lerp_speed: float = 8.0
 @export var debug_force_marker3d12_first: bool = true
@@ -264,6 +265,7 @@ func _on_npc_car_contacted(npc: Node3D, car: Node3D) -> void:
 		return
 
 	if _carried_npc and npc != _carried_npc:
+		_apply_npc_hit_penalty(npc)
 		if npc and npc.has_method("hit_by_car"):
 			npc.call("hit_by_car", _get_car_impact_velocity(car))
 		return
@@ -285,8 +287,19 @@ func _on_npc_car_contacted(npc: Node3D, car: Node3D) -> void:
 			_set_guidance_target(_active_dropoff_position, true)
 		DeliveryTimer.start_timer(delivery_time_seconds)
 	else:
+		_apply_npc_hit_penalty(npc)
 		if npc and npc.has_method("hit_by_car"):
 			npc.call("hit_by_car", _get_car_impact_velocity(car))
+
+func _apply_npc_hit_penalty(npc: Node3D) -> void:
+	var impairment_ratio := clampf(GlobalActions.get_impairment_ratio(), 0.0, 1.0)
+	var loss_multiplier := 1.0 + (impairment_ratio * 1.0)
+	var truncated_multiplier = floor(loss_multiplier * 100.0) / 100.0
+	var loss_points := int(floor(float(npc_hit_penalty_base_points) * truncated_multiplier))
+	loss_points = maxi(loss_points, 1)
+
+	ScoreManager.add_raw_points(-loss_points, "npc_hit_penalty", npc.global_position if npc else Vector3.ZERO, npc != null, npc_hit_penalty_base_points, truncated_multiplier)
+
 
 func _on_npc_available_again(_npc: Node3D) -> void:
 	if not _active_pickup_npc and not _carried_npc:
