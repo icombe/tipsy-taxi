@@ -106,20 +106,16 @@ func _build_detail_text(reason: String, base_points: int, multiplier_used: float
 		return "Score"
 	return pretty_reason
 
-func _position_popup(popup: Control, world_position: Vector3, has_world_position: bool) -> void:
+func _position_popup(popup: Control, _world_position: Vector3, _has_world_position: bool) -> void:
 	var viewport_size := get_viewport_rect().size
-	var viewport_center := viewport_size * 0.5
-	var template_center := score_popup_template.get_global_rect().get_center()
-	var template_offset := template_center - viewport_center
-	var target_position := template_center
+	var half_size := popup.size * 0.5
 
-	if has_world_position:
-		var camera := get_viewport().get_camera_3d()
-		if camera and not camera.is_position_behind(world_position):
-			target_position = camera.unproject_position(world_position) + template_offset
-
-	var jitter := Vector2(randf_range(-popup_spawn_jitter_px, popup_spawn_jitter_px), randf_range(-10.0, 8.0))
-	popup.position = target_position + jitter - (popup.size * 0.5)
+	# Fixed spawn point at the intersection of the top-third and right-third guide lines.
+	var target_position := Vector2(
+		viewport_size.x * (2.0 / 3.0),
+		viewport_size.y * (1.0 / 3.0)
+	)
+	popup.position = target_position - half_size
 
 func _animate_popup(popup: Control, tier: int, is_negative: bool) -> void:
 	var is_major := tier == POPUP_TIER_MAJOR
