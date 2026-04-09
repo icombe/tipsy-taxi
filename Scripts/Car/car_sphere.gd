@@ -10,7 +10,7 @@ extends Node3D
 # CAR FEEL TUNING
 @export var acceleration: float = 60.0 # forward engine force
 @export var reverse_acceleration: float = 40.0 # reverse engine force
-@export var brake_force: float = 90.0 # braking force when moving opposite input
+@export var brake_force: float = 100.0 # braking force when moving opposite input
 @export var steering: float = 21.0 # turn ammount in degrees
 @export var steering_high_speed: float = 9.0 # steering angle at top speed
 @export var turn_speed: float = 5.0 # how quickly the car turns
@@ -31,7 +31,7 @@ extends Node3D
 @export var drift_drive_multiplier = 0.85 # keep speed up while drifting
 @export var drift_max_speed = 48.0 # allow slightly faster speed in long drifts
 @export var drift_spin_damping = 18.0 # prevents handbrake donut spins at low speed
-@export var handbrake_brake_force = 9.0 # how quickly handbrake scrubs speed when held straight
+@export var handbrake_brake_force = 6.5 # how quickly handbrake scrubs speed when held straight
 @export var drift_entry_rate = 4.0 # how quickly drift handling ramps in
 @export var drift_exit_rate = 6.0 # how quickly drift handling ramps out
 @export var ground_align_speed: float = 10.0
