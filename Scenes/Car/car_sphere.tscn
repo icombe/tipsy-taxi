@@ -5,6 +5,7 @@
 [ext_resource type="Shader" uid="uid://clbdyv3cyfwl7" path="res://Scripts/Shaders/weird_sphere.gdshader" id="2_shdr"]
 [ext_resource type="Script" uid="uid://dwptl6ugqpec0" path="res://Scripts/Car/camera_pivot.gd" id="3_cam"]
 [ext_resource type="Script" uid="uid://2vx81lc7foys" path="res://Scripts/Car/shader_pane.gd" id="4_shdr"]
+[ext_resource type="PackedScene" uid="uid://blk82q7yxw7pj" path="res://Assets/Models/carArrow.glb" id="6_8venp"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_lqq7m"]
 friction = 0.0
@@ -96,5 +97,8 @@ script = ExtResource("4_shdr")
 
 [node name="ArrowAnchor" type="Node3D" parent="." unique_id=282526731]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5920513, -0.20365286)
+
+[node name="carArrow" parent="ArrowAnchor" unique_id=1376687971 instance=ExtResource("6_8venp")]
+transform = Transform3D(-0.15, 0, 2.2649372e-08, 0, 0.15, 0, -2.2649372e-08, 0, -0.15, 0, 0.09479046, 0)
 
 [editable path="taxi"]

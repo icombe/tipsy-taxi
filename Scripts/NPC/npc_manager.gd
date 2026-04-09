@@ -18,6 +18,7 @@ var _dropoff_zone: Node3D = null
 var _active_dropoff_position: Vector3 = Vector3.ZERO
 var _guidance_target_position: Vector3 = Vector3.ZERO
 var _guidance_arrow_pivot: Node3D = null
+var _guidance_arrow_visual: Node3D = null
 var _trip_elapsed_seconds: float = 0.0
 var _trip_impairment_integral: float = 0.0
 var _game_over: bool = false
@@ -78,50 +79,32 @@ func _ensure_guidance_arrow() -> void:
 	if not _player_car:
 		_find_player_car()
 	if not _player_car:
+		_guidance_arrow_pivot = null
+		_guidance_arrow_visual = null
 		return
 
 	var anchor := _player_car.get_node_or_null("ArrowAnchor") as Node3D
 	if not anchor:
-		anchor = _player_car
-
-	if is_instance_valid(_guidance_arrow_pivot):
-		var current_parent := _guidance_arrow_pivot.get_parent()
-		if current_parent != anchor:
-			if current_parent:
-				current_parent.remove_child(_guidance_arrow_pivot)
-			anchor.add_child(_guidance_arrow_pivot)
-			_guidance_arrow_pivot.position = Vector3.ZERO
+		_guidance_arrow_pivot = null
+		_guidance_arrow_visual = null
 		return
 
-	_guidance_arrow_pivot = Node3D.new()
-	_guidance_arrow_pivot.name = "GuidanceArrow"
-	_guidance_arrow_pivot.position = Vector3.ZERO
-	anchor.add_child(_guidance_arrow_pivot)
+	var car_arrow := anchor.get_node_or_null("carArrow") as Node3D
+	if not car_arrow:
+		_guidance_arrow_pivot = null
+		_guidance_arrow_visual = null
+		return
 
-	var arrow_mesh := MeshInstance3D.new()
-	arrow_mesh.name = "ArrowVisual"
-	var arrow_tip := CylinderMesh.new()
-	arrow_tip.top_radius = 0.0
-	arrow_tip.bottom_radius = 0.22
-	arrow_tip.height = 0.65
-	arrow_mesh.mesh = arrow_tip
-	arrow_mesh.rotation_degrees = Vector3(90.0, 0.0, 0.0)
-	arrow_mesh.position = Vector3(0.0, 0.0, 0.65)
-
-	var mat := StandardMaterial3D.new()
-	mat.albedo_color = Color(0.98, 0.75, 0.12, 1.0)
-	mat.emission_enabled = true
-	mat.emission = Color(0.98, 0.75, 0.12, 1.0)
-	arrow_mesh.material_override = mat
-	_guidance_arrow_pivot.add_child(arrow_mesh)
-	_guidance_arrow_pivot.visible = _guidance_target_position != Vector3.ZERO and not _game_over
+	_guidance_arrow_pivot = anchor
+	_guidance_arrow_visual = car_arrow
+	_guidance_arrow_visual.visible = _guidance_target_position != Vector3.ZERO and not _game_over
 
 func _set_guidance_target(position: Vector3, is_active: bool) -> void:
 	_guidance_target_position = position
-	if not is_instance_valid(_guidance_arrow_pivot):
+	if not is_instance_valid(_guidance_arrow_pivot) or not is_instance_valid(_guidance_arrow_visual):
 		_ensure_guidance_arrow()
-	if is_instance_valid(_guidance_arrow_pivot):
-		_guidance_arrow_pivot.visible = is_active
+	if is_instance_valid(_guidance_arrow_visual):
+		_guidance_arrow_visual.visible = is_active
 
 func _update_guidance_arrow() -> void:
 	if not _player_car:
@@ -130,10 +113,10 @@ func _update_guidance_arrow() -> void:
 		return
 
 	_ensure_guidance_arrow()
-	if not is_instance_valid(_guidance_arrow_pivot):
+	if not is_instance_valid(_guidance_arrow_pivot) or not is_instance_valid(_guidance_arrow_visual):
 		return
 
-	if not _guidance_arrow_pivot.visible:
+	if not _guidance_arrow_visual.visible:
 		return
 
 	if _carried_npc and is_instance_valid(_dropoff_zone):
