@@ -132,9 +132,6 @@ func _physics_process(delta: float) -> void:
 	var forward_speed := velocity.dot(forward_dir)
 	var drink_speed_boost_multiplier := GlobalActions.get_drink_speed_boost_multiplier()
 	var steer_input := raw_steer_input
-	var is_reversing := (forward_speed < -0.5 and throttle_input <= 0.05) or (throttle_input < -0.05 and forward_speed < 0.5)
-	if is_reversing:
-		steer_input *= -1.0
 	var lateral_speed := velocity.dot(right_dir)
 	var grounded := ground_ray.is_colliding()
 	var handbrake_pressed := Input.get_action_strength("handbrake") > 0.1
