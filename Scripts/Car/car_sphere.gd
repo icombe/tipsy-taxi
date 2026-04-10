@@ -36,6 +36,7 @@ extends Node3D
 @export var drift_exit_rate = 6.0 # how quickly drift handling ramps out
 @export var ground_align_speed: float = 10.0
 @export var ground_normal_smoothing: float = 14.0
+@export var drink_instant_boost_speed: float = 9.0
 
 @export var sphere_offset: Vector3 = Vector3(0, -1, 0)
 # User input
@@ -94,6 +95,21 @@ func _ready() -> void:
 
 	ground_ray.add_exception(ball)
 
+	if not GlobalActions.drink_used.is_connected(_on_drink_used):
+		GlobalActions.drink_used.connect(_on_drink_used)
+
+func _on_drink_used() -> void:
+	var forward_dir := car_mesh.global_transform.basis.z
+	forward_dir.y = 0.0
+	if forward_dir.length_squared() < 0.0001:
+		return
+	forward_dir = forward_dir.normalized()
+
+	var planar_velocity := Vector3(ball.linear_velocity.x, 0.0, ball.linear_velocity.z)
+	var forward_speed := planar_velocity.dot(forward_dir)
+	var target_forward_speed := maxf(forward_speed + drink_instant_boost_speed, drink_instant_boost_speed)
+	ball.linear_velocity += forward_dir * (target_forward_speed - forward_speed)
+
 func _physics_process(delta: float) -> void:
 	total_time += delta
 	var oscillation_amount = cos(total_time * frequency * 2.0 * PI) * amplitude
@@ -114,6 +130,7 @@ func _physics_process(delta: float) -> void:
 	var planar_velocity := Vector3(velocity.x, 0.0, velocity.z)
 	var planar_speed := planar_velocity.length()
 	var forward_speed := velocity.dot(forward_dir)
+	var drink_speed_boost_multiplier := GlobalActions.get_drink_speed_boost_multiplier()
 	var steer_input := raw_steer_input
 	var is_reversing := (forward_speed < -0.5 and throttle_input <= 0.05) or (throttle_input < -0.05 and forward_speed < 0.5)
 	if is_reversing:
@@ -145,7 +162,7 @@ func _physics_process(delta: float) -> void:
 		# Forward/reverse drive + braking logic.
 		
 		if throttle_input > 0.0:
-			if forward_speed < max_speed:
+			if forward_speed < max_speed * drink_speed_boost_multiplier:
 				var drive_force: float = acceleration
 				if drifting:
 					drive_force *= drift_drive_multiplier
@@ -186,6 +203,7 @@ func _physics_process(delta: float) -> void:
 	var active_max_speed: float = max_speed
 	if drifting:
 		active_max_speed = drift_max_speed
+	active_max_speed *= drink_speed_boost_multiplier
 
 	if forward_speed > active_max_speed:
 		ball.linear_velocity -= forward_dir * (forward_speed - active_max_speed)

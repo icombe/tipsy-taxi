@@ -3,6 +3,7 @@ extends Node
 signal toggle_options_requested
 signal quit_requested
 signal toggle_shader_requested
+signal drink_used
 signal impairment_changed(percent: float, multiplier: float)
 signal impairment_marker_reached(marker_percent: int)
 signal impairment_marker_crossed(marker_percent: int, crossed_up: bool)
@@ -11,6 +12,9 @@ signal impairment_tier_changed(previous_tier: int, new_tier: int)
 const IMPAIRMENT_MARKERS := [25, 50, 75, 100]
 
 @export_range(0.1, 100.0, 0.1) var drink_amount_percent: float = 20.0
+@export_range(0.0, 10.0, 0.1) var drink_cooldown_seconds: float = 2.0
+@export_range(0.0, 5.0, 0.1) var drink_speed_boost_duration_seconds: float = 1.0
+@export_range(1.0, 2.0, 0.01) var drink_speed_boost_multiplier: float = 1.1
 @export_range(0.1, 100.0, 0.1) var impairment_decay_per_second: float = 1.0 # 6
 @export_range(0.0, 5.0, 0.01) var multiplier_scale: float = 1.0
 
@@ -18,6 +22,8 @@ var impairment_percent: float = 0.0
 var score_multiplier: float = 1.0
 var _drink_enabled: bool = false
 var _impairment_tier: int = 0
+var _drink_cooldown_remaining: float = 0.0
+var _drink_speed_boost_remaining: float = 0.0
 
 
 func _ready():
@@ -29,6 +35,12 @@ func _ready():
 	_emit_impairment_changed()
 
 func _process(delta: float) -> void:
+	if _drink_cooldown_remaining > 0.0:
+		_drink_cooldown_remaining = maxf(_drink_cooldown_remaining - delta, 0.0)
+
+	if _drink_speed_boost_remaining > 0.0:
+		_drink_speed_boost_remaining = maxf(_drink_speed_boost_remaining - delta, 0.0)
+
 	if not _drink_enabled:
 		return
 
@@ -49,10 +61,31 @@ func _input(event):
 		emit_signal("toggle_shader_requested")
 
 	if _drink_enabled and event.is_action_pressed("drink"):
-		add_impairment(drink_amount_percent)
+		_try_use_drink()
 
 func set_drink_enabled(is_enabled: bool) -> void:
 	_drink_enabled = is_enabled
+
+func get_drink_cooldown_remaining() -> float:
+	return _drink_cooldown_remaining
+
+func is_drink_speed_boost_active() -> bool:
+	return _drink_speed_boost_remaining > 0.0
+
+func get_drink_speed_boost_multiplier() -> float:
+	if is_drink_speed_boost_active():
+		return drink_speed_boost_multiplier
+	return 1.0
+
+func _try_use_drink() -> bool:
+	if _drink_cooldown_remaining > 0.0:
+		return false
+
+	add_impairment(drink_amount_percent)
+	_drink_cooldown_remaining = drink_cooldown_seconds
+	_drink_speed_boost_remaining = drink_speed_boost_duration_seconds
+	emit_signal("drink_used")
+	return true
 
 func add_impairment(amount_percent: float) -> void:
 	set_impairment_percent(impairment_percent + amount_percent)
@@ -75,6 +108,8 @@ func set_impairment_percent(value: float) -> void:
 	_emit_impairment_changed()
 
 func reset_impairment() -> void:
+	_drink_cooldown_remaining = 0.0
+	_drink_speed_boost_remaining = 0.0
 	set_impairment_percent(0.0)
 
 func get_impairment_ratio() -> float:
