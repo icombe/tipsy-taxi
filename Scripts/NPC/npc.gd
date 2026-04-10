@@ -16,12 +16,17 @@ enum NpcState {
 @export var face_turn_speed: float = 8.0
 @export var ragdoll_fade_duration_seconds: float = 10.0
 @export var ragdoll_hold_before_fade_seconds: float = 4.0
+@export var dropoff_wait_before_fade_seconds: float = 5.0
+@export var dropoff_fade_duration_seconds: float = 1.0
+@export var dropoff_car_side_offset: Vector3 = Vector3(2.0, 0.0, 0.0)
 @export var ragdoll_mass: float = 1.8
 @export var ragdoll_impulse_scale: float = 14.0
 @export var ragdoll_upward_impulse: float = 8.0
 @export var ragdoll_torque_impulse_strength: float = 6.0
 @export var arrow_anchor_bobble_speed: float = 3.0
 @export var arrow_anchor_bobble_height: float = 0.4
+@export var ground_snap_cast_up_distance: float = 2.0
+@export var ground_snap_cast_down_distance: float = 30.0
 
 const NPC_BODY_COLLISION_LAYER := 2
 const NPC_BODY_COLLISION_MASK := 11
@@ -47,6 +52,7 @@ var _visual_root_home_transform: Transform3D
 var _body_home_transform: Transform3D
 
 func _ready() -> void:
+	global_position = _snap_position_to_ground(global_position)
 	home_transform = global_transform
 	_hitbox.body_entered.connect(_on_hitbox_body_entered)
 	_respawn_timer.timeout.connect(_on_respawn_timer_timeout)
@@ -89,8 +95,10 @@ func set_player_car(car: Node3D) -> void:
 	_player_car = car
 
 func set_home_transform(transform_value: Transform3D) -> void:
-	home_transform = transform_value
-	global_transform = transform_value
+	var snapped_transform := transform_value
+	snapped_transform.origin = _snap_position_to_ground(transform_value.origin)
+	home_transform = snapped_transform
+	global_transform = snapped_transform
 
 func set_awaiting_pickup(is_active: bool) -> void:
 	if state == NpcState.IN_CAR or state == NpcState.AWAITING_DROPOFF or state == NpcState.RAGDOLL or state == NpcState.COOLDOWN:
@@ -117,13 +125,26 @@ func pickup_into_car(car: Node3D) -> void:
 	_set_body_physics_enabled(false)
 	_set_pickup_indicator_visible(false)
 
-func drop_off_at(world_position: Vector3, cooldown_seconds: float) -> void:
-	# Drop off NPC in a radius around the car, not exactly on it
-	var offset := Vector3(randf_range(-3.0, 3.0), 0.0, randf_range(-3.0, 3.0))
-	global_position = world_position + offset
+func drop_off_at(world_position: Vector3, cooldown_seconds: float, car: Node3D = null) -> void:
+	var dropoff_position := world_position
+	if is_instance_valid(car):
+		var right_dir := car.global_transform.basis.x
+		right_dir.y = 0.0
+		right_dir = right_dir.normalized()
+		var forward_dir := car.global_transform.basis.z
+		forward_dir.y = 0.0
+		forward_dir = forward_dir.normalized()
+
+		dropoff_position = car.global_position
+		dropoff_position += right_dir * dropoff_car_side_offset.x
+		dropoff_position += Vector3.UP * dropoff_car_side_offset.y
+		dropoff_position += forward_dir * dropoff_car_side_offset.z
+		dropoff_position.y = world_position.y
+
+	global_position = _snap_position_to_ground(dropoff_position)
 	state = NpcState.COOLDOWN
 	visible = true
-	_set_hitbox_active(true)
+	_set_hitbox_active(false)
 	_set_body_physics_enabled(false)
 	_set_visual_transparency(0.0)
 	_set_pickup_indicator_visible(false)
@@ -131,11 +152,22 @@ func drop_off_at(world_position: Vector3, cooldown_seconds: float) -> void:
 		_arrow_anchor.visible = false
 
 	_respawn_timer.stop()
-	_respawn_timer.wait_time = cooldown_seconds
-	_respawn_timer.start()
+	_despawn_timer.stop()
+	if _fade_tween:
+		_fade_tween.kill()
+		_fade_tween = null
+
+	var wait_before_fade_seconds := maxf(cooldown_seconds, 0.0)
+	if is_equal_approx(wait_before_fade_seconds, 0.0):
+		wait_before_fade_seconds = dropoff_wait_before_fade_seconds
+
+	_fade_tween = create_tween()
+	_fade_tween.tween_interval(wait_before_fade_seconds)
+	_fade_tween.tween_method(_set_visual_transparency, 0.0, 1.0, dropoff_fade_duration_seconds)
+	_fade_tween.tween_callback(Callable(self, "_finish_dropoff_sequence"))
 
 func hit_by_car(car_linear_velocity: Vector3) -> void:
-	if state == NpcState.IN_CAR or state == NpcState.AWAITING_PICKUP or state == NpcState.AWAITING_DROPOFF or state == NpcState.RAGDOLL:
+	if state == NpcState.IN_CAR or state == NpcState.AWAITING_PICKUP or state == NpcState.AWAITING_DROPOFF or state == NpcState.RAGDOLL or state == NpcState.COOLDOWN:
 		return
 
 	state = NpcState.RAGDOLL
@@ -209,9 +241,14 @@ func _on_despawn_timer_timeout() -> void:
 
 func _on_respawn_timer_timeout() -> void:
 	if state == NpcState.COOLDOWN:
-		state = NpcState.IDLE
-		_set_hitbox_active(true)
-		emit_signal("cooldown_finished", self)
+		_finish_dropoff_sequence()
+
+func _finish_dropoff_sequence() -> void:
+	if _fade_tween:
+		_fade_tween.kill()
+		_fade_tween = null
+	_respawn_to_home()
+	emit_signal("cooldown_finished", self)
 
 func _respawn_to_home() -> void:
 	if _is_visual_reparented_to_body:
@@ -222,7 +259,10 @@ func _respawn_to_home() -> void:
 	_despawn_timer.stop()
 	_set_body_physics_enabled(false)
 
-	global_transform = home_transform
+	var snapped_home_transform := home_transform
+	snapped_home_transform.origin = _snap_position_to_ground(home_transform.origin)
+	home_transform = snapped_home_transform
+	global_transform = snapped_home_transform
 	_visual_root.transform = _visual_root_home_transform
 	_body.transform = _body_home_transform
 	_body.linear_velocity = Vector3.ZERO
@@ -235,6 +275,24 @@ func _respawn_to_home() -> void:
 	if _arrow_anchor:
 		_arrow_anchor.visible = false
 		_arrow_anchor.position.y = _arrow_anchor_home_y
+
+func _snap_position_to_ground(world_position: Vector3) -> Vector3:
+	var world := get_world_3d()
+	if world == null:
+		return world_position
+
+	var query_from := world_position + Vector3.UP * maxf(ground_snap_cast_up_distance, 0.0)
+	var query_to := world_position + Vector3.DOWN * maxf(ground_snap_cast_down_distance, 0.0)
+	var ray_query := PhysicsRayQueryParameters3D.create(query_from, query_to)
+	ray_query.collide_with_areas = false
+
+	var hit := world.direct_space_state.intersect_ray(ray_query)
+	if hit.is_empty() or not hit.has("position"):
+		return world_position
+
+	var snapped_position := world_position
+	snapped_position.y = (hit["position"] as Vector3).y
+	return snapped_position
 
 func _start_rigidbody_ragdoll(impulse: Vector3, torque_dir: Vector3) -> void:
 	if not _is_visual_reparented_to_body:

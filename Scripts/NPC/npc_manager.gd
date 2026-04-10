@@ -2,7 +2,7 @@ extends Node
 
 @export var npc_scene: PackedScene = preload("res://Scenes/NPC/npc.tscn")
 @export var delivery_time_seconds: float = 60.0
-@export var post_dropoff_cooldown_seconds: float = 10.0
+@export var post_dropoff_cooldown_seconds: float = 5.0
 @export var minimum_dropoff_distance: float = 120.0
 @export var base_delivery_points: int = 200
 @export var npc_hit_penalty_base_points: int = 50
@@ -327,7 +327,7 @@ func on_player_entered_dropoff(_dropoff_position: Vector3) -> void:
 	else:
 		ScoreManager.add_points(awarded_points)
 
-	_carried_npc.call("drop_off_at", _active_dropoff_position, post_dropoff_cooldown_seconds)
+	_carried_npc.call("drop_off_at", _active_dropoff_position, post_dropoff_cooldown_seconds, _player_car)
 	_carried_npc = null
 	_trip_elapsed_seconds = 0.0
 	_trip_impairment_integral = 0.0
