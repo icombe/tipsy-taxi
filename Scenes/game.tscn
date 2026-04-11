@@ -4,7 +4,6 @@
 [ext_resource type="Texture2D" uid="uid://c2nrftaf3uekj" path="res://Assets/Images/icon.svg" id="2_qxrlw"]
 [ext_resource type="PackedScene" uid="uid://bmoueionbcl0m" path="res://Scenes/Car/car_sphere.tscn" id="2_wowpa"]
 [ext_resource type="Script" uid="uid://mcf1qdid2p7l" path="res://Scripts/NPC/npc_manager.gd" id="3_wowpa"]
-[ext_resource type="PackedScene" uid="uid://cm235r3t68ug0" path="res://Scenes/NPC/DropOffZone.tscn" id="4_wowpa"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wrm1d"]
 albedo_texture = ExtResource("2_qxrlw")
@@ -66,10 +65,6 @@ drift_max_speed = 52.0
 
 [node name="NPCContainer" type="Node" parent="." unique_id=845274865]
 script = ExtResource("3_wowpa")
-
-[node name="DropOffZone" parent="." unique_id=2073571813 instance=ExtResource("4_wowpa")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5446625, 44.980225)
-npc_manager_path = NodePath("../NPCContainer")
 
 [node name="Ground" type="MeshInstance3D" parent="." unique_id=1878889067]
 transform = Transform3D(518.5352, 0, 0, 0, 1, 0, 0, 0, 654.6784, 0, 1.8, 0)
@@ -795,3 +790,48 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.69469404, 10.764536, 6.755
 shape = SubResource("CylinderShape3D_3dryh")
 
 [node name="DropoffZones" type="Node3D" parent="." unique_id=525197069]
+
+[node name="Marker3D" type="Marker3D" parent="DropoffZones" unique_id=1710504737]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.500099, -59.84393)
+
+[node name="Marker3D2" type="Marker3D" parent="DropoffZones" unique_id=23723013]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.500099, 242.45335)
+
+[node name="Marker3D3" type="Marker3D" parent="DropoffZones" unique_id=428530738]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -102.5338, 2.500099, 242.45335)
+
+[node name="Marker3D4" type="Marker3D" parent="DropoffZones" unique_id=1118020669]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -198.82385, 2.500099, 242.45335)
+
+[node name="Marker3D5" type="Marker3D" parent="DropoffZones" unique_id=693397241]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -198.82385, 2.500099, 133.09346)
+
+[node name="Marker3D6" type="Marker3D" parent="DropoffZones" unique_id=915816219]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -198.82385, 2.500099, -65.64053)
+
+[node name="Marker3D7" type="Marker3D" parent="DropoffZones" unique_id=398612630]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -103.28583, 2.500099, -2.291851)
+
+[node name="Marker3D8" type="Marker3D" parent="DropoffZones" unique_id=290844527]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -162.152, 2.500099, -212.41687)
+
+[node name="Marker3D9" type="Marker3D" parent="DropoffZones" unique_id=1942718521]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1336975, 2.500099, -256.3516)
+
+[node name="Marker3D10" type="Marker3D" parent="DropoffZones" unique_id=546688069]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 175.38132, 2.500099, -104.143875)
+
+[node name="Marker3D13" type="Marker3D" parent="DropoffZones" unique_id=2139520530]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 175.38132, 2.500099, -272.122)
+
+[node name="Marker3D11" type="Marker3D" parent="DropoffZones" unique_id=2007859892]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 124.3074, 2.500099, -2.6756134)
+
+[node name="Marker3D12" type="Marker3D" parent="DropoffZones" unique_id=79800238]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 124.3074, 2.500099, 165.65619)
+
+[node name="Marker3D14" type="Marker3D" parent="DropoffZones" unique_id=821516888]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.95040894, 2.500099, 321.42642)
+
+[node name="Marker3D15" type="Marker3D" parent="DropoffZones" unique_id=732357318]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.95040894, 2.500099, -322.4011)

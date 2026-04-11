@@ -1,9 +1,13 @@
 extends Node
 
 @export var npc_scene: PackedScene = preload("res://Scenes/NPC/npc.tscn")
+@export var dropoff_zone_scene: PackedScene = preload("res://Scenes/NPC/DropOffZone.tscn")
 @export var delivery_time_seconds: float = 60.0
 @export var post_dropoff_cooldown_seconds: float = 5.0
 @export var minimum_dropoff_distance: float = 120.0
+@export var minimum_dropoff_distance_from_taxi: float = 90.0
+@export var dropoff_ground_snap_cast_up_distance: float = 8.0
+@export var dropoff_ground_snap_cast_down_distance: float = 80.0
 @export var base_delivery_points: int = 200
 @export var npc_hit_penalty_base_points: int = 50
 @export var guidance_yaw_offset_degrees: float = 0.0
@@ -12,6 +16,7 @@ extends Node
 
 var _npcs: Array[Node3D] = []
 var _spawn_points: Array[Node3D] = []
+var _dropoff_markers: Array[Node3D] = []
 var _active_pickup_npc: Node3D = null
 var _carried_npc: Node3D = null
 var _player_car: Node3D = null
@@ -23,10 +28,12 @@ var _guidance_arrow_visual: Node3D = null
 var _trip_elapsed_seconds: float = 0.0
 var _trip_impairment_integral: float = 0.0
 var _game_over: bool = false
+var _is_creating_dropoff_zone: bool = false
 
 func _ready() -> void:
 	randomize()
 	_find_player_car()
+	_find_dropoff_markers()
 	_find_dropoff_zone()
 	_connect_timer_signals()
 	_ensure_guidance_arrow()
@@ -47,8 +54,50 @@ func _connect_timer_signals() -> void:
 
 func _find_dropoff_zone() -> void:
 	_dropoff_zone = get_node_or_null("../DropOffZone") as Node3D
-	if _dropoff_zone and _dropoff_zone.has_method("set_zone_active"):
+	if not _dropoff_zone and dropoff_zone_scene and not _is_creating_dropoff_zone:
+		_is_creating_dropoff_zone = true
+		call_deferred("_create_dropoff_zone_deferred")
+
+	if _is_dropoff_zone_ready() and _dropoff_zone.has_method("set_zone_active"):
 		_dropoff_zone.call("set_zone_active", false)
+
+func _create_dropoff_zone_deferred() -> void:
+	_is_creating_dropoff_zone = false
+	if is_instance_valid(_dropoff_zone):
+		return
+	if not dropoff_zone_scene:
+		return
+
+	var parent_node := get_parent()
+	if parent_node == null:
+		return
+
+	var instantiated_zone := dropoff_zone_scene.instantiate() as Node3D
+	if not instantiated_zone:
+		return
+
+	instantiated_zone.name = "DropOffZone"
+	instantiated_zone.set("npc_manager_path", NodePath("../NPCContainer"))
+	parent_node.add_child(instantiated_zone)
+	_dropoff_zone = instantiated_zone
+
+	if _dropoff_zone.has_method("set_zone_active"):
+		_dropoff_zone.call("set_zone_active", false)
+	if _active_dropoff_position != Vector3.ZERO and _dropoff_zone.has_method("set_dropoff_position"):
+		_dropoff_zone.call("set_dropoff_position", _active_dropoff_position)
+
+func _is_dropoff_zone_ready() -> bool:
+	return is_instance_valid(_dropoff_zone) and _dropoff_zone.is_inside_tree()
+
+func _find_dropoff_markers() -> void:
+	_dropoff_markers.clear()
+	var marker_root := get_node_or_null("../DropoffZones") as Node3D
+	if not marker_root:
+		return
+
+	for marker in marker_root.get_children():
+		if marker is Node3D:
+			_dropoff_markers.append(marker as Node3D)
 
 func _find_player_car() -> void:
 	var candidates: Array[Node3D] = []
@@ -120,8 +169,10 @@ func _update_guidance_arrow(delta: float) -> void:
 	if not _guidance_arrow_visual.visible:
 		return
 
-	if _carried_npc and is_instance_valid(_dropoff_zone):
+	if _carried_npc and _is_dropoff_zone_ready():
 		_guidance_target_position = (_dropoff_zone as Node3D).global_position
+	elif _carried_npc and _active_dropoff_position != Vector3.ZERO:
+		_guidance_target_position = _active_dropoff_position
 
 	var parent_node := _guidance_arrow_pivot.get_parent() as Node3D
 	if not parent_node:
@@ -218,6 +269,55 @@ func _pick_dropoff_position_for(pickup_position: Vector3) -> Vector3:
 	var random_marker := candidates[randi() % candidates.size()]
 	return random_marker.global_position
 
+func _pick_dropoff_marker_position_for(car_position: Vector3) -> Vector3:
+	if _dropoff_markers.is_empty():
+		return _snap_dropoff_position_to_ground(_pick_dropoff_position_for(car_position))
+
+	var candidates: Array[Node3D] = []
+	var fallback_marker: Node3D = _dropoff_markers[0]
+	var farthest_distance_sq := -1.0
+	var minimum_distance_sq := minimum_dropoff_distance_from_taxi * minimum_dropoff_distance_from_taxi
+
+	for marker in _dropoff_markers:
+		if not is_instance_valid(marker):
+			continue
+
+		var distance_sq := car_position.distance_squared_to(marker.global_position)
+		if distance_sq > farthest_distance_sq:
+			farthest_distance_sq = distance_sq
+			fallback_marker = marker
+
+		if distance_sq >= minimum_distance_sq:
+			candidates.append(marker)
+
+	var chosen_marker := fallback_marker
+	if not candidates.is_empty():
+		chosen_marker = candidates[randi() % candidates.size()]
+
+	return _snap_dropoff_position_to_ground(chosen_marker.global_position)
+
+func _snap_dropoff_position_to_ground(world_position: Vector3) -> Vector3:
+	var viewport := get_viewport()
+	if viewport == null:
+		return world_position
+
+	var world: World3D = viewport.get_world_3d()
+	if world == null:
+		return world_position
+
+	var ray_from := world_position + Vector3.UP * maxf(dropoff_ground_snap_cast_up_distance, 0.0)
+	var ray_to := world_position + Vector3.DOWN * maxf(dropoff_ground_snap_cast_down_distance, 0.0)
+	var ray_query := PhysicsRayQueryParameters3D.create(ray_from, ray_to)
+	ray_query.collide_with_areas = false
+
+	var hit: Dictionary = world.direct_space_state.intersect_ray(ray_query)
+	if hit.is_empty() or not hit.has("position"):
+		return world_position
+
+	var snapped_position := world_position
+	snapped_position.y = (hit["position"] as Vector3).y
+	return snapped_position
+
 func _select_next_pickup_npc() -> void:
 	if _carried_npc or _game_over:
 		return
@@ -257,7 +357,7 @@ func _select_next_pickup_npc() -> void:
 		_active_dropoff_position = _pick_dropoff_position_for(_active_pickup_npc.global_position)
 		_set_guidance_target(_active_pickup_npc.global_position, true)
 
-	if _dropoff_zone and _dropoff_zone.has_method("set_zone_active"):
+	if _is_dropoff_zone_ready() and _dropoff_zone.has_method("set_zone_active"):
 		_dropoff_zone.call("set_zone_active", false)
 
 func _on_npc_car_contacted(npc: Node3D, car: Node3D) -> void:
@@ -276,15 +376,27 @@ func _on_npc_car_contacted(npc: Node3D, car: Node3D) -> void:
 		npc.call("pickup_into_car", car)
 		_trip_elapsed_seconds = 0.0
 		_trip_impairment_integral = 0.0
-		if is_instance_valid(_dropoff_zone):
-			# Use the manually placed Game child DropOffZone as the single active destination.
-			_active_dropoff_position = (_dropoff_zone as Node3D).global_position
-		if _dropoff_zone and _dropoff_zone.has_method("set_zone_active"):
-			_dropoff_zone.call("set_zone_active", true)
-		if is_instance_valid(_dropoff_zone):
-			_set_guidance_target((_dropoff_zone as Node3D).global_position, true)
-		else:
-			_set_guidance_target(_active_dropoff_position, true)
+
+		var car_position := car.global_position if is_instance_valid(car) else _player_car.global_position
+		_active_dropoff_position = _pick_dropoff_marker_position_for(car_position)
+
+		if not is_instance_valid(_dropoff_zone):
+			_find_dropoff_zone()
+
+		if _is_dropoff_zone_ready():
+			if _dropoff_zone.has_method("set_dropoff_position"):
+				_dropoff_zone.call("set_dropoff_position", _active_dropoff_position)
+			else:
+				(_dropoff_zone as Node3D).global_position = _active_dropoff_position
+			if _dropoff_zone.has_method("set_zone_active"):
+				_dropoff_zone.call("set_zone_active", true)
+		elif is_instance_valid(_dropoff_zone):
+			if _dropoff_zone.has_method("set_dropoff_position"):
+				_dropoff_zone.call_deferred("set_dropoff_position", _active_dropoff_position)
+			if _dropoff_zone.has_method("set_zone_active"):
+				_dropoff_zone.call_deferred("set_zone_active", true)
+
+		_set_guidance_target(_active_dropoff_position, true)
 		DeliveryTimer.start_timer(delivery_time_seconds)
 	else:
 		_apply_npc_hit_penalty(npc)
@@ -333,8 +445,10 @@ func on_player_entered_dropoff(_dropoff_position: Vector3) -> void:
 	_trip_impairment_integral = 0.0
 	DeliveryTimer.stop_timer()
 
-	if _dropoff_zone and _dropoff_zone.has_method("set_zone_active"):
+	if _is_dropoff_zone_ready() and _dropoff_zone.has_method("set_zone_active"):
 		_dropoff_zone.call("set_zone_active", false)
+	elif is_instance_valid(_dropoff_zone) and _dropoff_zone.has_method("set_zone_active"):
+		_dropoff_zone.call_deferred("set_zone_active", false)
 	_set_guidance_target(Vector3.ZERO, false)
 	_select_next_pickup_npc()
 
@@ -343,8 +457,10 @@ func _on_delivery_timer_expired() -> void:
 		return
 
 	_game_over = true
-	if _dropoff_zone and _dropoff_zone.has_method("set_zone_active"):
+	if _is_dropoff_zone_ready() and _dropoff_zone.has_method("set_zone_active"):
 		_dropoff_zone.call("set_zone_active", false)
+	elif is_instance_valid(_dropoff_zone) and _dropoff_zone.has_method("set_zone_active"):
+		_dropoff_zone.call_deferred("set_zone_active", false)
 	_set_guidance_target(Vector3.ZERO, false)
 
 	for npc in _npcs:

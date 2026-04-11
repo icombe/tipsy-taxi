@@ -18,7 +18,10 @@ func _ready() -> void:
 	_trigger_area.body_entered.connect(_on_body_entered)
 
 func set_dropoff_position(world_position: Vector3) -> void:
-	global_position = world_position
+	if is_inside_tree():
+		global_position = world_position
+	else:
+		position = world_position
 
 func set_zone_active(is_active: bool) -> void:
 	visible = is_active
