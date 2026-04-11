@@ -15,7 +15,7 @@ bounce = 0.05
 radius = 1.5
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_sphere_fx"]
-render_priority = 0
+render_priority = 127
 shader = ExtResource("2_shdr")
 shader_parameter/sphere_color = Color(0, 0, 0, 0)
 shader_parameter/wave_amplitude = 0.010000000475

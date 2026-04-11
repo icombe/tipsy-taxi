@@ -36,7 +36,7 @@ extends Node3D
 @export var drift_exit_rate = 6.0 # how quickly drift handling ramps out
 @export var ground_align_speed: float = 10.0
 @export var ground_normal_smoothing: float = 14.0
-@export var drink_instant_boost_speed: float = 9.0
+@export var drink_instant_boost_speed: float = 18.0
 
 @export var sphere_offset: Vector3 = Vector3(0, -1, 0)
 # User input

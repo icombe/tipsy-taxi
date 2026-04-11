@@ -7,9 +7,13 @@ height = 10.0
 radius = 2.0
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_b8xcb"]
-albedo_color = Color(0, 1, 1, 1)
+transparency = 1
+albedo_color = Color(0, 1, 1, 0.5)
+metallic = 0.05
+roughness = 0.0
 emission_enabled = true
 emission = Color(0, 1, 1, 1)
+subsurf_scatter_strength = 1.0
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_hrugb"]
 material = SubResource("StandardMaterial3D_b8xcb")

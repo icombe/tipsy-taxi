@@ -1,5 +1,5 @@
 shader_type spatial;
-render_mode unshaded, cull_disabled, blend_mix;
+render_mode unshaded, cull_disabled, blend_mix, depth_draw_never, depth_test_disabled;
 
 uniform sampler2D screen_texture: hint_screen_texture;
 
@@ -28,6 +28,7 @@ group_uniforms double;
 uniform float double_offset: hint_range(0.0, 0.1) = 0.1;
 uniform float double_angle: hint_range(0.0, 6.28318) = 0.0;
 uniform float double_intensity: hint_range(0.0, 1.0) = 0.5;
+uniform float effect_opacity: hint_range(0.0, 1.0) = 0.7;
 
 group_uniforms blur;
 uniform float blur_amount: hint_range(0.0, 1) = 0.004;
@@ -133,14 +134,13 @@ vec3 col2 = blur_sample_chromatic(
 vec3 doubled = mix(col1, col2, 0.5);
 
 // Blend with original (intensity control)
-//vec3 original = vec3(
-    //texture(screen_texture, red_uv).r,
-    //texture(screen_texture, green_uv).g,
-    //texture(screen_texture, blue_uv).b
-//);
+vec3 original = vec3(
+    texture(screen_texture, red_uv).r,
+    texture(screen_texture, green_uv).g,
+    texture(screen_texture, blue_uv).b
+);
 
-//vec3 final_scene = mix(original, doubled, double_intensity);
-vec3 final_scene = doubled;
+vec3 final_scene = mix(original, doubled, double_intensity);
 
 vec4 scene_color = vec4(final_scene, 1.0);
     
@@ -197,5 +197,5 @@ vec4 scene_color = vec4(final_scene, 1.0);
     final_color = mix(final_color, vec3(1.0), star_intensity * star_accum);
     
     ALBEDO = final_color;
-    ALPHA  = 1.0;
+    ALPHA  = clamp(effect_opacity, 0.0, 1.0);
 }
