@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://brxfc57fhayhn"]
+
+[ext_resource type="PackedScene" uid="uid://lijl1kntg32i" path="res://Assets/Models/bottle.fbx" id="1_d4fol"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_d4fol"]
+height = 3.6416016
+radius = 0.4663086
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pcw4x"]
+transparency = 1
+albedo_color = Color(0.17558163, 0.43146813, 0.25766784, 0.68100005)
+metallic = 0.2
+roughness = 0.05
+clearcoat_enabled = true
+clearcoat_roughness = 0.05
+refraction_enabled = true
+
+[node name="bottle" unique_id=874193783 instance=ExtResource("1_d4fol")]
+
+[node name="RigidBody3D" type="RigidBody3D" parent="." index="0" unique_id=1162969680]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D" index="0" unique_id=1173214712]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8173968, 0)
+shape = SubResource("CylinderShape3D_d4fol")
+
+[node name="Circle" parent="." index="1" unique_id=1773957704]
+surface_material_override/0 = SubResource("StandardMaterial3D_pcw4x")
