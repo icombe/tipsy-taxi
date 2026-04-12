@@ -8,6 +8,10 @@ signal timer_started
 signal timer_stopped
 signal timer_expired
 
+func _ready() -> void:
+	# Explicitly tie this autoload timer to pause state.
+	process_mode = Node.PROCESS_MODE_PAUSABLE
+
 func start_timer(seconds: float):
 	time_remaining = seconds
 	active = true
@@ -19,6 +23,9 @@ func stop_timer():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
+	if get_tree().paused:
+		return
+
 	if active:
 		time_remaining -= delta
 		if time_remaining <= 0:
