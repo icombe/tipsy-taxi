@@ -2,6 +2,19 @@ extends Node
 
 signal game_over_requested
 
+const CASH_REGISTER_STREAM: AudioStream = preload("res://Audio/Gameplay/cash_register.mp3")
+const OPENING_CAN_STREAM: AudioStream = preload("res://Audio/Gameplay/opening-can.mp3")
+const SIP_STREAM: AudioStream = preload("res://Audio/Gameplay/sip.mp3")
+const HEY_VOICE_STREAM: AudioStream = preload("res://Audio/Gameplay/VoiceLines/hey.mp3")
+const PICKUP_VOICE_STREAMS: Array[AudioStream] = [
+	preload("res://Audio/Gameplay/VoiceLines/do_you_take_credit_card.mp3"),
+	preload("res://Audio/Gameplay/VoiceLines/dont_have_all_day.mp3"),
+	preload("res://Audio/Gameplay/VoiceLines/hi_there.mp3"),
+	preload("res://Audio/Gameplay/VoiceLines/hurry_please.mp3"),
+	preload("res://Audio/Gameplay/VoiceLines/quickly_now.mp3"),
+	preload("res://Audio/Gameplay/VoiceLines/take_the_fastest_route.mp3"),
+]
+
 @export var npc_scene: PackedScene = preload("res://Scenes/NPC/npc.tscn")
 @export var dropoff_zone_scene: PackedScene = preload("res://Scenes/NPC/DropOffZone.tscn")
 @export var delivery_time_seconds: float = 30.0 # starting delivery time; actual delivery time may be reduced by waiting at pickup and is capped by minimum_delivery_time_seconds
@@ -19,6 +32,10 @@ signal game_over_requested
 @export var guidance_turn_lerp_speed: float = 8.0
 @export var debug_force_marker3d12_first: bool = true # Make the closest NPC always first pickup target
 @export var game_over_screen_delay_seconds: float = 0 # Delay before showing game over screen
+@export_range(0.8, 1.2, 0.01) var sfx_pitch_min: float = 0.90
+@export_range(0.8, 1.2, 0.01) var sfx_pitch_max: float = 1.10
+@export_range(-40.0, 6.0, 0.1) var cash_register_volume_db: float = -8.0
+@export_range(-40.0, 6.0, 0.1) var drink_sfx_volume_db: float = -9.0
 
 var _npcs: Array[Node3D] = []
 var _spawn_points: Array[Node3D] = []
@@ -40,9 +57,17 @@ var _is_tracking_pickup_wait: bool = false
 var _has_completed_first_pickup: bool = false
 var _game_over: bool = false
 var _is_creating_dropoff_zone: bool = false
+var _dropoff_sfx_player: AudioStreamPlayer = null
+var _drink_sfx_player: AudioStreamPlayer = null
+var _pickup_voice_player: AudioStreamPlayer = null
+var _hit_voice_player: AudioStreamPlayer = null
+var _last_pickup_voice_index: int = -1
+var _drink_audio_cycle_step: int = 0
 
 func _ready() -> void:
 	randomize()
+	_setup_audio_players()
+	_connect_gameplay_audio_signals()
 	_find_player_car()
 	_find_dropoff_markers()
 	_find_dropoff_zone()
@@ -52,6 +77,58 @@ func _ready() -> void:
 	_spawn_npcs_from_markers()
 	_select_next_pickup_npc()
 	set_process(true)
+
+func _exit_tree() -> void:
+	if GlobalActions.has_signal("drink_used") and GlobalActions.drink_used.is_connected(_on_drink_used):
+		GlobalActions.drink_used.disconnect(_on_drink_used)
+
+func _setup_audio_players() -> void:
+	_dropoff_sfx_player = _create_audio_player("DropoffSFXPlayer")
+	_drink_sfx_player = _create_audio_player("DrinkSFXPlayer")
+	_pickup_voice_player = _create_audio_player("PickupVoicePlayer")
+	_hit_voice_player = _create_audio_player("HitVoicePlayer")
+	_dropoff_sfx_player.volume_db = cash_register_volume_db
+	_drink_sfx_player.volume_db = drink_sfx_volume_db
+
+func _create_audio_player(player_name: String) -> AudioStreamPlayer:
+	var player := AudioStreamPlayer.new()
+	player.name = player_name
+	player.bus = "SFX"
+	add_child(player)
+	return player
+
+func _connect_gameplay_audio_signals() -> void:
+	if GlobalActions.has_signal("drink_used") and not GlobalActions.drink_used.is_connected(_on_drink_used):
+		GlobalActions.drink_used.connect(_on_drink_used)
+
+func _play_stream_with_random_pitch(player: AudioStreamPlayer, stream: AudioStream) -> void:
+	if player == null or not is_instance_valid(player) or stream == null:
+		return
+
+	var pitch_low := minf(sfx_pitch_min, sfx_pitch_max)
+	var pitch_high := maxf(sfx_pitch_min, sfx_pitch_max)
+	player.stream = stream
+	player.pitch_scale = randf_range(pitch_low, pitch_high)
+	player.play()
+
+func _play_random_pickup_voice_line() -> void:
+	if PICKUP_VOICE_STREAMS.is_empty():
+		return
+
+	var random_index := randi() % PICKUP_VOICE_STREAMS.size()
+	if PICKUP_VOICE_STREAMS.size() > 1:
+		while random_index == _last_pickup_voice_index:
+			random_index = randi() % PICKUP_VOICE_STREAMS.size()
+	_last_pickup_voice_index = random_index
+	_play_stream_with_random_pitch(_pickup_voice_player, PICKUP_VOICE_STREAMS[random_index])
+
+func _play_hit_voice_line() -> void:
+	_play_stream_with_random_pitch(_hit_voice_player, HEY_VOICE_STREAM)
+
+func _on_drink_used() -> void:
+	var drink_stream := OPENING_CAN_STREAM if _drink_audio_cycle_step == 0 else SIP_STREAM
+	_play_stream_with_random_pitch(_drink_sfx_player, drink_stream)
+	_drink_audio_cycle_step = (_drink_audio_cycle_step + 1) % 3
 
 func _reset_delivery_timer_progression() -> void:
 	_next_delivery_time_seconds = delivery_time_seconds
@@ -245,6 +322,8 @@ func _get_car_impact_velocity(car: Node3D) -> Vector3:
 
 func _spawn_npcs_from_markers() -> void:
 	for child in get_children():
+		if child is AudioStreamPlayer:
+			continue
 		child.queue_free()
 
 	_npcs.clear()
@@ -407,6 +486,7 @@ func _on_npc_car_contacted(npc: Node3D, car: Node3D) -> void:
 		return
 
 	if _carried_npc and npc != _carried_npc:
+		_play_hit_voice_line()
 		_apply_npc_hit_penalty(npc)
 		if npc and npc.has_method("hit_by_car"):
 			npc.call("hit_by_car", _get_car_impact_velocity(car))
@@ -422,6 +502,7 @@ func _on_npc_car_contacted(npc: Node3D, car: Node3D) -> void:
 		_carried_npc = npc
 		_active_pickup_npc = null
 		npc.call("pickup_into_car", car)
+		_play_random_pickup_voice_line()
 		_trip_elapsed_seconds = 0.0
 		_trip_impairment_integral = 0.0
 		_active_trip_delivery_time_seconds = _next_delivery_time_seconds
@@ -448,6 +529,7 @@ func _on_npc_car_contacted(npc: Node3D, car: Node3D) -> void:
 		_set_guidance_target(_active_dropoff_position, true)
 		DeliveryTimer.start_timer(_active_trip_delivery_time_seconds)
 	else:
+		_play_hit_voice_line()
 		_apply_npc_hit_penalty(npc)
 		if npc and npc.has_method("hit_by_car"):
 			npc.call("hit_by_car", _get_car_impact_velocity(car))
@@ -487,6 +569,7 @@ func on_player_entered_dropoff(_dropoff_position: Vector3) -> void:
 		ScoreManager.add_raw_points(awarded_points, "dropoff", _active_dropoff_position, true, time_points, truncated_multiplier)
 	else:
 		ScoreManager.add_points(awarded_points)
+	_play_stream_with_random_pitch(_dropoff_sfx_player, CASH_REGISTER_STREAM)
 
 	_carried_npc.call("drop_off_at", _active_dropoff_position, post_dropoff_cooldown_seconds, _player_car)
 	_carried_npc = null
