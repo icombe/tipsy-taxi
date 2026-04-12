@@ -4,7 +4,10 @@ signal game_over_requested
 
 @export var npc_scene: PackedScene = preload("res://Scenes/NPC/npc.tscn")
 @export var dropoff_zone_scene: PackedScene = preload("res://Scenes/NPC/DropOffZone.tscn")
-@export var delivery_time_seconds: float = 60.0
+@export var delivery_time_seconds: float = 50.0
+@export var minimum_delivery_time_seconds: float = 8.0 # cap on minimum possible delivery time
+@export var max_timer_loss_per_delivery_seconds: float = 5.0 # cap on how much delivery time can be lost
+@export var pickup_wait_time_for_max_loss_seconds: float = 20.0 # how long waiting at pickup contributes to max timer loss (scaled; waiting full time results in max loss)
 @export var post_dropoff_cooldown_seconds: float = 5.0
 @export var minimum_dropoff_distance: float = 120.0
 @export var minimum_dropoff_distance_from_taxi: float = 90.0
@@ -30,6 +33,11 @@ var _guidance_arrow_pivot: Node3D = null
 var _guidance_arrow_visual: Node3D = null
 var _trip_elapsed_seconds: float = 0.0
 var _trip_impairment_integral: float = 0.0
+var _next_delivery_time_seconds: float = 0.0
+var _active_trip_delivery_time_seconds: float = 0.0
+var _pickup_wait_elapsed_seconds: float = 0.0
+var _is_tracking_pickup_wait: bool = false
+var _has_completed_first_pickup: bool = false
 var _game_over: bool = false
 var _is_creating_dropoff_zone: bool = false
 
@@ -39,15 +47,46 @@ func _ready() -> void:
 	_find_dropoff_markers()
 	_find_dropoff_zone()
 	_connect_timer_signals()
+	_reset_delivery_timer_progression()
 	_ensure_guidance_arrow()
 	_spawn_npcs_from_markers()
 	_select_next_pickup_npc()
 	set_process(true)
 
+func _reset_delivery_timer_progression() -> void:
+	_next_delivery_time_seconds = delivery_time_seconds
+	_active_trip_delivery_time_seconds = delivery_time_seconds
+	_pickup_wait_elapsed_seconds = 0.0
+	_is_tracking_pickup_wait = false
+	_has_completed_first_pickup = false
+
+func _get_minimum_delivery_time_seconds() -> float:
+	return minf(minimum_delivery_time_seconds, delivery_time_seconds)
+
+func _apply_pickup_wait_timer_progression(wait_seconds: float) -> void:
+	var wait_for_max_loss := maxf(pickup_wait_time_for_max_loss_seconds, 0.001)
+	var max_loss := clampf(max_timer_loss_per_delivery_seconds, 0.0, delivery_time_seconds)
+	var loss_ratio := clampf(wait_seconds / wait_for_max_loss, 0.0, 1.0)
+	var time_loss := max_loss * loss_ratio
+	var minimum_time := _get_minimum_delivery_time_seconds()
+
+	_next_delivery_time_seconds = maxf(_next_delivery_time_seconds - time_loss, minimum_time)
+
+func _start_pickup_wait_tracking() -> void:
+	_pickup_wait_elapsed_seconds = 0.0
+	_is_tracking_pickup_wait = true
+
+func _stop_pickup_wait_tracking() -> void:
+	_pickup_wait_elapsed_seconds = 0.0
+	_is_tracking_pickup_wait = false
+
 func _process(delta: float) -> void:
 	if _carried_npc and not _game_over:
 		_trip_elapsed_seconds += delta
 		_trip_impairment_integral += GlobalActions.get_impairment_ratio() * delta
+
+	if _is_tracking_pickup_wait and not _game_over and not _carried_npc and is_instance_valid(_active_pickup_npc):
+		_pickup_wait_elapsed_seconds += delta
 
 	_update_guidance_arrow(delta)
 
@@ -374,11 +413,18 @@ func _on_npc_car_contacted(npc: Node3D, car: Node3D) -> void:
 		return
 
 	if npc == _active_pickup_npc and not _carried_npc:
+		if _has_completed_first_pickup:
+			_apply_pickup_wait_timer_progression(_pickup_wait_elapsed_seconds)
+		else:
+			_has_completed_first_pickup = true
+		_stop_pickup_wait_tracking()
+
 		_carried_npc = npc
 		_active_pickup_npc = null
 		npc.call("pickup_into_car", car)
 		_trip_elapsed_seconds = 0.0
 		_trip_impairment_integral = 0.0
+		_active_trip_delivery_time_seconds = _next_delivery_time_seconds
 
 		var car_position := car.global_position if is_instance_valid(car) else _player_car.global_position
 		_active_dropoff_position = _pick_dropoff_marker_position_for(car_position)
@@ -400,7 +446,7 @@ func _on_npc_car_contacted(npc: Node3D, car: Node3D) -> void:
 				_dropoff_zone.call_deferred("set_zone_active", true)
 
 		_set_guidance_target(_active_dropoff_position, true)
-		DeliveryTimer.start_timer(delivery_time_seconds)
+		DeliveryTimer.start_timer(_active_trip_delivery_time_seconds)
 	else:
 		_apply_npc_hit_penalty(npc)
 		if npc and npc.has_method("hit_by_car"):
@@ -424,7 +470,7 @@ func on_player_entered_dropoff(_dropoff_position: Vector3) -> void:
 	if not _carried_npc or _game_over:
 		return
 
-	var delivery_duration := maxf(delivery_time_seconds, 0.001)
+	var delivery_duration := maxf(_active_trip_delivery_time_seconds, 0.001)
 	var time_used_ratio := clampf(_trip_elapsed_seconds / delivery_duration, 0.0, 1.0)
 	var time_points := int(floor(float(base_delivery_points) * (1.0 - time_used_ratio)))
 	time_points = maxi(time_points, 1)
@@ -453,6 +499,7 @@ func on_player_entered_dropoff(_dropoff_position: Vector3) -> void:
 	elif is_instance_valid(_dropoff_zone) and _dropoff_zone.has_method("set_zone_active"):
 		_dropoff_zone.call_deferred("set_zone_active", false)
 	_set_guidance_target(Vector3.ZERO, false)
+	_start_pickup_wait_tracking()
 	_select_next_pickup_npc()
 
 func _on_delivery_timer_expired() -> void:
@@ -460,6 +507,7 @@ func _on_delivery_timer_expired() -> void:
 		return
 
 	_game_over = true
+	_stop_pickup_wait_tracking()
 	if _is_dropoff_zone_ready() and _dropoff_zone.has_method("set_zone_active"):
 		_dropoff_zone.call("set_zone_active", false)
 	elif is_instance_valid(_dropoff_zone) and _dropoff_zone.has_method("set_zone_active"):
@@ -472,7 +520,7 @@ func _on_delivery_timer_expired() -> void:
 
 	var delay_seconds := maxf(game_over_screen_delay_seconds, 0.0)
 	if delay_seconds > 0.0:
-		await get_tree().create_timer(delay_seconds).timeout
+		await get_tree().create_timer(delay_seconds, false).timeout
 
 	if is_inside_tree():
 		emit_signal("game_over_requested")
