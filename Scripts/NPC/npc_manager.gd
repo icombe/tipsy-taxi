@@ -27,6 +27,7 @@ const PICKUP_VOICE_STREAMS: Array[AudioStream] = [
 @export var dropoff_ground_snap_cast_up_distance: float = 8.0
 @export var dropoff_ground_snap_cast_down_distance: float = 80.0
 @export var base_delivery_points: int = 200
+@export_range(0.0, 50.0, 0.1) var delivery_points_lost_per_second: float = 4.0 # base dropoff points decay by actual pickup-to-dropoff elapsed time
 @export var npc_hit_penalty_base_points: int = 50
 @export var guidance_yaw_offset_degrees: float = 0.0
 @export var guidance_turn_lerp_speed: float = 8.0
@@ -552,9 +553,9 @@ func on_player_entered_dropoff(_dropoff_position: Vector3) -> void:
 	if not _carried_npc or _game_over:
 		return
 
-	var delivery_duration := maxf(_active_trip_delivery_time_seconds, 0.001)
-	var time_used_ratio := clampf(_trip_elapsed_seconds / delivery_duration, 0.0, 1.0)
-	var time_points := int(floor(float(base_delivery_points) * (1.0 - time_used_ratio)))
+	var time_spent_seconds := maxf(_trip_elapsed_seconds, 0.0)
+	var points_lost_from_time := int(floor(time_spent_seconds * maxf(delivery_points_lost_per_second, 0.0)))
+	var time_points := base_delivery_points - points_lost_from_time
 	time_points = maxi(time_points, 1)
 
 	var average_impairment_ratio := 0.0
