@@ -4,6 +4,8 @@
 [ext_resource type="Texture2D" uid="uid://c2nrftaf3uekj" path="res://Assets/Images/icon.svg" id="2_qxrlw"]
 [ext_resource type="PackedScene" uid="uid://bmoueionbcl0m" path="res://Scenes/Car/car_sphere.tscn" id="2_wowpa"]
 [ext_resource type="Script" uid="uid://mcf1qdid2p7l" path="res://Scripts/NPC/npc_manager.gd" id="3_wowpa"]
+[ext_resource type="Material" uid="uid://dhmjuhgbgt0vl" path="res://Assets/Materials/asphalt.tres" id="5_wowpa"]
+[ext_resource type="Material" uid="uid://b40axg5ttj8wx" path="res://Assets/Materials/building.tres" id="6_i6g32"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wrm1d"]
 albedo_texture = ExtResource("2_qxrlw")
@@ -449,12 +451,13 @@ curve = SubResource("Curve3D_wowpa")
 
 [node name="CSGPolygon3D" type="CSGPolygon3D" parent="Roads/Path3D3" unique_id=1512252759]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.27, 0)
+material_override = ExtResource("5_wowpa")
 use_collision = true
 polygon = PackedVector2Array(0, 0, 0, 4, 14, 4, 14, 0)
 mode = 2
 path_node = NodePath("../../Path3D3")
 path_interval_type = 0
-path_interval = 1.0
+path_interval = 0.1
 path_simplify_angle = 0.0
 path_rotation = 2
 path_rotation_accurate = false
@@ -475,6 +478,7 @@ shape = SubResource("BoxShape3D_wrm1d")
 
 [node name="MeshInstance3D9" type="MeshInstance3D" parent="Roads" unique_id=197839638]
 transform = Transform3D(-0.07390305, 0, -199.99854, 0, 1, 0, 19.334858, 0, -0.7644484, -110.654, 2, 88.425415)
+material_override = ExtResource("5_wowpa")
 mesh = SubResource("BoxMesh_qxrlw")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Roads/MeshInstance3D9" unique_id=1339154503]
@@ -484,6 +488,7 @@ shape = SubResource("BoxShape3D_wrm1d")
 
 [node name="MeshInstance3D18" type="MeshInstance3D" parent="Roads" unique_id=1236296139]
 transform = Transform3D(-0.07390305, 0, -189.99861, 0, 1, 0, 19.334858, 0, -0.726226, 87.16471, 2, 1.1943512)
+material_override = ExtResource("5_wowpa")
 mesh = SubResource("BoxMesh_qxrlw")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Roads/MeshInstance3D18" unique_id=721831771]
@@ -494,6 +499,7 @@ shape = SubResource("BoxShape3D_wrm1d")
 
 [node name="MeshInstance3D14" type="MeshInstance3D" parent="Roads" unique_id=1010177390]
 transform = Transform3D(-13.999897, 0, 0.764446, 0, 1, 0, -0.05351122, 0, -199.99854, -103.654, 2, -10.574585)
+material_override = ExtResource("5_wowpa")
 mesh = SubResource("BoxMesh_qxrlw")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Roads/MeshInstance3D14" unique_id=386449431]
@@ -503,6 +509,7 @@ shape = SubResource("BoxShape3D_wrm1d")
 
 [node name="MeshInstance3D22" type="MeshInstance3D" parent="Roads" unique_id=323583927]
 transform = Transform3D(-13.999897, 0, 0.382223, 0, 1, 0, -0.05351122, 0, -99.99927, 85.346, 2, -54.574585)
+material_override = ExtResource("5_wowpa")
 mesh = SubResource("BoxMesh_qxrlw")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Roads/MeshInstance3D22" unique_id=2052849043]
@@ -512,6 +519,7 @@ shape = SubResource("BoxShape3D_wrm1d")
 
 [node name="MeshInstance3D21" type="MeshInstance3D" parent="Roads" unique_id=1403351225]
 transform = Transform3D(-9.999927, 0, 0.6880014, 0, 1, 0, -0.0382223, 0, -179.99869, 177.78491, 2, 83.45454)
+material_override = ExtResource("5_wowpa")
 mesh = SubResource("BoxMesh_qxrlw")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Roads/MeshInstance3D21" unique_id=514314579]
@@ -521,6 +529,7 @@ shape = SubResource("BoxShape3D_wrm1d")
 
 [node name="MeshInstance3D16" type="MeshInstance3D" parent="Roads" unique_id=776169497]
 transform = Transform3D(-4.7101183, 0, -88.21269, 0, 1, 0, 8.821269, 0, -47.10118, -51.654, 2, 117.425)
+material_override = ExtResource("5_wowpa")
 mesh = SubResource("BoxMesh_qxrlw")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Roads/MeshInstance3D16" unique_id=2127958173]
@@ -530,6 +539,7 @@ shape = SubResource("BoxShape3D_wrm1d")
 
 [node name="MeshInstance3D23" type="MeshInstance3D" parent="Roads" unique_id=156054870]
 transform = Transform3D(-9.999435, 0, 1.062889, 0, 1, 0, -0.106288895, 0, -99.99435, 90.346, 2, 117.425)
+material_override = ExtResource("5_wowpa")
 mesh = SubResource("BoxMesh_qxrlw")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Roads/MeshInstance3D23" unique_id=367290358]
@@ -539,6 +549,7 @@ shape = SubResource("BoxShape3D_wrm1d")
 
 [node name="MeshInstance3D19" type="MeshInstance3D" parent="Roads" unique_id=92519675]
 transform = Transform3D(5.7790036, 0, -81.61073, 0, 1, 0, 8.161074, 0, 57.790035, 46.017624, 2, -73.93474)
+material_override = ExtResource("5_wowpa")
 mesh = SubResource("BoxMesh_qxrlw")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Roads/MeshInstance3D19" unique_id=339214335]
@@ -548,6 +559,7 @@ shape = SubResource("BoxShape3D_wrm1d")
 
 [node name="MeshInstance3D17" type="MeshInstance3D" parent="Roads" unique_id=2014094609]
 transform = Transform3D(10, 0, 0, 0, 1, 0, 0, 0, 80, -103.00326, 2, 227.91801)
+material_override = ExtResource("5_wowpa")
 mesh = SubResource("BoxMesh_qxrlw")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Roads/MeshInstance3D17" unique_id=546845580]
@@ -557,6 +569,7 @@ shape = SubResource("BoxShape3D_wrm1d")
 
 [node name="MeshInstance3D15" type="MeshInstance3D" parent="Roads" unique_id=65159441]
 transform = Transform3D(-6.119594e-07, 0, 200, 0, 1, 0, -14, 0, -8.742278e-06, -107.654, 2, 187.42542)
+material_override = ExtResource("5_wowpa")
 mesh = SubResource("BoxMesh_qxrlw")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Roads/MeshInstance3D15" unique_id=671593011]
@@ -566,6 +579,7 @@ shape = SubResource("BoxShape3D_wrm1d")
 
 [node name="MeshInstance3D11" type="MeshInstance3D" parent="Roads" unique_id=744303979]
 transform = Transform3D(19.335, 0, 0, 0, 1, 0, 0, 0, 400, -198.654, 2, 86.425)
+material_override = ExtResource("5_wowpa")
 mesh = SubResource("BoxMesh_qxrlw")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Roads/MeshInstance3D11" unique_id=1584505075]
@@ -575,6 +589,7 @@ shape = SubResource("BoxShape3D_wrm1d")
 
 [node name="MeshInstance3D8" type="MeshInstance3D" parent="Roads" unique_id=1183401900]
 transform = Transform3D(25, 0, 0, 0, 1.034, 0, 0, 0, 700, -1.455, 2, 8.176)
+material_override = ExtResource("5_wowpa")
 mesh = SubResource("BoxMesh_qxrlw")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Roads/MeshInstance3D8" unique_id=1308435822]
@@ -584,6 +599,7 @@ shape = SubResource("BoxShape3D_wrm1d")
 
 [node name="MeshInstance3D12" type="MeshInstance3D" parent="Roads" unique_id=1013158120]
 transform = Transform3D(-8.4515966e-07, 0, -200, 0, 1, 0, 19.335001, 0, -8.742279e-06, -97.65401, 2, 276.425)
+material_override = ExtResource("5_wowpa")
 mesh = SubResource("BoxMesh_qxrlw")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Roads/MeshInstance3D12" unique_id=1136386183]
@@ -593,6 +609,7 @@ shape = SubResource("BoxShape3D_wrm1d")
 
 [node name="MeshInstance3D20" type="MeshInstance3D" parent="Roads" unique_id=1767516969]
 transform = Transform3D(-8.4515966e-07, 0, -190, 0, 1, 0, 19.335, 0, -8.305164e-06, 87.48877, 2, 164.87802)
+material_override = ExtResource("5_wowpa")
 mesh = SubResource("BoxMesh_qxrlw")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Roads/MeshInstance3D20" unique_id=774607043]
@@ -602,6 +619,7 @@ shape = SubResource("BoxShape3D_wrm1d")
 
 [node name="MeshInstance3D13" type="MeshInstance3D" parent="Roads" unique_id=2064546482]
 transform = Transform3D(-8.4515966e-07, 0, -200, 0, 1, 0, 19.335001, 0, -8.742279e-06, -97.65401, 2, -103.57501)
+material_override = ExtResource("5_wowpa")
 mesh = SubResource("BoxMesh_qxrlw")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Roads/MeshInstance3D13" unique_id=34699600]
@@ -678,6 +696,7 @@ curve = SubResource("Curve3D_3dryh")
 
 [node name="CSGPolygon3D" type="CSGPolygon3D" parent="Roads/Path3D" unique_id=1131941403]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
+material_override = ExtResource("5_wowpa")
 use_collision = true
 polygon = PackedVector2Array(0, 0, 0, 4, 14, 4, 14, 0)
 mode = 2
@@ -698,12 +717,13 @@ curve = SubResource("Curve3D_i6g32")
 
 [node name="CSGPolygon3D" type="CSGPolygon3D" parent="Roads/Path3D2" unique_id=1779363347]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.185, 0)
+material_override = ExtResource("5_wowpa")
 use_collision = true
 polygon = PackedVector2Array(0, 0, 0, 4, 14, 4, 14, 0)
 mode = 2
 path_node = NodePath("..")
 path_interval_type = 0
-path_interval = 1.0
+path_interval = 0.1
 path_simplify_angle = 0.0
 path_rotation = 2
 path_rotation_accurate = false
@@ -712,6 +732,36 @@ path_continuous_u = true
 path_u_distance = 1.0
 path_joined = false
 material = SubResource("StandardMaterial3D_wowpa")
+
+[node name="MeshInstance3D24" type="MeshInstance3D" parent="Roads" unique_id=90014162]
+transform = Transform3D(-6.119594e-07, 0, 200, 0, 1, 0, -13.999999, 0, -8.742278e-06, -104.53447, 2, -11.929459)
+material_override = ExtResource("5_wowpa")
+mesh = SubResource("BoxMesh_qxrlw")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Roads/MeshInstance3D24" unique_id=1033806140]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Roads/MeshInstance3D24/StaticBody3D" unique_id=1013680877]
+shape = SubResource("BoxShape3D_wrm1d")
+
+[node name="MeshInstance3D25" type="MeshInstance3D" parent="Roads" unique_id=701588578]
+transform = Transform3D(7.313537, 0, -81.839806, 0, 1, 0, 6.8199835, 0, 87.76244, -148.271, 2, 34.955086)
+material_override = ExtResource("5_wowpa")
+mesh = SubResource("BoxMesh_qxrlw")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Roads/MeshInstance3D25" unique_id=1975128401]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Roads/MeshInstance3D25/StaticBody3D" unique_id=251015316]
+shape = SubResource("BoxShape3D_wrm1d")
+
+[node name="MeshInstance3D26" type="MeshInstance3D" parent="Roads" unique_id=1380614624]
+transform = Transform3D(10, 0, 0, 0, 1, 0, 0, 0, 100, -147.71938, 2, 138.94249)
+material_override = ExtResource("5_wowpa")
+mesh = SubResource("BoxMesh_qxrlw")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Roads/MeshInstance3D26" unique_id=1992830307]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Roads/MeshInstance3D26/StaticBody3D" unique_id=1278861521]
+shape = SubResource("BoxShape3D_wrm1d")
 
 [node name="SpawnZones" type="Node3D" parent="." unique_id=267868316]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -835,3 +885,30 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.95040894, 2.500099, 321.42
 
 [node name="Marker3D15" type="Marker3D" parent="DropoffZones" unique_id=732357318]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.95040894, 2.500099, -322.4011)
+
+[node name="Buildings" type="Node3D" parent="." unique_id=566230465]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Buildings" unique_id=219550048]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -149.3027, 48.79164, 230.68207)
+use_collision = true
+size = Vector3(81.03969, 100, 72.50989)
+material = ExtResource("6_i6g32")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Buildings" unique_id=1976323313]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -56.74907, 49.260414, 230.6289)
+use_collision = true
+size = Vector3(83.96004, 100, 72.43935)
+material = ExtResource("6_i6g32")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Buildings" unique_id=823380529]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -171.54341, 24.46106, 139.10466)
+use_collision = true
+size = Vector3(36.470978, 49.92212, 82.51053)
+
+[node name="CSGPolygon3D" type="CSGPolygon3D" parent="Buildings" unique_id=1506537657]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -35, 0, 1, -1.5298986e-06, -143.19055, 2.240696, 59.719627)
+polygon = PackedVector2Array(31.33825, 18.745926, -39.79634, 18.826454, 31.621574, -57.5245)
+
+[node name="CSGPolygon3D2" type="CSGPolygon3D" parent="Buildings" unique_id=1495869721]
+transform = Transform3D(-1, -8.742278e-08, 1.3374798e-13, 0, -4.371139e-08, -35, 8.742278e-08, -1, 1.5298986e-06, -158.27963, 2.240696, 13.901623)
+polygon = PackedVector2Array(31.33825, 18.745926, -39.79634, 18.826454, 31.621574, -57.5245)
