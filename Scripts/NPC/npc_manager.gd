@@ -4,21 +4,21 @@ signal game_over_requested
 
 @export var npc_scene: PackedScene = preload("res://Scenes/NPC/npc.tscn")
 @export var dropoff_zone_scene: PackedScene = preload("res://Scenes/NPC/DropOffZone.tscn")
-@export var delivery_time_seconds: float = 50.0
+@export var delivery_time_seconds: float = 30.0 # starting delivery time; actual delivery time may be reduced by waiting at pickup and is capped by minimum_delivery_time_seconds
 @export var minimum_delivery_time_seconds: float = 8.0 # cap on minimum possible delivery time
-@export var max_timer_loss_per_delivery_seconds: float = 5.0 # cap on how much delivery time can be lost
-@export var pickup_wait_time_for_max_loss_seconds: float = 20.0 # how long waiting at pickup contributes to max timer loss (scaled; waiting full time results in max loss)
-@export var post_dropoff_cooldown_seconds: float = 5.0
-@export var minimum_dropoff_distance: float = 120.0
-@export var minimum_dropoff_distance_from_taxi: float = 90.0
+@export var max_timer_loss_per_delivery_seconds: float = 4.0 # cap on how much delivery time can be lost
+@export var pickup_wait_time_for_max_loss_seconds: float = 25.0 # how long waiting at pickup contributes to max timer loss (scaled; waiting full time results in max loss)
+@export var post_dropoff_cooldown_seconds: float = 5.0 # time after dropoff during which NPC is unavailable for pickup again
+@export var minimum_dropoff_distance: float = 120.0 # minimum distance from pickup to dropoff; if no dropoff markers are far enough, the farthest one will be chosen
+@export var minimum_dropoff_distance_from_taxi: float = 90.0 # minimum distance from taxi to dropoff; if no dropoff markers are far enough, the farthest one will be chosen
 @export var dropoff_ground_snap_cast_up_distance: float = 8.0
 @export var dropoff_ground_snap_cast_down_distance: float = 80.0
 @export var base_delivery_points: int = 200
 @export var npc_hit_penalty_base_points: int = 50
 @export var guidance_yaw_offset_degrees: float = 0.0
 @export var guidance_turn_lerp_speed: float = 8.0
-@export var debug_force_marker3d12_first: bool = true
-@export var game_over_screen_delay_seconds: float = 2.0
+@export var debug_force_marker3d12_first: bool = true # Make the closest NPC always first pickup target
+@export var game_over_screen_delay_seconds: float = 0 # Delay before showing game over screen
 
 var _npcs: Array[Node3D] = []
 var _spawn_points: Array[Node3D] = []
@@ -524,5 +524,3 @@ func _on_delivery_timer_expired() -> void:
 
 	if is_inside_tree():
 		emit_signal("game_over_requested")
-
-	push_warning("Delivery failed: timer expired. Game loop halted.")
