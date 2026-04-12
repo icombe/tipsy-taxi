@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://b2hh5mpwwyr6x"]
+
+[ext_resource type="Script" uid="uid://bsomhcqc61t8a" path="res://Scenes/GUI/game_over_screen.gd" id="1_47tsn"]
+[ext_resource type="Texture2D" uid="uid://drnvjk08wbpls" path="res://Assets/Images/GameOver/GameOver.png" id="1_tx5ao"]
+[ext_resource type="Texture2D" uid="uid://cth62fkl1hqt8" path="res://Assets/Images/OptionsMenu/QuitLabel.png" id="2_c6keu"]
+[ext_resource type="Texture2D" uid="uid://d0nem6dtr7pyg" path="res://Assets/Images/OptionsMenu/QuitLabelBright.png" id="3_47tsn"]
+[ext_resource type="Texture2D" uid="uid://csh02ubcmp4ft" path="res://Assets/Images/OptionsMenu/RestartLabel.png" id="4_xtrob"]
+[ext_resource type="Texture2D" uid="uid://cox32uqt0qaqg" path="res://Assets/Images/OptionsMenu/RestartLabelBright.png" id="5_qxdpl"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_17scs"]
+font_size = 120
+outline_size = 40
+outline_color = Color(0, 0, 0, 1)
+
+[node name="game_over_screen" type="CanvasLayer" unique_id=875553927]
+script = ExtResource("1_47tsn")
+
+[node name="Root" type="Control" parent="." unique_id=817563501]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="Root" unique_id=1308488694]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Root/CenterContainer" unique_id=671764343]
+layout_mode = 2
+
+[node name="CenterContainer2" type="CenterContainer" parent="Root/CenterContainer/VBoxContainer" unique_id=1132451422]
+layout_mode = 2
+
+[node name="GameOverText" type="TextureRect" parent="Root/CenterContainer/VBoxContainer/CenterContainer2" unique_id=592898479]
+layout_mode = 2
+texture = ExtResource("1_tx5ao")
+stretch_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Root/CenterContainer/VBoxContainer" unique_id=2042214339]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Root/CenterContainer/VBoxContainer" unique_id=2030649417]
+layout_mode = 2
+text = "Final Score: 000000"
+label_settings = SubResource("LabelSettings_17scs")
+horizontal_alignment = 1
+
+[node name="MarginContainer2" type="MarginContainer" parent="Root/CenterContainer/VBoxContainer" unique_id=1331986759]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="Root/CenterContainer/VBoxContainer" unique_id=1841939641]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Root/CenterContainer/VBoxContainer/CenterContainer" unique_id=924674955]
+layout_mode = 2
+
+[node name="QuitButton" type="TextureButton" parent="Root/CenterContainer/VBoxContainer/CenterContainer/HBoxContainer" unique_id=1349092579]
+layout_mode = 2
+texture_normal = ExtResource("2_c6keu")
+texture_hover = ExtResource("3_47tsn")
+
+[node name="MarginContainer" type="MarginContainer" parent="Root/CenterContainer/VBoxContainer/CenterContainer/HBoxContainer" unique_id=1401733020]
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+
+[node name="RestartButton" type="TextureButton" parent="Root/CenterContainer/VBoxContainer/CenterContainer/HBoxContainer" unique_id=144786394]
+layout_mode = 2
+texture_normal = ExtResource("4_xtrob")
+texture_hover = ExtResource("5_qxdpl")

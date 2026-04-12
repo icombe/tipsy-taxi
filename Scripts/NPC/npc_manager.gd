@@ -1,5 +1,7 @@
 extends Node
 
+signal game_over_requested
+
 @export var npc_scene: PackedScene = preload("res://Scenes/NPC/npc.tscn")
 @export var dropoff_zone_scene: PackedScene = preload("res://Scenes/NPC/DropOffZone.tscn")
 @export var delivery_time_seconds: float = 60.0
@@ -13,6 +15,7 @@ extends Node
 @export var guidance_yaw_offset_degrees: float = 0.0
 @export var guidance_turn_lerp_speed: float = 8.0
 @export var debug_force_marker3d12_first: bool = true
+@export var game_over_screen_delay_seconds: float = 2.0
 
 var _npcs: Array[Node3D] = []
 var _spawn_points: Array[Node3D] = []
@@ -466,5 +469,12 @@ func _on_delivery_timer_expired() -> void:
 	for npc in _npcs:
 		if is_instance_valid(npc) and npc.has_method("set_awaiting_pickup"):
 			npc.call("set_awaiting_pickup", false)
+
+	var delay_seconds := maxf(game_over_screen_delay_seconds, 0.0)
+	if delay_seconds > 0.0:
+		await get_tree().create_timer(delay_seconds).timeout
+
+	if is_inside_tree():
+		emit_signal("game_over_requested")
 
 	push_warning("Delivery failed: timer expired. Game loop halted.")
