@@ -6,6 +6,8 @@
 [ext_resource type="Script" uid="uid://mcf1qdid2p7l" path="res://Scripts/NPC/npc_manager.gd" id="3_wowpa"]
 [ext_resource type="Material" uid="uid://dhmjuhgbgt0vl" path="res://Assets/Materials/asphalt.tres" id="5_wowpa"]
 [ext_resource type="Material" uid="uid://b40axg5ttj8wx" path="res://Assets/Materials/building.tres" id="6_i6g32"]
+[ext_resource type="PackedScene" uid="uid://ba7if4xlkof2d" path="res://Assets/Models/Red Brick Building Iridesium/Simple Building.fbx" id="7_1l0tm"]
+[ext_resource type="ArrayMesh" uid="uid://g0ya4t1kp111" path="res://Assets/Models/i6tmbntuixvk-Building_1/Brick Building 1.obj" id="7_v158k"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wrm1d"]
 albedo_texture = ExtResource("2_qxrlw")
@@ -48,8 +50,17 @@ _data = {
 }
 point_count = 3
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_v158k"]
+albedo_color = Color(0.45452422, 0.45452428, 0.45452422, 1)
+
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_3dryh"]
 radius = 1.409
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_v158k"]
+size = Vector3(15.114365, 29.586975, 14.906799)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1l0tm"]
+size = Vector3(14.001953, 20.30371, 14.164795)
 
 [node name="Game" type="Node3D" unique_id=1150273483]
 
@@ -702,7 +713,7 @@ polygon = PackedVector2Array(0, 0, 0, 4, 14, 4, 14, 0)
 mode = 2
 path_node = NodePath("..")
 path_interval_type = 0
-path_interval = 1.0
+path_interval = 0.1
 path_simplify_angle = 0.0
 path_rotation = 2
 path_rotation_accurate = false
@@ -762,6 +773,20 @@ mesh = SubResource("BoxMesh_qxrlw")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Roads/MeshInstance3D26/StaticBody3D" unique_id=1278861521]
 shape = SubResource("BoxShape3D_wrm1d")
+
+[node name="CSGPolygon3D" type="CSGPolygon3D" parent="Roads" unique_id=1955107167]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -2, 0, 1, -8.742278e-08, -44.762417, 1.2342091, 129.2077)
+use_collision = true
+polygon = PackedVector2Array(30.924477, 2.892685, -32.66858, -31.099754, 30.806713, -31.015182)
+material = SubResource("StandardMaterial3D_v158k")
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="Roads" unique_id=1499137189]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.697811, 3.3596992, 109.157974)
+use_collision = true
+radius = 7.0
+height = 4.0
+sides = 30
+material = SubResource("StandardMaterial3D_v158k")
 
 [node name="SpawnZones" type="Node3D" parent="." unique_id=267868316]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -889,15 +914,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.95040894, 2.500099, -322.4
 [node name="Buildings" type="Node3D" parent="." unique_id=566230465]
 
 [node name="CSGBox3D" type="CSGBox3D" parent="Buildings" unique_id=219550048]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -149.3027, 48.79164, 230.68207)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -149.34749, 48.79164, 230.5569)
 use_collision = true
-size = Vector3(81.03969, 100, 72.50989)
+size = Vector3(77.03934, 100, 68.74576)
 material = ExtResource("6_i6g32")
 
 [node name="CSGBox3D2" type="CSGBox3D" parent="Buildings" unique_id=1976323313]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -56.74907, 49.260414, 230.6289)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -56.833473, 49.260414, 230.45988)
 use_collision = true
-size = Vector3(83.96004, 100, 72.43935)
+size = Vector3(80.00014, 100, 68.898346)
 material = ExtResource("6_i6g32")
 
 [node name="CSGBox3D3" type="CSGBox3D" parent="Buildings" unique_id=823380529]
@@ -905,10 +930,30 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -171.54341, 24.46106, 139.104
 use_collision = true
 size = Vector3(36.470978, 49.92212, 82.51053)
 
+[node name="BrickBuilding1" type="MeshInstance3D" parent="Buildings" unique_id=1596976782]
+transform = Transform3D(2.3849762e-09, 0, -0.2, 0, 0.2, 0, 0.2, 0, 2.3849762e-09, -33.091797, 139.38075, 355.83447)
+mesh = ExtResource("7_v158k")
+skeleton = NodePath("../..")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Buildings/BrickBuilding1" unique_id=435645609]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Buildings/BrickBuilding1/StaticBody3D" unique_id=2136264081]
+transform = Transform3D(10, 0, -1.4210855e-14, 0, 10, 0, 1.4210855e-14, 0, 10, -959.9402, -539.93115, 0.14849854)
+shape = SubResource("BoxShape3D_v158k")
+
 [node name="CSGPolygon3D" type="CSGPolygon3D" parent="Buildings" unique_id=1506537657]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -35, 0, 1, -1.5298986e-06, -143.19055, 2.240696, 59.719627)
-polygon = PackedVector2Array(31.33825, 18.745926, -39.79634, 18.826454, 31.621574, -57.5245)
+polygon = PackedVector2Array(28.94336, 16.988869, -36.172455, 17.110619, 29.557709, -53.546257)
 
 [node name="CSGPolygon3D2" type="CSGPolygon3D" parent="Buildings" unique_id=1495869721]
 transform = Transform3D(-1, -8.742278e-08, 1.3374798e-13, 0, -4.371139e-08, -35, 8.742278e-08, -1, 1.5298986e-06, -158.27963, 2.240696, 13.901623)
-polygon = PackedVector2Array(31.33825, 18.745926, -39.79634, 18.826454, 31.621574, -57.5245)
+polygon = PackedVector2Array(29.347198, 16.893944, -35.268875, 16.587536, 29.452972, -52.393562)
+
+[node name="Simple Building" parent="Buildings/CSGPolygon3D2" unique_id=1261517300 instance=ExtResource("7_1l0tm")]
+transform = Transform3D(-8.742278e-08, 0, -2, 2, -8.742278e-08, -8.742278e-08, -2.4977935e-09, -0.057142857, 1.09182024e-16, -34.687416, -103.171104, -0.0029226914)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Buildings/CSGPolygon3D2/Simple Building" unique_id=620468415]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Buildings/CSGPolygon3D2/Simple Building/StaticBody3D" unique_id=2068807435]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08496094, 9.651855, 0.02746582)
+shape = SubResource("BoxShape3D_1l0tm")
