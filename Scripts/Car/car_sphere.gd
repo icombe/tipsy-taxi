@@ -48,10 +48,11 @@ var _smoothed_ground_normal: Vector3 = Vector3.UP
 var _has_ground_sample: bool = false
 
 var total_time: float = 0.0
-var frequency: float = 0.4
+var frequency: float = 0.3
 var amplitude: float = 0.7
 
-var prev_suspension_length := 0
+
+var prev_steer: float = 0.0
 
 func _current_scaled_offset() -> Vector3:
 	# Keep mesh centered on the physics sphere even when the car root is scaled.
@@ -122,7 +123,14 @@ func _physics_process(delta: float) -> void:
 	# Sample controls in physics step so force + steering use the same frame.
 	var throttle_input := Input.get_action_strength("forward") - Input.get_action_strength("back")
 	var raw_steer_input := Input.get_action_strength("left") - Input.get_action_strength("right")
-	raw_steer_input += oscillation_amount * impairment_ratio
+	
+	# drunk steering adjustment
+	#raw_steer_input = lerp(prev_steer, raw_steer_input, (1-impairment_ratio))
+	var max_delta = (1.0 - impairment_ratio) * delta * 60
+	raw_steer_input = move_toward(prev_steer, raw_steer_input, max_delta)
+	prev_steer = raw_steer_input
+	raw_steer_input = clamp(raw_steer_input + oscillation_amount * impairment_ratio*0.5, -1, 1)
+	
 	
 	var forward_dir := car_mesh.global_transform.basis.z.normalized()
 	var right_dir := car_mesh.global_transform.basis.x.normalized()

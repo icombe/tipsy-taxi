@@ -54,6 +54,7 @@ vec3 blur_sample_chromatic(
     float total = 0.0;
 
     for (int i = -samples; i <= samples; i++) {
+		if (i == 0) continue;
         float t = float(i) / float(samples);
         float weight = 1.0 - abs(t);
         vec2 offset = dir * t * amount;
@@ -131,16 +132,19 @@ vec3 col2 = blur_sample_chromatic(
 );
 
 // Blend the two images
-vec3 doubled = mix(col1, col2, 0.5);
+//vec3 doubled = max(col1, col2);
+vec3 doubled = clamp(col1 + col2, 0.0, 1.0);
 
 // Blend with original (intensity control)
-vec3 original = vec3(
-    texture(screen_texture, red_uv).r,
-    texture(screen_texture, green_uv).g,
-    texture(screen_texture, blue_uv).b
-);
+//vec3 original = vec3(
+    //texture(screen_texture, red_uv).r,
+    //texture(screen_texture, green_uv).g,
+    //texture(screen_texture, blue_uv).b
+//);
+//
+//vec3 final_scene = mix(original, doubled, double_intensity);
 
-vec3 final_scene = mix(original, doubled, double_intensity);
+vec3 final_scene = doubled;
 
 vec4 scene_color = vec4(final_scene, 1.0);
     
