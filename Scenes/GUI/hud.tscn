@@ -5,6 +5,8 @@
 [ext_resource type="Texture2D" uid="uid://ra4jciivn5gp" path="res://Assets/Images/HUD/ImpairmentBottle.png" id="3_36asn"]
 [ext_resource type="Texture2D" uid="uid://c5emads8pf6fj" path="res://Assets/Images/HUD/White_circle.png" id="3_rgqb5"]
 [ext_resource type="Script" uid="uid://or5jaa1k75xw" path="res://Scripts/GUI/timer_ui.gd" id="4_8jye8"]
+[ext_resource type="Shader" path="res://Scripts/Shaders/drunk_overlay.gdshader" id="5_drunk_shader"]
+[ext_resource type="Script" path="res://Scripts/GUI/drunk_overlay.gd" id="6_drunk_script"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_qxrlw"]
 font_size = 46
@@ -23,7 +25,38 @@ font_color = Color(1, 1, 0.32086813, 1)
 outline_size = 20
 outline_color = Color(0.02, 0.02, 0.02, 1)
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_drunk_overlay"]
+shader = ExtResource("5_drunk_shader")
+shader_parameter/sphere_color = Color(0, 0, 0, 0)
+shader_parameter/wave_amplitude = 0.010000000475
+shader_parameter/wave_frequency = 19.397
+shader_parameter/wave_speed = 3.618
+shader_parameter/chroma_amount = 1.0
+shader_parameter/stars_enabled = false
+shader_parameter/star_field_scale = 4.377
+shader_parameter/star_size = 0.008
+shader_parameter/star_intensity = 1.0
+shader_parameter/star_axis_speed = 0.051
+shader_parameter/star_move_mode = 1
+shader_parameter/double_offset = 0.1
+shader_parameter/double_angle = 0.0
+shader_parameter/double_intensity = 0.5
+shader_parameter/effect_opacity = 0.7
+shader_parameter/blur_amount = 0.400000019
+shader_parameter/blur_samples = 8
+
 [node name="HUD" type="CanvasLayer" unique_id=345740194]
+
+[node name="DrunkOverlay" type="ColorRect" parent="." unique_id=1650065022]
+material = SubResource("ShaderMaterial_drunk_overlay")
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("6_drunk_script")
 
 [node name="ScoreControl" type="Control" parent="." unique_id=1209088530]
 layout_mode = 3
@@ -39,12 +72,12 @@ layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -149.0
-offset_right = -13.0
-offset_bottom = 50.0
+offset_left = -173.0
+offset_bottom = 64.0
 grow_horizontal = 0
 text = "Score: 0"
 label_settings = SubResource("LabelSettings_qxrlw")
+uppercase = true
 
 [node name="ImpairmentControl" type="Control" parent="." unique_id=2019820240]
 layout_mode = 3
@@ -57,13 +90,13 @@ script = ExtResource("2_t1xeu")
 
 [node name="CooldownBar" type="TextureProgressBar" parent="ImpairmentControl" unique_id=2003638100]
 layout_mode = 1
-anchors_preset = 15
+anchors_preset = -1
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 12.000001
-offset_top = 53.0
+offset_top = 6.0
 offset_right = 92.0
-offset_bottom = 973.0
+offset_bottom = 926.0
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(0.075, 0.075)
@@ -74,31 +107,19 @@ tint_progress = Color(0.39297795, 0.39297795, 0.39297795, 0.5)
 
 [node name="ImpairmentBottle" type="TextureRect" parent="ImpairmentControl" unique_id=1533877102]
 layout_mode = 1
-anchors_preset = -1
-anchor_left = -1.761
-anchor_top = -0.22000001
-anchor_right = 37.425003
-anchor_bottom = 1.0710001
-offset_left = 3313.12
-offset_top = 262.60004
-offset_right = -70388.01
-offset_bottom = -107.68005
-grow_horizontal = 2
-grow_vertical = 2
+offset_left = -80.99999
+offset_top = -15.999998
+offset_right = 1455.0
+offset_bottom = 1008.0
 scale = Vector2(0.2, 0.2)
 texture = ExtResource("3_36asn")
 
 [node name="MeterBar" type="ProgressBar" parent="ImpairmentControl" unique_id=1367204532]
 layout_mode = 1
-anchors_preset = -1
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 60.0
-offset_top = 241.0
-offset_right = -1811.0
-offset_bottom = -77.0
-grow_horizontal = 2
-grow_vertical = 2
+offset_left = 12.0
+offset_top = 162.0
+offset_right = 162.0
+offset_bottom = 1070.0
 fill_mode = 3
 show_percentage = false
 
@@ -124,6 +145,7 @@ grow_horizontal = 2
 text = "Time: 0"
 label_settings = SubResource("LabelSettings_qxrlw")
 horizontal_alignment = 1
+uppercase = true
 
 [node name="ScorePopup" type="Control" parent="." unique_id=2041028080]
 layout_mode = 3
