@@ -15,8 +15,11 @@ const IMPAIRMENT_MARKERS := [25, 50, 75, 100]
 @export_range(0.0, 10.0, 0.1) var drink_cooldown_seconds: float = 2.0
 @export_range(0.0, 5.0, 0.1) var drink_speed_boost_duration_seconds: float = 1.0
 @export_range(1.0, 2.0, 0.01) var drink_speed_boost_multiplier: float = 1.1
-@export_range(0.1, 100.0, 0.1) var impairment_decay_per_second: float = 1.0 # 6
+@export_range(0.1, 100.0, 0.1) var impairment_decay_per_second: float = 2.0 # 6
 @export_range(0.0, 5.0, 0.01) var multiplier_scale: float = 1.0
+@export var tutorial_enabled: bool = true
+@export var tutorial_auto_skip_for_dev: bool = false
+@export var tutorial_show_skip_button: bool = true
 
 var impairment_percent: float = 0.0
 var score_multiplier: float = 1.0
@@ -56,12 +59,13 @@ func _unhandled_input(event):
 	if event.is_action_pressed("ui_cancel"):
 		emit_signal("toggle_options_requested")
 
+	# Handle drink in unhandled input so UI clicks (like tutorial skip) can consume the event.
+	if _drink_enabled and event.is_action_pressed("drink"):
+		_try_use_drink()
+
 func _input(event):
 	if event.is_action_pressed("toggle_shader"):
 		emit_signal("toggle_shader_requested")
-
-	if _drink_enabled and event.is_action_pressed("drink"):
-		_try_use_drink()
 
 func set_drink_enabled(is_enabled: bool) -> void:
 	_drink_enabled = is_enabled
@@ -114,6 +118,12 @@ func reset_impairment() -> void:
 
 func get_impairment_ratio() -> float:
 	return impairment_percent / 100.0
+
+func should_run_tutorial() -> bool:
+	return tutorial_enabled and not tutorial_auto_skip_for_dev
+
+func can_show_tutorial_skip_button() -> bool:
+	return tutorial_show_skip_button
 
 func get_impairment_tier() -> int:
 	var tier := 0

@@ -67,7 +67,7 @@ size = Vector3(14.001953, 20.30371, 14.164795)
 [node name="HUD" parent="." unique_id=345740194 instance=ExtResource("1_wrm1d")]
 
 [node name="CarSphere" parent="." unique_id=1820419133 instance=ExtResource("2_wowpa")]
-transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 11.831022, 0)
+transform = Transform3D(-6.556708e-08, 0, 1.5, 0, 1.5, 0, -1.5, 0, -6.556708e-08, -104.031876, 2.49925, -103.007454)
 acceleration = 15.0
 reverse_acceleration = 15.0
 max_speed = 1000.0

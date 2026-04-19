@@ -5,25 +5,9 @@
 [ext_resource type="Texture2D" uid="uid://ra4jciivn5gp" path="res://Assets/Images/HUD/ImpairmentBottle.png" id="3_36asn"]
 [ext_resource type="Texture2D" uid="uid://c5emads8pf6fj" path="res://Assets/Images/HUD/White_circle.png" id="3_rgqb5"]
 [ext_resource type="Script" uid="uid://or5jaa1k75xw" path="res://Scripts/GUI/timer_ui.gd" id="4_8jye8"]
-[ext_resource type="Shader" path="res://Scripts/Shaders/drunk_overlay.gdshader" id="5_drunk_shader"]
-[ext_resource type="Script" path="res://Scripts/GUI/drunk_overlay.gd" id="6_drunk_script"]
-
-[sub_resource type="LabelSettings" id="LabelSettings_qxrlw"]
-font_size = 46
-outline_size = 14
-outline_color = Color(0, 0, 0, 1)
-
-[sub_resource type="LabelSettings" id="LabelSettings_score_popup_value"]
-font_size = 88
-font_color = Color(1, 1, 0.32156864, 1)
-outline_size = 24
-outline_color = Color(0.02, 0.02, 0.02, 1)
-
-[sub_resource type="LabelSettings" id="LabelSettings_score_popup_detail"]
-font_size = 44
-font_color = Color(1, 1, 0.32086813, 1)
-outline_size = 20
-outline_color = Color(0.02, 0.02, 0.02, 1)
+[ext_resource type="Shader" uid="uid://c372heastvajy" path="res://Scripts/Shaders/drunk_overlay.gdshader" id="5_drunk_shader"]
+[ext_resource type="Script" uid="uid://ddt2e2xo7mk7s" path="res://Scripts/GUI/drunk_overlay.gd" id="6_drunk_script"]
+[ext_resource type="Script" uid="uid://dx2k3fnk076pi" path="res://Scripts/GUI/tutorial_ui.gd" id="7_tutorial_script"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_drunk_overlay"]
 shader = ExtResource("5_drunk_shader")
@@ -45,11 +29,27 @@ shader_parameter/effect_opacity = 0.7
 shader_parameter/blur_amount = 0.400000019
 shader_parameter/blur_samples = 8
 
+[sub_resource type="LabelSettings" id="LabelSettings_qxrlw"]
+font_size = 46
+outline_size = 14
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_score_popup_value"]
+font_size = 88
+font_color = Color(1, 1, 0.32156864, 1)
+outline_size = 24
+outline_color = Color(0.02, 0.02, 0.02, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_score_popup_detail"]
+font_size = 44
+font_color = Color(1, 1, 0.32086813, 1)
+outline_size = 20
+outline_color = Color(0.02, 0.02, 0.02, 1)
+
 [node name="HUD" type="CanvasLayer" unique_id=345740194]
 
 [node name="DrunkOverlay" type="ColorRect" parent="." unique_id=1650065022]
 material = SubResource("ShaderMaterial_drunk_overlay")
-layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -65,6 +65,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 script = ExtResource("1_6fbih")
 
 [node name="ScoreLabel" type="Label" parent="ScoreControl" unique_id=1028041883]
@@ -72,7 +73,8 @@ layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -173.0
+offset_left = -207.26001
+offset_right = -11.26001
 offset_bottom = 64.0
 grow_horizontal = 0
 text = "Score: 0"
@@ -86,6 +88,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 script = ExtResource("2_t1xeu")
 
 [node name="CooldownBar" type="TextureProgressBar" parent="ImpairmentControl" unique_id=2003638100]
@@ -130,6 +133,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 script = ExtResource("4_8jye8")
 
 [node name="TimerLabel" type="Label" parent="TimerControl" unique_id=565837181]
@@ -146,6 +150,44 @@ text = "Time: 0"
 label_settings = SubResource("LabelSettings_qxrlw")
 horizontal_alignment = 1
 uppercase = true
+
+[node name="TutorialControl" type="Control" parent="." unique_id=1772340014]
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("7_tutorial_script")
+
+[node name="Panel" type="PanelContainer" parent="TutorialControl" unique_id=1064910861]
+layout_mode = 0
+offset_left = 689.0
+offset_top = 84.0
+offset_right = 1225.0
+offset_bottom = 246.0
+
+[node name="MarginContainer" type="MarginContainer" parent="TutorialControl/Panel" unique_id=1025847514]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 12
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TutorialControl/Panel/MarginContainer" unique_id=1289186210]
+layout_mode = 2
+
+[node name="ProgressLabel" type="Label" parent="TutorialControl/Panel/MarginContainer/VBoxContainer" unique_id=469904959]
+layout_mode = 2
+text = "Tutorial"
+
+[node name="InstructionLabel" type="Label" parent="TutorialControl/Panel/MarginContainer/VBoxContainer" unique_id=1233649831]
+custom_minimum_size = Vector2(1, 1)
+layout_mode = 2
+size_flags_vertical = 3
+text = "Instructions"
+autowrap_mode = 3
+
+[node name="SkipButton" type="Button" parent="TutorialControl/Panel/MarginContainer/VBoxContainer" unique_id=1983137771]
+layout_mode = 2
+text = "Skip Tutorial"
 
 [node name="ScorePopup" type="Control" parent="." unique_id=2041028080]
 layout_mode = 3
