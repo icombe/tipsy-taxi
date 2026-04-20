@@ -1,6 +1,8 @@
 extends Node
 
 signal game_over_requested
+signal npc_picked_up(npc: Node3D)
+signal npc_dropped_off(npc: Node3D)
 
 const CASH_REGISTER_STREAM: AudioStream = preload("res://Audio/Gameplay/cash_register.mp3")
 const OPENING_CAN_STREAM: AudioStream = preload("res://Audio/Gameplay/opening-can.mp3")
@@ -503,6 +505,7 @@ func _on_npc_car_contacted(npc: Node3D, car: Node3D) -> void:
 		_carried_npc = npc
 		_active_pickup_npc = null
 		npc.call("pickup_into_car", car)
+		emit_signal("npc_picked_up", npc)
 		_play_random_pickup_voice_line()
 		_trip_elapsed_seconds = 0.0
 		_trip_impairment_integral = 0.0
@@ -572,8 +575,10 @@ func on_player_entered_dropoff(_dropoff_position: Vector3) -> void:
 		ScoreManager.add_points(awarded_points)
 	_play_stream_with_random_pitch(_dropoff_sfx_player, CASH_REGISTER_STREAM)
 
+	var dropped_npc := _carried_npc
 	_carried_npc.call("drop_off_at", _active_dropoff_position, post_dropoff_cooldown_seconds, _player_car)
 	_carried_npc = null
+	emit_signal("npc_dropped_off", dropped_npc)
 	_trip_elapsed_seconds = 0.0
 	_trip_impairment_integral = 0.0
 	DeliveryTimer.stop_timer()

@@ -3,23 +3,21 @@
 [ext_resource type="Script" uid="uid://blk1jc20qpcvi" path="res://Scripts/NPC/drop_off_zone.gd" id="1_b8xcb"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_b8xcb"]
-height = 10.0
-radius = 2.0
+height = 203.80078
+radius = 3.9980469
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_b8xcb"]
 transparency = 1
-albedo_color = Color(0, 1, 1, 0.5)
-metallic = 0.05
-roughness = 0.0
+albedo_color = Color(1, 0, 0, 0.11764706)
 emission_enabled = true
-emission = Color(0, 1, 1, 1)
-subsurf_scatter_strength = 1.0
+emission = Color(1, 0, 0, 1)
+emission_energy_multiplier = 12.0
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_hrugb"]
 material = SubResource("StandardMaterial3D_b8xcb")
-top_radius = 4.0
-bottom_radius = 4.0
-height = 10.0
+top_radius = 0.3
+bottom_radius = 0.3
+height = 200.0
 
 [node name="DropOffZone" type="Node3D" unique_id=2073571813]
 script = ExtResource("1_b8xcb")
@@ -28,9 +26,9 @@ npc_manager_path = NodePath(".")
 [node name="Area3D" type="Area3D" parent="." unique_id=753847178]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=617823650]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 101.90039, 0)
 shape = SubResource("CylinderShape3D_b8xcb")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Area3D" unique_id=1885360713]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
+[node name="CylinderMesh" type="MeshInstance3D" parent="Area3D" unique_id=1885360713]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 100.01, 0)
 mesh = SubResource("CylinderMesh_hrugb")
