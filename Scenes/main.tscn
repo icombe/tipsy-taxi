@@ -3,15 +3,27 @@
 [ext_resource type="Script" uid="uid://dhd7dhssvxp2y" path="res://Scripts/main.gd" id="1_kry3j"]
 [ext_resource type="PackedScene" uid="uid://bbfxoiwswjw3f" path="res://Scenes/GUI/title_screen.tscn" id="2_jjvhh"]
 [ext_resource type="PackedScene" uid="uid://b2hh5mpwwyr6x" path="res://Scenes/GUI/game_over_screen.tscn" id="3_3v3p3"]
-[ext_resource type="Texture2D" uid="uid://c3ky632iutf0k" path="res://Assets/Images/Sky/kloofendal_48d_partly_cloudy_puresky_4k.exr" id="5_21xkr"]
 [ext_resource type="PackedScene" uid="uid://mubkkev4itg6" path="res://Scenes/game.tscn" id="5_kry3j"]
 [ext_resource type="PackedScene" uid="uid://8mlsgks2h34p" path="res://Scenes/GUI/options_menu.tscn" id="10_hptm8"]
 
-[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_6bp64"]
-panorama = ExtResource("5_21xkr")
+[sub_resource type="Gradient" id="Gradient_kry3j"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_kry3j"]
+frequency = 0.02
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_21xkr"]
+noise = SubResource("FastNoiseLite_kry3j")
+color_ramp = SubResource("Gradient_kry3j")
+seamless = true
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_6bp64"]
+sky_top_color = Color(0.20594007, 0.6085395, 1, 1)
+sky_horizon_color = Color(0.55308944, 0.56147164, 0.5782438, 1)
+sky_curve = 0.040191367
+sky_cover = SubResource("NoiseTexture2D_21xkr")
 
 [sub_resource type="Sky" id="Sky_kry3j"]
-sky_material = SubResource("PanoramaSkyMaterial_6bp64")
+sky_material = SubResource("ProceduralSkyMaterial_6bp64")
 
 [sub_resource type="Environment" id="Environment_jjvhh"]
 background_mode = 2
