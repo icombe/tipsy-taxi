@@ -22,12 +22,25 @@ func _ready() -> void:
 
 	if not fullscreen_toggle.toggled.is_connected(_on_fullscreen_toggled):
 		fullscreen_toggle.toggled.connect(_on_fullscreen_toggled)
+	if not visibility_changed.is_connected(_on_visibility_changed):
+		visibility_changed.connect(_on_visibility_changed)
 
 	_sync_fullscreen_toggle_to_window()
+	_sync_audio_sliders_to_buses()
 	
 	music_slider.value_changed.connect(func(v):set_bus_volume_linear("Music", v))
 
 	sfx_slider.value_changed.connect(func(v):set_bus_volume_linear("SFX", v))
+
+func _on_visibility_changed() -> void:
+	if visible:
+		_sync_audio_sliders_to_buses()
+
+func _sync_audio_sliders_to_buses() -> void:
+	if music_slider:
+		music_slider.set_value_no_signal(_get_bus_volume_linear("Music"))
+	if sfx_slider:
+		sfx_slider.set_value_no_signal(_get_bus_volume_linear("SFX"))
 
 func _on_back_button_pressed() -> void:
 	emit_signal("back_requested")
@@ -81,6 +94,8 @@ func set_fullscreen(enabled: bool) -> void:
 		
 func set_bus_volume_linear(bus_name: String, linear: float) -> void:
 	var bus := AudioServer.get_bus_index(bus_name)
+	if bus < 0:
+		return
 	linear = clampf(linear, 0.0, 1.0)
 
 	var db := linear_to_db(maxf(linear, 0.0001))
@@ -91,6 +106,17 @@ func set_bus_volume_linear(bus_name: String, linear: float) -> void:
 
 func linear_to_db(linear: float) -> float:
 	return 20.0 * log(linear) / log(10.0) # log10(linear)
+
+func db_to_linear(db: float) -> float:
+	return pow(10.0, db / 20.0)
+
+func _get_bus_volume_linear(bus_name: String) -> float:
+	var bus := AudioServer.get_bus_index(bus_name)
+	if bus < 0:
+		return 1.0
+	if AudioServer.is_bus_mute(bus):
+		return 0.0
+	return clampf(db_to_linear(AudioServer.get_bus_volume_db(bus)), 0.0, 1.0)
 
 func set_restart_visible(option: bool) -> void:
 	restart_button.visible = option

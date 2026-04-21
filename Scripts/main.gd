@@ -4,13 +4,20 @@ enum AppState { TITLE, PLAYING, OPTIONS_FROM_TITLE, OPTIONS_FROM_GAME, GAME_OVER
 
 @export var game_scene: PackedScene = preload("res://Scenes/game.tscn")
 
+const MUSIC_TRACK_MIDWEST: AudioStream = preload("res://Audio/Music/nickpanekaiassets-midwest-emo-skater-punk-rock-instrumental-364033.mp3")
+const MUSIC_TRACK_TWO: AudioStream = preload("res://Audio/Music/allworldmusic-lean-electric-punk-rock-music-259225.mp3")
+const MUSIC_TRACK_THREE: AudioStream = preload("res://Audio/Music/nastelbom-rock-music-439492.mp3")
+
 @onready var title_screen: CanvasLayer = $TitleScreen
 @onready var options_menu: CanvasLayer = $OptionsMenu
 @onready var game_root: Node3D = $Game
 @onready var game_over_screen: CanvasLayer = $GameOverScreen
 @onready var background: TextureRect = $OptionsMenu/Background
+@onready var audio_manager: AudioStreamPlayer2D = $AudioManager
 
 var state: AppState = AppState.TITLE
+var _music_playlist: Array[AudioStream] = []
+var _music_index: int = 0
 
 func _ready() -> void:
 	# Pause the game initially
@@ -33,9 +40,47 @@ func _ready() -> void:
 	if game_over_screen.has_signal("quit_to_menu_requested"):
 		game_over_screen.connect("quit_to_menu_requested", _on_game_over_quit_requested)
 
+	_setup_music_playlist()
+	_play_current_music_track()
+
 	_connect_game_over_signal()
 	# Initial visibility
 	_set_state(AppState.TITLE)
+
+func _setup_music_playlist() -> void:
+	_music_playlist = [
+		MUSIC_TRACK_MIDWEST,
+		MUSIC_TRACK_TWO,
+		MUSIC_TRACK_THREE,
+	]
+	_music_index = 0
+
+	if audio_manager:
+		audio_manager.bus = "Music"
+		audio_manager.process_mode = Node.PROCESS_MODE_ALWAYS
+		if not audio_manager.finished.is_connected(_on_music_track_finished):
+			audio_manager.finished.connect(_on_music_track_finished)
+
+func _play_current_music_track() -> void:
+	if not audio_manager:
+		return
+	if _music_playlist.is_empty():
+		return
+
+	_music_index = posmod(_music_index, _music_playlist.size())
+	var next_track := _music_playlist[_music_index]
+	if next_track == null:
+		return
+
+	audio_manager.stream = next_track
+	audio_manager.play()
+
+func _on_music_track_finished() -> void:
+	if _music_playlist.is_empty():
+		return
+
+	_music_index = (_music_index + 1) % _music_playlist.size()
+	_play_current_music_track()
 
 func _on_start_requested() -> void:
 	_restart_game()
