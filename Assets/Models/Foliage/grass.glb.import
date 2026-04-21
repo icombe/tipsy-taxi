@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://cekd0xkrhmvs6"
-path="res://.godot/imported/tree3.glb-86f751d052e2255daec22976ee992edc.scn"
+uid="uid://dy1lgu0xxy4w"
+path="res://.godot/imported/grass.glb-98ee446a6cc50c648a72e56e94e2747f.scn"
 
 [deps]
 
-source_file="res://Assets/Models/Trees/tree3.glb"
-dest_files=["res://.godot/imported/tree3.glb-86f751d052e2255daec22976ee992edc.scn"]
+source_file="res://Assets/Models/Foliage/grass.glb"
+dest_files=["res://.godot/imported/grass.glb-98ee446a6cc50c648a72e56e94e2747f.scn"]
 
 [params]
 

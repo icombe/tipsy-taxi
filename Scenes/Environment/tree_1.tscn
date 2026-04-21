@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://defmqxqx8sruo"]
 
-[ext_resource type="PackedScene" uid="uid://3u8bdxajyjdl" path="res://Assets/Models/Trees/tree1.glb" id="1_mwdo4"]
+[ext_resource type="PackedScene" uid="uid://3u8bdxajyjdl" path="res://Assets/Models/Foliage/tree1.glb" id="1_mwdo4"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_gpdsl"]
 

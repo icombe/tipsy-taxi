@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://c8ogr8a8ht13m"
-path="res://.godot/imported/uploads_files_5904042_fuel+stationGLTF+.glb-10ed0c67a34801f87ed940ea85e5f9dd.scn"
+uid="uid://3u8bdxajyjdl"
+path="res://.godot/imported/tree1.glb-8f1222eaf997fcc7098f021c671aba76.scn"
 
 [deps]
 
-source_file="res://Assets/uploads_files_5904042_fuel+stationGLTF+.glb"
-dest_files=["res://.godot/imported/uploads_files_5904042_fuel+stationGLTF+.glb-10ed0c67a34801f87ed940ea85e5f9dd.scn"]
+source_file="res://Assets/Models/Foliage/tree1.glb"
+dest_files=["res://.godot/imported/tree1.glb-8f1222eaf997fcc7098f021c671aba76.scn"]
 
 [params]
 

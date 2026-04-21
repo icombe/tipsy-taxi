@@ -2,20 +2,17 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cbfkvnvu3oi48"
-path.s3tc="res://.godot/imported/tree2_texture.png-95134187117e4493164a3d940bf5552b.s3tc.ctex"
+uid="uid://ch2or6j1lhtc7"
+path.s3tc="res://.godot/imported/colormap.png-6f74e4f84397fdaff76e8070b76924f5.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
-generator_parameters={
-"md5": "ae72f10ed377d840cb48cceea5216890"
-}
 
 [deps]
 
-source_file="res://Assets/Models/Trees/tree2_texture.png"
-dest_files=["res://.godot/imported/tree2_texture.png-95134187117e4493164a3d940bf5552b.s3tc.ctex"]
+source_file="res://Assets/Models/Gameplay/Textures/colormap.png"
+dest_files=["res://.godot/imported/colormap.png-6f74e4f84397fdaff76e8070b76924f5.s3tc.ctex"]
 
 [params]
 

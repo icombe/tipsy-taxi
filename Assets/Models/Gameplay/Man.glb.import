@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://c5p2qblxujdir"
-path="res://.godot/imported/Man.glb-bb33f716f932159d6f98c163480405d7.scn"
+path="res://.godot/imported/Man.glb-8cf61894071109d94dd618843ae54889.scn"
 
 [deps]
 
-source_file="res://Assets/Models/Man.glb"
-dest_files=["res://.godot/imported/Man.glb-bb33f716f932159d6f98c163480405d7.scn"]
+source_file="res://Assets/Models/Gameplay/Man.glb"
+dest_files=["res://.godot/imported/Man.glb-8cf61894071109d94dd618843ae54889.scn"]
 
 [params]
 

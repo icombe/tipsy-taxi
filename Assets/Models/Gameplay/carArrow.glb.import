@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://daegwlh80x5n0"
-path="res://.godot/imported/tree2.glb-cb07b4f90f3f0efe7896aa5d8b8ba097.scn"
+uid="uid://blk82q7yxw7pj"
+path="res://.godot/imported/carArrow.glb-4ee658231706c0b1b21f4867255d9343.scn"
 
 [deps]
 
-source_file="res://Assets/Models/Trees/tree2.glb"
-dest_files=["res://.godot/imported/tree2.glb-cb07b4f90f3f0efe7896aa5d8b8ba097.scn"]
+source_file="res://Assets/Models/Gameplay/carArrow.glb"
+dest_files=["res://.godot/imported/carArrow.glb-4ee658231706c0b1b21f4867255d9343.scn"]
 
 [params]
 

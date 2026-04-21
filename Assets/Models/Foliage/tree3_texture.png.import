@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://lseio5qlwlub"
-path.s3tc="res://.godot/imported/tree3_texture.png-9183a4138f0d66ea16f02266ebf797ea.s3tc.ctex"
+path.s3tc="res://.godot/imported/tree3_texture.png-e6cf8fb6b101273fa2d5e05d73a2d31a.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -14,8 +14,8 @@ generator_parameters={
 
 [deps]
 
-source_file="res://Assets/Models/Trees/tree3_texture.png"
-dest_files=["res://.godot/imported/tree3_texture.png-9183a4138f0d66ea16f02266ebf797ea.s3tc.ctex"]
+source_file="res://Assets/Models/Foliage/tree3_texture.png"
+dest_files=["res://.godot/imported/tree3_texture.png-e6cf8fb6b101273fa2d5e05d73a2d31a.s3tc.ctex"]
 
 [params]
 

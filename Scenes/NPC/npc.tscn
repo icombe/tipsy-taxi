@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://cp3d5r63wfaou"]
 
-[ext_resource type="PackedScene" uid="uid://c5p2qblxujdir" path="res://Assets/Models/Man.glb" id="1_acqhf"]
+[ext_resource type="PackedScene" uid="uid://c5p2qblxujdir" path="res://Assets/Models/Gameplay/Man.glb" id="1_acqhf"]
 [ext_resource type="Script" uid="uid://c0xflabhcuebh" path="res://Scripts/NPC/npc.gd" id="1_xxsvc"]
-[ext_resource type="PackedScene" uid="uid://c557etq5h26ak" path="res://Assets/Models/3D RightArrow.fbx" id="3_0s07e"]
+[ext_resource type="PackedScene" uid="uid://c557etq5h26ak" path="res://Assets/Models/Gameplay/3D RightArrow.fbx" id="3_0s07e"]
 
 [sub_resource type="PlaceholderMesh" id="PlaceholderMesh_b0k6i"]
 

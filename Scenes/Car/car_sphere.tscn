@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://bmoueionbcl0m"]
 
-[ext_resource type="PackedScene" uid="uid://d3lvutvpd6pfw" path="res://Assets/Models/taxi.glb" id="1_eylar"]
+[ext_resource type="PackedScene" uid="uid://d3lvutvpd6pfw" path="res://Assets/Models/Gameplay/taxi.glb" id="1_eylar"]
 [ext_resource type="Script" uid="uid://op62t3ac1q72" path="res://Scripts/Car/car_sphere.gd" id="1_lqq7m"]
 [ext_resource type="Script" uid="uid://dwptl6ugqpec0" path="res://Scripts/Car/camera_pivot.gd" id="3_cam"]
-[ext_resource type="PackedScene" uid="uid://blk82q7yxw7pj" path="res://Assets/Models/carArrow.glb" id="6_8venp"]
+[ext_resource type="PackedScene" uid="uid://blk82q7yxw7pj" path="res://Assets/Models/Gameplay/carArrow.glb" id="6_8venp"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_lqq7m"]
 friction = 0.0
@@ -50,7 +50,7 @@ angular_damp = 12.0
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Ball" unique_id=103947058]
 shape = SubResource("SphereShape3D_7v5b4")
 
-[node name="taxi" parent="." unique_id=1905642617 instance=ExtResource("1_eylar")]
+[node name="taxi" parent="." unique_id=1091264832 instance=ExtResource("1_eylar")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.41182876, 0)
 
 [node name="RayCast3D" type="RayCast3D" parent="taxi" unique_id=1813649694]
@@ -71,10 +71,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4431187, 0.9342734, 0.43078
 [node name="ArrowAnchor" type="Node3D" parent="." unique_id=282526731]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0047257, -0.20365286)
 
-[node name="carArrow" parent="ArrowAnchor" unique_id=1376687971 instance=ExtResource("6_8venp")]
+[node name="carArrow" parent="ArrowAnchor" unique_id=438814169 instance=ExtResource("6_8venp")]
 transform = Transform3D(-0.15, 0, 2.2649372e-08, 0, 0.15, 0, -2.2649372e-08, 0, -0.15, 0, 0.09479046, 0)
 
-[node name="Cube" parent="ArrowAnchor/carArrow" index="0" unique_id=545093752]
+[node name="Cube" parent="ArrowAnchor/carArrow" index="0" unique_id=1096487170]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.505, 0, 0, 0)
 cast_shadow = 0
 
