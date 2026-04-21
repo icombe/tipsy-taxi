@@ -37,6 +37,10 @@ extends Node3D
 @export var ground_align_speed: float = 10.0
 @export var ground_normal_smoothing: float = 14.0
 @export var drink_instant_boost_speed: float = 18.0
+@export var airtime_min_seconds: float = 0.45
+@export var airtime_base_points: int = 25
+@export var airtime_points_per_second: float = 30.0
+@export var airtime_max_points: int = 70
 
 @export var sphere_offset: Vector3 = Vector3(0, -1, 0)
 # User input
@@ -53,6 +57,36 @@ var amplitude: float = 0.7
 
 
 var prev_steer: float = 0.0
+var _was_grounded: bool = true
+var _airtime_seconds: float = 0.0
+var _airtime_reason_index: int = 0
+
+const AIRTIME_REASON_LABELS: Array[String] = [
+	"Airtime!",
+	"Hangtime!",
+	"Flight School!",
+	"Big Air!",
+]
+
+func _award_airtime_bonus_on_landing() -> void:
+	if _airtime_seconds < airtime_min_seconds:
+		return
+
+	var extra_airtime := maxf(_airtime_seconds - airtime_min_seconds, 0.0)
+	var base_points := airtime_base_points + int(floor(extra_airtime * airtime_points_per_second))
+	base_points = clampi(base_points, airtime_base_points, airtime_max_points)
+
+	var impairment_ratio := clampf(GlobalActions.get_impairment_ratio(), 0.0, 1.0)
+	var score_multiplier := 1.0 + (impairment_ratio * 2.0)
+	var truncated_multiplier: float = floor(score_multiplier * 100.0) / 100.0
+	var awarded_points := int(floor(float(base_points) * truncated_multiplier))
+	awarded_points = maxi(awarded_points, 1)
+
+	var reason_label := AIRTIME_REASON_LABELS[_airtime_reason_index]
+	_airtime_reason_index = (_airtime_reason_index + 1) % AIRTIME_REASON_LABELS.size()
+
+	if ScoreManager and ScoreManager.has_method("add_raw_points"):
+		ScoreManager.add_raw_points(awarded_points, reason_label, ball.global_position, true, base_points, truncated_multiplier)
 
 func _current_scaled_offset() -> Vector3:
 	# Keep mesh centered on the physics sphere even when the car root is scaled.
@@ -95,6 +129,8 @@ func _ready() -> void:
 	_mesh_global_scale = car_mesh.global_basis.get_scale()
 
 	ground_ray.add_exception(ball)
+	ground_ray.force_raycast_update()
+	_was_grounded = ground_ray.is_colliding()
 
 	if not GlobalActions.drink_used.is_connected(_on_drink_used):
 		GlobalActions.drink_used.connect(_on_drink_used)
@@ -143,6 +179,17 @@ func _physics_process(delta: float) -> void:
 	var lateral_speed := velocity.dot(right_dir)
 	var grounded := ground_ray.is_colliding()
 	var handbrake_pressed := Input.get_action_strength("handbrake") > 0.1
+
+	if not grounded:
+		_airtime_seconds += delta
+	elif not _was_grounded:
+		_award_airtime_bonus_on_landing()
+		_airtime_seconds = 0.0
+	else:
+		_airtime_seconds = 0.0
+
+	_was_grounded = grounded
+
 	# Use world planar speed so drifting does not break when car heading rotates.
 	var drift_target := 1.0 if handbrake_pressed and planar_speed > drift_min_speed else 0.0
 	var blend_rate: float = drift_entry_rate if drift_target > drift_blend else drift_exit_rate

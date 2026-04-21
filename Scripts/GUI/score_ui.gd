@@ -120,7 +120,9 @@ func _build_detail_text(reason: String, base_points: int, multiplier_used: float
 	if is_negative:
 		return "Penalty"
 
-	var pretty_reason := reason.replace("_", " ").capitalize()
+	var pretty_reason := reason
+	if reason.find("!") == -1:
+		pretty_reason = reason.replace("_", " ").capitalize()
 	if base_points > 0 and absf(multiplier_used - 1.0) > 0.001:
 		return "%d x %.2f  %s" % [base_points, multiplier_used, pretty_reason]
 	if pretty_reason.strip_edges().is_empty() or pretty_reason == "Raw" or pretty_reason == "Generic":
