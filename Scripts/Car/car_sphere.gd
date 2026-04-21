@@ -42,6 +42,18 @@ extends Node3D
 @export var airtime_points_per_second: float = 15.0
 @export var airtime_max_points: int = 50
 @export_range(-40.0, 6.0, 0.1) var airtime_sfx_volume_db: float = -8.0
+@export_range(-40.0, 6.0, 0.1) var engine_loop_base_volume_db: float = -18.0
+@export_range(-40.0, 6.0, 0.1) var engine_loop_max_volume_db: float = -6.0
+@export_range(0.5, 3.0, 0.01) var engine_loop_min_pitch: float = 0.8
+@export_range(0.5, 3.0, 0.01) var engine_loop_max_pitch: float = 1.85
+@export_range(0.0, 1.0, 0.001) var engine_loop_start_offset_seconds: float = 0.02
+@export_range(-60.0, 6.0, 0.1) var drift_loop_silent_volume_db: float = -50.0
+@export_range(-40.0, 6.0, 0.1) var drift_loop_max_volume_db: float = -16.0
+@export_range(0.5, 3.0, 0.01) var drift_loop_min_pitch: float = 0.9
+@export_range(0.5, 3.0, 0.01) var drift_loop_max_pitch: float = 1.2
+@export_range(1.0, 60.0, 0.1) var drift_loop_fade_in_speed: float = 24.0
+@export_range(1.0, 60.0, 0.1) var drift_loop_fade_out_speed: float = 10.0
+@export_range(1.0, 30.0, 0.1) var loop_audio_lerp_speed: float = 9.0
 
 @export var sphere_offset: Vector3 = Vector3(0, -1, 0)
 # User input
@@ -68,8 +80,15 @@ const AIRTIME_REASON_LABELS: Array[String] = [
 	"Big Air!",
 ]
 const AIRTIME_CASH_REGISTER_STREAM: AudioStream = preload("res://Audio/Gameplay/cash_register.mp3")
+const ENGINE_LOOP_STREAM: AudioStream = preload("res://Audio/Gameplay/engine_loop.mp3")
+const DRIFT_LOOP_STREAM: AudioStream = preload("res://Audio/Gameplay/drifting.mp3")
 
 var _airtime_sfx_player: AudioStreamPlayer = null
+var _engine_loop_player: AudioStreamPlayer = null
+var _drift_loop_player: AudioStreamPlayer = null
+var _was_drifting_audio: bool = false
+var _engine_pitch_hold: float = 1.0
+var _vehicle_audio_enabled: bool = true
 
 func _setup_airtime_sfx_player() -> void:
 	_airtime_sfx_player = AudioStreamPlayer.new()
@@ -85,6 +104,107 @@ func _play_airtime_sfx() -> void:
 	_airtime_sfx_player.stream = AIRTIME_CASH_REGISTER_STREAM
 	_airtime_sfx_player.pitch_scale = 1.0
 	_airtime_sfx_player.play()
+
+func _setup_vehicle_loop_audio_players() -> void:
+	_engine_loop_player = AudioStreamPlayer.new()
+	_engine_loop_player.name = "EngineLoopPlayer"
+	_engine_loop_player.bus = "SFX"
+	_engine_loop_player.stream = ENGINE_LOOP_STREAM.duplicate()
+	if _engine_loop_player.stream is AudioStreamMP3:
+		(_engine_loop_player.stream as AudioStreamMP3).loop = true
+		(_engine_loop_player.stream as AudioStreamMP3).loop_offset = engine_loop_start_offset_seconds
+	if _engine_loop_player.stream is AudioStreamOggVorbis:
+		(_engine_loop_player.stream as AudioStreamOggVorbis).loop = true
+		(_engine_loop_player.stream as AudioStreamOggVorbis).loop_offset = engine_loop_start_offset_seconds
+	_engine_loop_player.volume_db = engine_loop_base_volume_db
+	_engine_loop_player.pitch_scale = engine_loop_min_pitch
+	add_child(_engine_loop_player)
+	_engine_loop_player.play()
+	_engine_loop_player.seek(engine_loop_start_offset_seconds)
+	_engine_pitch_hold = engine_loop_min_pitch
+
+	_drift_loop_player = AudioStreamPlayer.new()
+	_drift_loop_player.name = "DriftLoopPlayer"
+	_drift_loop_player.bus = "SFX"
+	_drift_loop_player.stream = DRIFT_LOOP_STREAM.duplicate()
+	if _drift_loop_player.stream is AudioStreamMP3:
+		(_drift_loop_player.stream as AudioStreamMP3).loop = true
+	if _drift_loop_player.stream is AudioStreamOggVorbis:
+		(_drift_loop_player.stream as AudioStreamOggVorbis).loop = true
+	_drift_loop_player.volume_db = drift_loop_max_volume_db
+	_drift_loop_player.pitch_scale = 1.0
+	add_child(_drift_loop_player)
+
+func set_vehicle_audio_enabled(is_enabled: bool) -> void:
+	_vehicle_audio_enabled = is_enabled
+	_sync_vehicle_audio_active_state()
+
+func _is_vehicle_audio_active() -> bool:
+	var tree := get_tree()
+	var is_paused := tree != null and tree.paused
+	return _vehicle_audio_enabled and is_visible_in_tree() and not is_paused
+
+func _sync_vehicle_audio_active_state() -> void:
+	var audio_active := _is_vehicle_audio_active()
+	if is_instance_valid(_engine_loop_player):
+		if audio_active:
+			if not _engine_loop_player.playing:
+				_engine_loop_player.play()
+				_engine_loop_player.seek(engine_loop_start_offset_seconds)
+		else:
+			if _engine_loop_player.playing:
+				_engine_loop_player.stop()
+
+	if is_instance_valid(_drift_loop_player):
+		if not audio_active and _drift_loop_player.playing:
+			_drift_loop_player.stop()
+
+
+func _update_vehicle_loop_audio(delta: float, planar_speed: float, throttle_input: float, grounded: bool, drifting: bool) -> void:
+	var audio_active := _is_vehicle_audio_active()
+	if not audio_active:
+		_sync_vehicle_audio_active_state()
+		return
+
+	var lerp_weight := clampf(loop_audio_lerp_speed * delta, 0.0, 1.0)
+	var speed_ratio := clampf(planar_speed / maxf(max_speed, 0.001), 0.0, 1.0)
+	var throttle_ratio := clampf(absf(throttle_input), 0.0, 1.0)
+
+	if is_instance_valid(_engine_loop_player):
+		var engine_drive := clampf(speed_ratio * 0.75 + throttle_ratio * 0.35, 0.0, 1.0)
+		var target_engine_volume := lerpf(engine_loop_base_volume_db, engine_loop_max_volume_db, engine_drive)
+
+		var speed_pitch_curve := pow(speed_ratio, 0.65)
+		var pitch_drive := clampf(speed_pitch_curve + (throttle_ratio * 0.25), 0.0, 1.0)
+		var target_engine_pitch := lerpf(engine_loop_min_pitch, engine_loop_max_pitch, pitch_drive)
+
+		if grounded and drifting:
+			if not _was_drifting_audio:
+				_engine_pitch_hold = _engine_loop_player.pitch_scale
+				_was_drifting_audio = true
+			target_engine_pitch = _engine_pitch_hold
+		else:
+			_was_drifting_audio = false
+
+		_engine_loop_player.volume_db = lerpf(_engine_loop_player.volume_db, target_engine_volume, lerp_weight)
+		_engine_loop_player.pitch_scale = lerpf(_engine_loop_player.pitch_scale, target_engine_pitch, lerp_weight)
+
+	if is_instance_valid(_drift_loop_player):
+		var should_play_drift := grounded and drifting
+		_drift_loop_player.pitch_scale = 1.0
+		if should_play_drift:
+			if not _drift_loop_player.playing:
+				_drift_loop_player.volume_db = drift_loop_silent_volume_db
+				_drift_loop_player.play()
+
+		if _drift_loop_player.playing:
+			var target_volume := drift_loop_max_volume_db if should_play_drift else drift_loop_silent_volume_db
+			var fade_speed := drift_loop_fade_in_speed if should_play_drift else drift_loop_fade_out_speed
+			var fade_weight := clampf(fade_speed * delta, 0.0, 1.0)
+			_drift_loop_player.volume_db = lerpf(_drift_loop_player.volume_db, target_volume, fade_weight)
+
+			if not should_play_drift and _drift_loop_player.volume_db <= drift_loop_silent_volume_db + 0.5:
+				_drift_loop_player.stop()
 
 func _award_airtime_bonus_on_landing() -> void:
 	if _airtime_seconds < airtime_min_seconds:
@@ -147,6 +267,8 @@ func _ready() -> void:
 
 	_mesh_global_scale = car_mesh.global_basis.get_scale()
 	_setup_airtime_sfx_player()
+	_setup_vehicle_loop_audio_players()
+	_sync_vehicle_audio_active_state()
 
 	ground_ray.add_exception(ball)
 	ground_ray.force_raycast_update()
@@ -276,6 +398,7 @@ func _physics_process(delta: float) -> void:
 	if drifting:
 		active_max_speed = drift_max_speed
 	active_max_speed *= drink_speed_boost_multiplier
+	_update_vehicle_loop_audio(delta, planar_speed, throttle_input, grounded, drifting)
 
 	if forward_speed > active_max_speed:
 		ball.linear_velocity -= forward_dir * (forward_speed - active_max_speed)

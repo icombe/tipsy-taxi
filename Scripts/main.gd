@@ -170,6 +170,7 @@ func _set_state(new_state: AppState) -> void:
 			if game_root: game_root.visible = true
 
 	_set_game_hud_visible(state == AppState.PLAYING)
+	_set_vehicle_audio_enabled(state == AppState.PLAYING)
 	GlobalActions.set_drink_enabled(state == AppState.PLAYING)
 
 	# OptionsMenu must still run while paused
@@ -183,3 +184,16 @@ func _set_game_hud_visible(is_visible: bool) -> void:
 	var hud := game_root.get_node_or_null("HUD") as CanvasLayer
 	if hud:
 		hud.visible = is_visible
+
+func _set_vehicle_audio_enabled(is_enabled: bool) -> void:
+	if not game_root:
+		return
+
+	var car_node := game_root.get_node_or_null("CarSphere")
+	if car_node and car_node.has_method("set_vehicle_audio_enabled"):
+		car_node.call("set_vehicle_audio_enabled", is_enabled)
+		return
+
+	car_node = game_root.get_node_or_null("Car")
+	if car_node and car_node.has_method("set_vehicle_audio_enabled"):
+		car_node.call("set_vehicle_audio_enabled", is_enabled)
