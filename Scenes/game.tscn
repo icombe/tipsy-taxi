@@ -9,6 +9,7 @@
 [ext_resource type="Material" uid="uid://b40axg5ttj8wx" path="res://Assets/Materials/building.tres" id="6_i6g32"]
 [ext_resource type="PackedScene" uid="uid://ba7if4xlkof2d" path="res://Assets/Models/Red Brick Building Iridesium/Simple Building.fbx" id="7_1l0tm"]
 [ext_resource type="ArrayMesh" uid="uid://g0ya4t1kp111" path="res://Assets/Models/i6tmbntuixvk-Building_1/Brick Building 1.obj" id="7_v158k"]
+[ext_resource type="Material" uid="uid://yckyrlw4agfr" path="res://Assets/Materials/TriBuild.tres" id="8_rfjv2"]
 [ext_resource type="PackedScene" uid="uid://dmb6ra3wfta7u" path="res://Scenes/Obstacles/tree_2.tscn" id="10_o5yvi"]
 [ext_resource type="PackedScene" uid="uid://f3b6jf3joxsu" path="res://Scenes/Obstacles/tree_3.tscn" id="11_rku1e"]
 [ext_resource type="PackedScene" uid="uid://dgygitp5un04p" path="res://Assets/Models/GasStation/uploads_files_5904042_fuel+stationGLTF+.glb" id="12_rku1e"]
@@ -59,11 +60,25 @@ albedo_color = Color(0.45452422, 0.45452428, 0.45452422, 1)
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_3dryh"]
 radius = 1.409
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1phco"]
+stencil_mode = 3
+stencil_flags = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nb51f"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="TextMesh" id="TextMesh_nnt18"]
+material = SubResource("StandardMaterial3D_nb51f")
+text = "Cool Building"
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_v158k"]
 size = Vector3(15.114365, 29.586975, 14.906799)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_1l0tm"]
 size = Vector3(14.001953, 20.30371, 14.164795)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ewbju"]
+size = Vector3(12.568375, 6.5063477, 2.3085938)
 
 [node name="Game" type="Node3D" unique_id=1150273483]
 
@@ -516,6 +531,15 @@ material = ExtResource("6_i6g32")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -171.54341, 24.46106, 139.10466)
 use_collision = true
 size = Vector3(36.470978, 49.92212, 82.51053)
+material = SubResource("StandardMaterial3D_1phco")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Buildings/CSGBox3D3" unique_id=411924956]
+transform = Transform3D(-2.1855694e-06, 0, -50, 0, 50, 0, 50, 0, -2.1855694e-06, -17.580353, -12.000044, 0)
+mesh = SubResource("TextMesh_nnt18")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Buildings/CSGBox3D3" unique_id=1022011516]
+transform = Transform3D(-2.1855694e-06, 0, 50, 0, 50, 0, -50, 0, -2.1855694e-06, 17.992706, -12.000044, 7.845978)
+mesh = SubResource("TextMesh_nnt18")
 
 [node name="BrickBuilding1" type="MeshInstance3D" parent="Buildings" unique_id=1596976782]
 transform = Transform3D(2.3849762e-09, 0, -0.2, 0, 0.2, 0, 0.2, 0, 2.3849762e-09, -33.091797, 139.38075, 355.83447)
@@ -530,10 +554,12 @@ shape = SubResource("BoxShape3D_v158k")
 
 [node name="CSGPolygon3D" type="CSGPolygon3D" parent="Buildings" unique_id=1506537657]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -35, 0, 1, -1.5298986e-06, -143.19055, 2.240696, 59.719627)
+material_override = ExtResource("8_rfjv2")
 polygon = PackedVector2Array(28.94336, 16.988869, -36.172455, 17.110619, 29.557709, -53.546257)
 
 [node name="CSGPolygon3D2" type="CSGPolygon3D" parent="Buildings" unique_id=1495869721]
 transform = Transform3D(-1, -8.742278e-08, 1.3374798e-13, 0, -4.371139e-08, -35, 8.742278e-08, -1, 1.5298986e-06, -158.27963, 2.240696, 13.901623)
+material_override = ExtResource("8_rfjv2")
 polygon = PackedVector2Array(29.347198, 16.893944, -35.268875, 16.587536, 29.452972, -52.393562)
 
 [node name="Simple Building" parent="Buildings/CSGPolygon3D2" unique_id=1261517300 instance=ExtResource("7_1l0tm")]
@@ -559,6 +585,7 @@ material = ExtResource("6_i6g32")
 
 [node name="CSGBox3D6" type="CSGBox3D" parent="Buildings" unique_id=1353687176]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 53.04534, 49.260414, 212.5905)
+material_override = ExtResource("8_rfjv2")
 use_collision = true
 size = Vector3(80.00014, 100, 68.898346)
 material = ExtResource("6_i6g32")
@@ -589,6 +616,7 @@ material = ExtResource("6_i6g32")
 
 [node name="CSGBox3D11" type="CSGBox3D" parent="Buildings" unique_id=1734694111]
 transform = Transform3D(0.8616136, 0, 0, 0, 1, 0, 0, 0, 1, 131.63705, 49.260414, 51.299835)
+material_override = ExtResource("8_rfjv2")
 use_collision = true
 size = Vector3(80.00014, 100, 68.898346)
 material = ExtResource("6_i6g32")
@@ -2121,3 +2149,7 @@ transform = Transform3D(0.48874664, 0, 0.10548327, 0, 0.5, 0, -0.10548327, 0, 0.
 
 [node name="uploads_files_5904042_fuel+stationGLTF+" parent="." unique_id=1615508245 instance=ExtResource("12_rku1e")]
 transform = Transform3D(0.020786822, 0, 2.999928, 0, 3, 0, -2.999928, 0, 0.020786822, -52.503067, 1.8, -69.754)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="uploads_files_5904042_fuel+stationGLTF+" unique_id=321286274]
+transform = Transform3D(0.9999999, 0, -9.313226e-10, 0, 0.99999964, 0, 9.313226e-10, 0, 0.9999999, 0.01222229, 2.7531729, 0.35550117)
+shape = SubResource("BoxShape3D_ewbju")

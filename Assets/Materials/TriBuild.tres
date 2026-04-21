@@ -4,11 +4,12 @@
 [ext_resource type="Texture2D" uid="uid://3aq8xgs6i2vi" path="res://Assets/Textures/Facade018A_1K-JPG/Facade018A_1K-JPG_Displacement.jpg" id="2_cm55o"]
 
 [resource]
-albedo_color = Color(0.63314956, 0.45818228, 0.13763443, 1)
+albedo_color = Color(0.68327105, 0.8685493, 0.9079734, 1)
 albedo_texture = ExtResource("1_r5884")
 normal_enabled = true
 heightmap_scale = 16.0
 heightmap_texture = ExtResource("2_cm55o")
+uv1_scale = Vector3(7, 7, 7)
 point_size = 0.1
 fov_override = 1.0
 stencil_flags = 2
