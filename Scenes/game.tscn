@@ -15,6 +15,7 @@
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wrm1d"]
 albedo_texture = ExtResource("4_v158k")
 uv1_scale = Vector3(133, 133, 133)
+uv1_triplanar = true
 uv1_world_triplanar = true
 
 [sub_resource type="BoxMesh" id="BoxMesh_ebmjs"]
@@ -70,7 +71,7 @@ size = Vector3(14.001953, 20.30371, 14.164795)
 [node name="HUD" parent="." unique_id=345740194 instance=ExtResource("1_wrm1d")]
 
 [node name="CarSphere" parent="." unique_id=1820419133 instance=ExtResource("2_wowpa")]
-transform = Transform3D(-6.556708e-08, 0, 1.5, 0, 1.5, 0, -1.5, 0, -6.556708e-08, -104.031876, 2.49925, -103.007454)
+transform = Transform3D(-8.742278e-08, 0, 2, 0, 2, 0, -2, 0, -8.742278e-08, -104.031876, 3.0493488, -103.007454)
 acceleration = 15.0
 reverse_acceleration = 15.0
 max_speed = 1000.0

@@ -13,7 +13,6 @@ bounce = 0.05
 radius = 1.5
 
 [node name="CarSphere" type="Node3D" unique_id=1820419133 groups=["player_car"]]
-transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
 script = ExtResource("1_lqq7m")
 acceleration = 68.0
 reverse_acceleration = 68.0
@@ -52,12 +51,14 @@ angular_damp = 12.0
 shape = SubResource("SphereShape3D_7v5b4")
 
 [node name="taxi" parent="." unique_id=1905642617 instance=ExtResource("1_eylar")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.41182876, 0)
 
 [node name="RayCast3D" type="RayCast3D" parent="taxi" unique_id=1813649694]
 transform = Transform3D(1, 0, 0, 0, 0.7129582, 0, 0, 0, 1, 0, 0.6130794, 0)
 target_position = Vector3(0, -3, 0)
 
 [node name="CameraPivot" type="Node3D" parent="taxi" unique_id=906432495]
+transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 0, 0, 0)
 script = ExtResource("3_cam")
 
 [node name="CameraPivot#Camera3D" type="Camera3D" parent="taxi/CameraPivot" unique_id=786908626]
@@ -68,12 +69,13 @@ current = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4431187, 0.9342734, 0.4307893)
 
 [node name="ArrowAnchor" type="Node3D" parent="." unique_id=282526731]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5920513, -0.20365286)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0047257, -0.20365286)
 
 [node name="carArrow" parent="ArrowAnchor" unique_id=1376687971 instance=ExtResource("6_8venp")]
 transform = Transform3D(-0.15, 0, 2.2649372e-08, 0, 0.15, 0, -2.2649372e-08, 0, -0.15, 0, 0.09479046, 0)
 
-[node name="Cube" parent="ArrowAnchor/carArrow" index="0" unique_id=1272829862]
+[node name="Cube" parent="ArrowAnchor/carArrow" index="0" unique_id=545093752]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.505, 0, 0, 0)
 cast_shadow = 0
 
 [editable path="taxi"]

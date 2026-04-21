@@ -37,10 +37,11 @@ extends Node3D
 @export var ground_align_speed: float = 10.0
 @export var ground_normal_smoothing: float = 14.0
 @export var drink_instant_boost_speed: float = 18.0
-@export var airtime_min_seconds: float = 0.45
-@export var airtime_base_points: int = 25
-@export var airtime_points_per_second: float = 30.0
-@export var airtime_max_points: int = 70
+@export var airtime_min_seconds: float = 0.65
+@export var airtime_base_points: int = 10
+@export var airtime_points_per_second: float = 15.0
+@export var airtime_max_points: int = 50
+@export_range(-40.0, 6.0, 0.1) var airtime_sfx_volume_db: float = -8.0
 
 @export var sphere_offset: Vector3 = Vector3(0, -1, 0)
 # User input
@@ -55,7 +56,6 @@ var total_time: float = 0.0
 var frequency: float = 0.3
 var amplitude: float = 0.7
 
-
 var prev_steer: float = 0.0
 var _was_grounded: bool = true
 var _airtime_seconds: float = 0.0
@@ -67,6 +67,24 @@ const AIRTIME_REASON_LABELS: Array[String] = [
 	"Flight School!",
 	"Big Air!",
 ]
+const AIRTIME_CASH_REGISTER_STREAM: AudioStream = preload("res://Audio/Gameplay/cash_register.mp3")
+
+var _airtime_sfx_player: AudioStreamPlayer = null
+
+func _setup_airtime_sfx_player() -> void:
+	_airtime_sfx_player = AudioStreamPlayer.new()
+	_airtime_sfx_player.name = "AirtimeSFXPlayer"
+	_airtime_sfx_player.bus = "SFX"
+	_airtime_sfx_player.volume_db = airtime_sfx_volume_db
+	add_child(_airtime_sfx_player)
+
+func _play_airtime_sfx() -> void:
+	if _airtime_sfx_player == null or not is_instance_valid(_airtime_sfx_player):
+		return
+
+	_airtime_sfx_player.stream = AIRTIME_CASH_REGISTER_STREAM
+	_airtime_sfx_player.pitch_scale = 1.0
+	_airtime_sfx_player.play()
 
 func _award_airtime_bonus_on_landing() -> void:
 	if _airtime_seconds < airtime_min_seconds:
@@ -87,6 +105,7 @@ func _award_airtime_bonus_on_landing() -> void:
 
 	if ScoreManager and ScoreManager.has_method("add_raw_points"):
 		ScoreManager.add_raw_points(awarded_points, reason_label, ball.global_position, true, base_points, truncated_multiplier)
+		_play_airtime_sfx()
 
 func _current_scaled_offset() -> Vector3:
 	# Keep mesh centered on the physics sphere even when the car root is scaled.
@@ -127,6 +146,7 @@ func _ready() -> void:
 	ball.angular_velocity = Vector3.ZERO
 
 	_mesh_global_scale = car_mesh.global_basis.get_scale()
+	_setup_airtime_sfx_player()
 
 	ground_ray.add_exception(ball)
 	ground_ray.force_raycast_update()
