@@ -80,6 +80,9 @@ size = Vector3(14.001953, 20.30371, 14.164795)
 [sub_resource type="BoxShape3D" id="BoxShape3D_ewbju"]
 size = Vector3(12.568375, 6.5063477, 2.3085938)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_rfjv2"]
+size = Vector3(0.001, 41.62683, 672.6256)
+
 [node name="Game" type="Node3D" unique_id=1150273483]
 
 [node name="HUD" parent="." unique_id=345740194 instance=ExtResource("1_wrm1d")]
@@ -2150,6 +2153,35 @@ transform = Transform3D(0.48874664, 0, 0.10548327, 0, 0.5, 0, -0.10548327, 0, 0.
 [node name="uploads_files_5904042_fuel+stationGLTF+" parent="." unique_id=1615508245 instance=ExtResource("12_rku1e")]
 transform = Transform3D(0.020786822, 0, 2.999928, 0, 3, 0, -2.999928, 0, 0.020786822, -52.503067, 1.8, -69.754)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="uploads_files_5904042_fuel+stationGLTF+" unique_id=321286274]
-transform = Transform3D(0.9999999, 0, -9.313226e-10, 0, 0.99999964, 0, 9.313226e-10, 0, 0.9999999, 0.01222229, 2.7531729, 0.35550117)
+[node name="Area3D" type="StaticBody3D" parent="uploads_files_5904042_fuel+stationGLTF+" unique_id=1147661915]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="uploads_files_5904042_fuel+stationGLTF+/Area3D" unique_id=321286274]
+transform = Transform3D(0.9999999, 0, -9.313226e-10, 0, 0.99999964, 0, 9.313226e-10, 0, 0.9999999, 0.01222229, 2.7531729, 0.35550308)
 shape = SubResource("BoxShape3D_ewbju")
+
+[node name="WorldBorder" type="Node3D" parent="." unique_id=613388283]
+
+[node name="Area3D" type="StaticBody3D" parent="WorldBorder" unique_id=1368759677]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 105.66231, 0, -322.40823)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WorldBorder/Area3D" unique_id=1268885734]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -100.47212, 20.313416, 1.1751099)
+shape = SubResource("BoxShape3D_rfjv2")
+
+[node name="Area3D2" type="StaticBody3D" parent="WorldBorder" unique_id=1644110850]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WorldBorder/Area3D2" unique_id=419158525]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -255.92305, 20.313416, -1.6435852)
+shape = SubResource("BoxShape3D_rfjv2")
+
+[node name="Area3D3" type="StaticBody3D" parent="WorldBorder" unique_id=177540892]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WorldBorder/Area3D3" unique_id=70848835]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 17.206131, 20.313416, 322.08746)
+shape = SubResource("BoxShape3D_rfjv2")
+
+[node name="Area3D4" type="StaticBody3D" parent="WorldBorder" unique_id=477395597]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WorldBorder/Area3D4" unique_id=1749620136]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 256.99274, 20.313416, -1.6435852)
+shape = SubResource("BoxShape3D_rfjv2")
