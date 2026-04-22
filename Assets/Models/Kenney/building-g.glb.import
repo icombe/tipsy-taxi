@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://dy1lgu0xxy4w"
-path="res://.godot/imported/grass.glb-98ee446a6cc50c648a72e56e94e2747f.scn"
+uid="uid://bfpj8jgoroxk4"
+path="res://.godot/imported/building-g.glb-0965f7b042b4ad278e88846b8453db99.scn"
 
 [deps]
 
-source_file="res://Assets/Models/Foliage/grass.glb"
-dest_files=["res://.godot/imported/grass.glb-98ee446a6cc50c648a72e56e94e2747f.scn"]
+source_file="res://Assets/Models/Kenney/building-g.glb"
+dest_files=["res://.godot/imported/building-g.glb-0965f7b042b4ad278e88846b8453db99.scn"]
 
 [params]
 
