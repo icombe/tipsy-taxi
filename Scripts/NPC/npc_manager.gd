@@ -19,10 +19,10 @@ const PICKUP_VOICE_STREAMS: Array[AudioStream] = [
 
 @export var npc_scene: PackedScene = preload("res://Scenes/NPC/npc.tscn")
 @export var dropoff_zone_scene: PackedScene = preload("res://Scenes/NPC/DropOffZone.tscn")
-@export var delivery_time_seconds: float = 30.0 # starting delivery time; actual delivery time may be reduced by waiting at pickup and is capped by minimum_delivery_time_seconds
-@export var minimum_delivery_time_seconds: float = 8.0 # cap on minimum possible delivery time
+@export var delivery_time_seconds: float = 60.0 # starting delivery time; actual delivery time may be reduced by waiting at pickup and is capped by minimum_delivery_time_seconds
+@export var minimum_delivery_time_seconds: float = 15.0 # cap on minimum possible delivery time
 @export var max_timer_loss_per_delivery_seconds: float = 4.0 # cap on how much delivery time can be lost
-@export var pickup_wait_time_for_max_loss_seconds: float = 25.0 # how long waiting at pickup contributes to max timer loss (scaled; waiting full time results in max loss)
+@export var pickup_wait_time_for_max_loss_seconds: float = 18.0 # how long waiting at pickup contributes to max timer loss (scaled; waiting full time results in max loss)
 @export var post_dropoff_cooldown_seconds: float = 5.0 # time after dropoff during which NPC is unavailable for pickup again
 @export var minimum_dropoff_distance: float = 120.0 # minimum distance from pickup to dropoff; if no dropoff markers are far enough, the farthest one will be chosen
 @export var minimum_dropoff_distance_from_taxi: float = 90.0 # minimum distance from taxi to dropoff; if no dropoff markers are far enough, the farthest one will be chosen
@@ -395,7 +395,8 @@ func _pick_dropoff_position_for(pickup_position: Vector3) -> Vector3:
 
 func _pick_dropoff_marker_position_for(car_position: Vector3) -> Vector3:
 	if _dropoff_markers.is_empty():
-		return _snap_dropoff_position_to_ground(_pick_dropoff_position_for(car_position))
+		push_warning("NPCManager: No dropoff markers found under ../DropoffZones.")
+		return Vector3.ZERO
 
 	var candidates: Array[Node3D] = []
 	var fallback_marker: Node3D = _dropoff_markers[0]
@@ -407,6 +408,7 @@ func _pick_dropoff_marker_position_for(car_position: Vector3) -> Vector3:
 			continue
 
 		var distance_sq := car_position.distance_squared_to(marker.global_position)
+
 		if distance_sq > farthest_distance_sq:
 			farthest_distance_sq = distance_sq
 			fallback_marker = marker
@@ -418,7 +420,7 @@ func _pick_dropoff_marker_position_for(car_position: Vector3) -> Vector3:
 	if not candidates.is_empty():
 		chosen_marker = candidates[randi() % candidates.size()]
 
-	return _snap_dropoff_position_to_ground(chosen_marker.global_position)
+	return chosen_marker.global_position
 
 func _snap_dropoff_position_to_ground(world_position: Vector3) -> Vector3:
 	var viewport := get_viewport()
