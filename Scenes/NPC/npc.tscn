@@ -64,7 +64,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.600361, 0)
 [node name="Arrow" parent="ArrowAnchor" unique_id=1270597877 instance=ExtResource("3_0s07e")]
 transform = Transform3D(-2.6445388e-08, -2.6445393e-08, -0.605, -0.605, -2.644539e-08, 2.644539e-08, -2.6445393e-08, 0.605, -2.644539e-08, 0.07194364, 1.6057408, 0)
 
-[node name="Arrow" parent="ArrowAnchor/Arrow" index="0" unique_id=1334134210]
+[node name="Arrow" parent="ArrowAnchor/Arrow" index="0" unique_id=1909731480]
 material_override = SubResource("StandardMaterial3D_0s07e")
 
 [editable path="ArrowAnchor/Arrow"]

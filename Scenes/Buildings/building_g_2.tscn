@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://gpaj7m8bmqe"]
+
+[ext_resource type="PackedScene" uid="uid://bfpj8jgoroxk4" path="res://Assets/Models/Kenney/Buildings/building-g.glb" id="1_0ep3c"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_o726g"]
+points = PackedVector3Array(7.259368, 23.693052, 8.148631, -8.970105, 7.0173607, -0.3151514, -6.295278, 30.103205, -7.2767215, 8.606147, 0.31066132, -7.3058524, 8.457625, 0.5675627, 7.4903736, 8.606147, 30.163338, -7.3058524, -6.1696773, 29.805506, 7.4383225, -6.1696773, 0.6684936, 7.4383225, 8.457625, 29.906437, 7.4903736, -6.068956, 7.502116, -8.539857, -8.53328, 23.974619, 7.054719, 8.440295, 7.502116, -8.539857, -8.970105, 24.42312, -0.3151514, -7.519531, 0.73068523, -6.1186814, 6.2562222, 23.141953, -8.215778, -8.53328, 7.4186745, 7.054719, -6.295278, 0.37079442, -7.2767215, -7.519531, 28.776833, -5.636435, 7.1993747, 9.179999, 8.080886, -3.956298, 23.103039, -8.175702)
+
+[node name="building-g2" unique_id=1467047485 instance=ExtResource("1_0ep3c")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." index="1" unique_id=453659623]
+shape = SubResource("ConvexPolygonShape3D_o726g")

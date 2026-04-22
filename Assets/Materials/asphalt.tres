@@ -1,4 +1,10 @@
 [gd_resource type="StandardMaterial3D" format=3 uid="uid://dhmjuhgbgt0vl"]
 
+[ext_resource type="Texture2D" uid="uid://ormr282ls34d" path="res://Assets/Textures/asphault.jpg" id="1_fdbo5"]
+
 [resource]
-albedo_color = Color(0.18000486, 0.18000486, 0.18000486, 1)
+albedo_texture = ExtResource("1_fdbo5")
+uv1_scale = Vector3(0.16, 0.16, 0.16)
+uv1_triplanar = true
+uv1_triplanar_sharpness = 0.12499909
+uv1_world_triplanar = true
