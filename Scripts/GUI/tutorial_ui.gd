@@ -16,7 +16,7 @@ var _has_pressed_vertical_move: bool = false
 const STEP_TEXTS: Array[String] = [
 	"Use WASD to drive around.",
 	"Hold Space while steering to handbrake drift.",
-	"Press E or Left Mouse to drink. Drinking gives a short speed boost.",
+	"Press E or Left Mouse to drink. Drinking gives a short speed boost. The higher your impairment level, the larger your score multiplier gets.",
 	"Follow the navigation arrow above your car to pick up the highlighted passenger.",
 	"Follow the arrow to the dropoff zone and deliver before the timer runs out. Each delivery timer gets progressively shorter, and failing a delivery ends the game. Drive safely!",
 ]
