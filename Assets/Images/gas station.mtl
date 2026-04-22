@@ -1,5 +1,6 @@
 # 3ds Max Wavefront OBJ Exporter v0.94b - (c)2007 guruware
 # File Created: 17.10.2015 23:24:37
+# Texture paths are relative to this .mtl file (project-bundled assets).
 
 newmtl Material__439
 	Ns 10.0000
@@ -12,8 +13,8 @@ newmtl Material__439
 	Kd 0.5880 0.5880 0.5880
 	Ks 0.0000 0.0000 0.0000
 	Ke 0.0000 0.0000 0.0000
-	map_Ka C:\Users\Leandro\Documents\Nova pasta (2)\gas stationdiffusemap.jpg
-	map_Kd C:\Users\Leandro\Documents\Nova pasta (2)\gas stationdiffusemap.jpg
+	map_Ka ../Models/GasStation/uploads_files_5904042_fuel+stationGLTF+_IMG_6144.jpg
+	map_Kd ../Models/GasStation/uploads_files_5904042_fuel+stationGLTF+_IMG_6144.jpg
 
 newmtl Material__408
 	Ns 10.0000
@@ -26,5 +27,5 @@ newmtl Material__408
 	Kd 0.5880 0.5880 0.5880
 	Ks 0.0000 0.0000 0.0000
 	Ke 0.0000 0.0000 0.0000
-	map_Ka J:\Posto.fbm\tolldo2.jpg
-	map_Kd J:\Posto.fbm\tolldo2.jpg
+	map_Ka ../Models/GasStation/uploads_files_5904042_fuel+stationGLTF+_image_2024_05_24T09_49_44_687Zeth (1).png
+	map_Kd ../Models/GasStation/uploads_files_5904042_fuel+stationGLTF+_image_2024_05_24T09_49_44_687Zeth (1).png

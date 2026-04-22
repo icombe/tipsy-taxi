@@ -1,7 +1,7 @@
 extends Node
 
-@export var click_sound: AudioStream = preload("uid://cniilsfqprj3v")
-@export var hover_sound: AudioStream = preload("uid://dmrrv0vthxl7c")
+@export var click_sound: AudioStream = preload("res://Audio/UI/UIPop.mp3")
+@export var hover_sound: AudioStream = preload("res://Audio/UI/UIHover.mp3")
 
 var _click_player: AudioStreamPlayer
 var _hover_player: AudioStreamPlayer
