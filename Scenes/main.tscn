@@ -29,10 +29,13 @@ sky_material = SubResource("ProceduralSkyMaterial_6bp64")
 background_mode = 2
 sky = SubResource("Sky_kry3j")
 ambient_light_source = 3
-ambient_light_color = Color(0.98, 0.99, 1, 1)
-ambient_light_sky_contribution = 0.85
-ambient_light_energy = 0.4
+ambient_light_color = Color(1, 0.9625, 0.85, 1)
+ambient_light_sky_contribution = 0.7
+ambient_light_energy = 0.1
+tonemap_exposure = 0.9
 glow_enabled = true
+glow_intensity = 0.15
+glow_bloom = 0.5
 
 [sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_kry3j"]
 
@@ -58,9 +61,10 @@ environment = SubResource("Environment_jjvhh")
 camera_attributes = SubResource("CameraAttributesPractical_kry3j")
 
 [node name="Sun" type="DirectionalLight3D" parent="." unique_id=1728462301]
-transform = Transform3D(0.21390003, 0.97401303, -0.0744674, -0.50020653, 0.1746898, 0.84810185, 0.839071, -0.14415996, 0.524574, 0, 92.23566, 309.02173)
-light_color = Color(1, 0.98, 0.93, 1)
+transform = Transform3D(0.21390004, 0.97401303, -0.07446739, -0.5002066, 0.1746898, 0.8481019, 0.83907104, -0.14415996, 0.52457386, 0, 186.22258, -39.398773)
+light_color = Color(1, 0.8725, 0.55, 1)
+light_energy = 2.0
 light_specular = 0.8
 shadow_enabled = true
-shadow_opacity = 0.55
+shadow_opacity = 0.8
 sky_mode = 1

@@ -1540,10 +1540,19 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.17091, 2.3008623, -87.7773
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 53.957787, 2.3008623, -96.27776)
 
 [node name="detail-awning7" parent="Buildings" unique_id=1002753745 instance=ExtResource("30_8m3t6")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.004635, 2.3008623, 69.12538)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -24.297478, 2.3008623, 68.448586)
 
 [node name="detail-awning8" parent="Buildings" unique_id=1209131258 instance=ExtResource("30_8m3t6")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -24.436916, 2.3008623, 43.757576)
+
+[node name="GasStation" parent="Buildings" unique_id=1615508245 instance=ExtResource("12_rku1e")]
+transform = Transform3D(0.015936563, 0, 2.2999446, 0, 2.3, 0, -2.2999446, 0, 0.015936563, -40.385113, 1.88, -69.754)
+
+[node name="Area3D" type="StaticBody3D" parent="Buildings/GasStation" unique_id=1147661915]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Buildings/GasStation/Area3D" unique_id=321286274]
+transform = Transform3D(0.9999999, 0, -9.313226e-10, 0, 0.99999964, 0, 9.313226e-10, 0, 0.9999999, 0.01222229, 2.7531729, 0.35550308)
+shape = SubResource("BoxShape3D_ewbju")
 
 [node name="Trees" type="Node3D" parent="." unique_id=442673194]
 
@@ -3226,15 +3235,6 @@ transform = Transform3D(0.48874664, 0, 0.10548327, 0, 0.5, 0, -0.10548327, 0, 0.
 
 [node name="Tree1_91" parent="Trees" unique_id=1877347124 instance=ExtResource("5_h4fw4")]
 transform = Transform3D(0.48874664, 0, 0.10548327, 0, 0.5, 0, -0.10548327, 0, 0.48874664, -34.19857, 2.2934213, -26.113724)
-
-[node name="uploads_files_5904042_fuel+stationGLTF+" parent="." unique_id=1615508245 instance=ExtResource("12_rku1e")]
-transform = Transform3D(0.015936563, 0, 2.2999446, 0, 2.3, 0, -2.2999446, 0, 0.015936563, -40.385113, 1.88, -69.754)
-
-[node name="Area3D" type="StaticBody3D" parent="uploads_files_5904042_fuel+stationGLTF+" unique_id=1147661915]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="uploads_files_5904042_fuel+stationGLTF+/Area3D" unique_id=321286274]
-transform = Transform3D(0.9999999, 0, -9.313226e-10, 0, 0.99999964, 0, 9.313226e-10, 0, 0.9999999, 0.01222229, 2.7531729, 0.35550308)
-shape = SubResource("BoxShape3D_ewbju")
 
 [node name="WorldBorder" type="Node3D" parent="." unique_id=613388283]
 
