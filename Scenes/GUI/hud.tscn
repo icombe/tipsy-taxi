@@ -34,6 +34,12 @@ font_size = 46
 outline_size = 14
 outline_color = Color(0, 0, 0, 1)
 
+[sub_resource type="LabelSettings" id="LabelSettings_aws3g"]
+font_size = 24
+
+[sub_resource type="LabelSettings" id="LabelSettings_3jbvo"]
+font_size = 30
+
 [sub_resource type="LabelSettings" id="LabelSettings_score_popup_value"]
 font_size = 88
 font_color = Color(1, 1, 0.32156864, 1)
@@ -156,13 +162,14 @@ layout_mode = 3
 anchors_preset = 0
 mouse_filter = 2
 script = ExtResource("7_tutorial_script")
+min_step_display_seconds = 3.5
 
 [node name="Panel" type="PanelContainer" parent="TutorialControl" unique_id=1064910861]
 layout_mode = 0
-offset_left = 689.0
+offset_left = 582.0
 offset_top = 84.0
-offset_right = 1225.0
-offset_bottom = 246.0
+offset_right = 1341.0
+offset_bottom = 315.0
 
 [node name="MarginContainer" type="MarginContainer" parent="TutorialControl/Panel" unique_id=1025847514]
 layout_mode = 2
@@ -176,20 +183,24 @@ layout_mode = 2
 
 [node name="ProgressLabel" type="Label" parent="TutorialControl/Panel/MarginContainer/VBoxContainer" unique_id=469904959]
 layout_mode = 2
-text = "Tutorial"
+text = "TUTORIAL"
+label_settings = SubResource("LabelSettings_aws3g")
+horizontal_alignment = 1
 
 [node name="InstructionLabel" type="Label" parent="TutorialControl/Panel/MarginContainer/VBoxContainer" unique_id=1233649831]
 custom_minimum_size = Vector2(1, 1)
 layout_mode = 2
 size_flags_vertical = 3
 text = "Instructions"
+label_settings = SubResource("LabelSettings_3jbvo")
 autowrap_mode = 3
 
 [node name="SkipButton" type="Button" parent="TutorialControl/Panel/MarginContainer/VBoxContainer" unique_id=1983137771]
 layout_mode = 2
-text = "Skip Tutorial"
+text = "SKIP TUTORIAL"
 
 [node name="ScorePopup" type="Control" parent="." unique_id=2041028080]
+visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

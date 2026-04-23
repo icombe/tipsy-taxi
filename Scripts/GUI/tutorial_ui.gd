@@ -1,6 +1,7 @@
 extends Control
 
 @export var movement_actions: Array[StringName] = [&"forward", &"back", &"left", &"right"]
+@export_range(0.0, 15.0, 0.1) var min_step_display_seconds: float = 2.5
 
 @onready var panel: Control = $Panel
 @onready var progress_label: Label = $Panel/MarginContainer/VBoxContainer/ProgressLabel
@@ -12,6 +13,14 @@ var _is_running: bool = false
 var _npc_manager: Node = null
 var _has_pressed_horizontal_move: bool = false
 var _has_pressed_vertical_move: bool = false
+var _movement_intro_completion_sent: bool = false
+
+var _step_shown_at_msec: int = 0
+var _pending_advance: bool = false
+var _pending_complete: bool = false
+var _primed_drink: bool = false
+var _primed_pickup: bool = false
+var _primed_dropoff: bool = false
 
 const STEP_TEXTS: Array[String] = [
 	"Use WASD to drive around.",
@@ -43,6 +52,8 @@ func _ready() -> void:
 	_step_index = 0
 	_has_pressed_horizontal_move = false
 	_has_pressed_vertical_move = false
+	_movement_intro_completion_sent = false
+	_reset_step_flow_state()
 	_update_step_ui()
 	set_process(true)
 
@@ -53,6 +64,29 @@ func _process(_delta: float) -> void:
 	if not _is_running:
 		return
 
+	if _pending_advance and _can_advance_for_reading():
+		_pending_advance = false
+		_actually_advance_step()
+
+	if _pending_complete and _can_advance_for_reading():
+		_pending_complete = false
+		_complete_tutorial()
+
+	if _step_index == 2 and _primed_drink and _can_advance_for_reading():
+		_primed_drink = false
+		_actually_advance_step()
+		return
+
+	if _step_index == 3 and _primed_pickup and _can_advance_for_reading():
+		_primed_pickup = false
+		_actually_advance_step()
+		return
+
+	if _step_index == 4 and _primed_dropoff and _can_advance_for_reading():
+		_primed_dropoff = false
+		_complete_tutorial()
+		return
+
 	if _step_index == 0:
 		if Input.is_action_just_pressed("left") or Input.is_action_just_pressed("right"):
 			_has_pressed_horizontal_move = true
@@ -60,10 +94,15 @@ func _process(_delta: float) -> void:
 		if Input.is_action_just_pressed("forward") or Input.is_action_just_pressed("back"):
 			_has_pressed_vertical_move = true
 
-		if _has_pressed_horizontal_move and _has_pressed_vertical_move:
-			_advance_step()
+		if (
+			not _movement_intro_completion_sent
+			and _has_pressed_horizontal_move
+			and _has_pressed_vertical_move
+		):
+			_movement_intro_completion_sent = true
+			_request_step_advance()
 	elif _step_index == 1 and Input.is_action_just_pressed("handbrake"):
-		_advance_step()
+		_request_step_advance()
 
 func _connect_tutorial_signals() -> void:
 	if GlobalActions.has_signal("drink_used") and not GlobalActions.drink_used.is_connected(_on_drink_used):
@@ -87,22 +126,60 @@ func _disconnect_tutorial_signals() -> void:
 			_npc_manager.npc_dropped_off.disconnect(_on_npc_dropped_off)
 
 func _on_drink_used() -> void:
-	if _is_running and _step_index == 2:
-		_advance_step()
+	if not _is_running:
+		return
+	if _step_index < 2:
+		_primed_drink = true
+	elif _step_index == 2:
+		_primed_drink = false
+		_request_step_advance()
 
 func _on_npc_picked_up(_npc: Node3D) -> void:
-	if _is_running and _step_index == 3:
-		_advance_step()
+	if not _is_running:
+		return
+	if _step_index < 3:
+		_primed_pickup = true
+	elif _step_index == 3:
+		_primed_pickup = false
+		_request_step_advance()
 
 func _on_npc_dropped_off(_npc: Node3D) -> void:
-	if _is_running and _step_index == 4:
-		_complete_tutorial()
+	if not _is_running:
+		return
+	if _step_index < 4:
+		_primed_dropoff = true
+	elif _step_index == 4:
+		_primed_dropoff = false
+		_request_tutorial_complete()
 
 func _on_skip_button_pressed() -> void:
 	get_viewport().set_input_as_handled()
 	_complete_tutorial()
 
-func _advance_step() -> void:
+func _min_display_msec() -> int:
+	return int(maxf(min_step_display_seconds, 0.0) * 1000.0)
+
+func _can_advance_for_reading() -> bool:
+	return Time.get_ticks_msec() - _step_shown_at_msec >= _min_display_msec()
+
+func _request_step_advance() -> void:
+	if not _is_running:
+		return
+	if _can_advance_for_reading():
+		_actually_advance_step()
+	else:
+		_pending_advance = true
+
+func _request_tutorial_complete() -> void:
+	if not _is_running:
+		return
+	if _can_advance_for_reading():
+		_complete_tutorial()
+	else:
+		_pending_complete = true
+
+func _actually_advance_step() -> void:
+	_pending_advance = false
 	_step_index += 1
 	if _step_index >= STEP_TEXTS.size():
 		_complete_tutorial()
@@ -119,10 +196,20 @@ func _update_step_ui() -> void:
 	if instruction_label:
 		instruction_label.text = STEP_TEXTS[_step_index]
 
+	_step_shown_at_msec = Time.get_ticks_msec()
+
 func _complete_tutorial() -> void:
 	_is_running = false
+	_reset_step_flow_state()
 	_disconnect_tutorial_signals()
 	_hide_tutorial()
+
+func _reset_step_flow_state() -> void:
+	_pending_advance = false
+	_pending_complete = false
+	_primed_drink = false
+	_primed_pickup = false
+	_primed_dropoff = false
 
 func _hide_tutorial() -> void:
 	if panel:
