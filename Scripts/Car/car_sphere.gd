@@ -39,8 +39,8 @@ extends Node3D
 @export var drink_instant_boost_speed: float = 18.0
 @export var airtime_min_seconds: float = 0.65
 @export var airtime_base_points: int = 10
-@export var airtime_points_per_second: float = 15.0
-@export var airtime_max_points: int = 50
+@export var airtime_points_per_second: float = 60
+@export var airtime_max_points: int = 500
 @export_range(-40.0, 6.0, 0.1) var airtime_sfx_volume_db: float = -8.0
 @export_range(-40.0, 6.0, 0.1) var engine_loop_base_volume_db: float = -18.0
 @export_range(-40.0, 6.0, 0.1) var engine_loop_max_volume_db: float = -6.0
