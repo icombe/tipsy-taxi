@@ -42,7 +42,10 @@
 [ext_resource type="PackedScene" uid="uid://dvlrfedikbgvd" path="res://Scenes/StaticObstacles/van.tscn" id="39_32sfa"]
 [ext_resource type="PackedScene" uid="uid://cf0ku2kql4hnw" path="res://Scenes/StaticObstacles/ambulance.tscn" id="40_bwj6o"]
 [ext_resource type="PackedScene" uid="uid://kgsguktpild2" path="res://Assets/Models/Kenney/Cars/Excavator.glb" id="42_6a4tp"]
+[ext_resource type="PackedScene" uid="uid://daegwlh80x5n0" path="res://Assets/Models/Foliage/tree2.glb" id="42_v2cs8"]
+[ext_resource type="PackedScene" uid="uid://3u8bdxajyjdl" path="res://Assets/Models/Foliage/tree1.glb" id="43_32sfa"]
 [ext_resource type="PackedScene" uid="uid://6nlhnhhbgpmi" path="res://Assets/Models/Kenney/Cars/Barricade.glb" id="43_631el"]
+[ext_resource type="PackedScene" uid="uid://cekd0xkrhmvs6" path="res://Assets/Models/Foliage/tree3.glb" id="44_titue"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_d3cha"]
 albedo_color = Color(0.65550005, 1, 0.61, 1)
@@ -3635,6 +3638,2210 @@ shape = SubResource("BoxShape3D_rfjv2")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="WorldBorder/Area3D4" unique_id=1749620136]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 256.99274, 20.313416, -1.6435852)
 shape = SubResource("BoxShape3D_rfjv2")
+
+[node name="Forest" type="Node3D" parent="WorldBorder" unique_id=733397166]
+
+[node name="tree2" parent="WorldBorder/Forest" unique_id=397653846 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.59999996, 0, 0, 0, 0.59999996, 0, 0, 0, 0.59999996, -22.03856, -2.2277517, -323.54013)
+
+[node name="tree1" parent="WorldBorder/Forest" unique_id=749788658 instance=ExtResource("43_32sfa")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -41.675755, 0, -321.6092)
+
+[node name="tree3" parent="WorldBorder/Forest" unique_id=2115969607 instance=ExtResource("44_titue")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, -27.615788, 0, -322.91168)
+
+[node name="tree4" parent="WorldBorder/Forest" unique_id=214034298 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.59999996, 0, 0, 0, 0.59999996, 0, 0, 0, 0.59999996, -33.89052, -5.785118, -323.54013)
+
+[node name="tree5" parent="WorldBorder/Forest" unique_id=1418046992 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.59999996, 0, 0, 0, 0.59999996, 0, 0, 0, 0.59999996, -51.705585, -2.2277517, -323.54013)
+
+[node name="tree6" parent="WorldBorder/Forest" unique_id=1895930237 instance=ExtResource("43_32sfa")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -71.34277, 0, -321.6092)
+
+[node name="tree7" parent="WorldBorder/Forest" unique_id=1617830580 instance=ExtResource("44_titue")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, -57.28281, 0, -322.91168)
+
+[node name="tree8" parent="WorldBorder/Forest" unique_id=1301593859 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.59999996, 0, 0, 0, 0.59999996, 0, 0, 0, 0.59999996, -63.557545, -5.785118, -323.54013)
+
+[node name="tree9" parent="WorldBorder/Forest" unique_id=1443664615 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.59999996, 0, 0, 0, 0.59999996, 0, 0, 0, 0.59999996, -81.531006, -2.2277517, -323.54013)
+
+[node name="tree10" parent="WorldBorder/Forest" unique_id=1822397646 instance=ExtResource("43_32sfa")]
+transform = Transform3D(0.36487675, 0, -0.93105584, 0, 1, 0, 0.93105584, 0, 0.36487675, -101.1682, 0, -321.6092)
+
+[node name="tree11" parent="WorldBorder/Forest" unique_id=541517501 instance=ExtResource("44_titue")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, -87.10823, 0, -322.91168)
+
+[node name="tree12" parent="WorldBorder/Forest" unique_id=2129579097 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.59999996, 0, 0, 0, 0.59999996, 0, 0, 0, 0.59999996, -93.382965, -5.785118, -323.54013)
+
+[node name="tree13" parent="WorldBorder/Forest" unique_id=1449289167 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.21892604, 0, -0.55863345, 0, 0.59999996, 0, 0.55863345, 0, 0.21892604, -85.18442, -2.2277517, -333.56873)
+
+[node name="tree14" parent="WorldBorder/Forest" unique_id=1626966376 instance=ExtResource("43_32sfa")]
+transform = Transform3D(0.36487675, 0, -0.93105584, 0, 1, 0, 0.93105584, 0, 0.36487675, -104.82162, 0, -331.6378)
+
+[node name="tree15" parent="WorldBorder/Forest" unique_id=1140964662 instance=ExtResource("44_titue")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, -90.76165, 0, -332.94028)
+
+[node name="tree16" parent="WorldBorder/Forest" unique_id=67275524 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.21892604, 0, -0.55863345, 0, 0.59999996, 0, 0.55863345, 0, 0.21892604, -97.03638, -5.785118, -333.56873)
+
+[node name="tree17" parent="WorldBorder/Forest" unique_id=789021919 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.21892604, 0, -0.55863345, 0, 0.59999996, 0, 0.55863345, 0, 0.21892604, -114.85145, -2.2277517, -333.56873)
+
+[node name="tree18" parent="WorldBorder/Forest" unique_id=100219256 instance=ExtResource("43_32sfa")]
+transform = Transform3D(0.36487675, 0, -0.93105584, 0, 1, 0, 0.93105584, 0, 0.36487675, -134.48862, 0, -331.6378)
+
+[node name="tree19" parent="WorldBorder/Forest" unique_id=860036060 instance=ExtResource("44_titue")]
+transform = Transform3D(0.2919014, 0, -0.7448447, 0, 0.8, 0, 0.7448447, 0, 0.2919014, -120.42867, 0, -332.94028)
+
+[node name="tree20" parent="WorldBorder/Forest" unique_id=1711213786 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.21892604, 0, -0.55863345, 0, 0.59999996, 0, 0.55863345, 0, 0.21892604, -126.70341, -5.785118, -333.56873)
+
+[node name="tree21" parent="WorldBorder/Forest" unique_id=1567896363 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.21892604, 0, -0.55863345, 0, 0.59999996, 0, 0.55863345, 0, 0.21892604, -144.67685, -2.2277517, -333.56873)
+
+[node name="tree22" parent="WorldBorder/Forest" unique_id=344483051 instance=ExtResource("43_32sfa")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -164.31406, 0, -331.6378)
+
+[node name="tree23" parent="WorldBorder/Forest" unique_id=2076691258 instance=ExtResource("44_titue")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, -150.25409, 0, -332.94028)
+
+[node name="tree24" parent="WorldBorder/Forest" unique_id=1144490425 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.59999996, 0, 0, 0, 0.59999996, 0, 0, 0, 0.59999996, -156.52881, -5.785118, -333.56873)
+
+[node name="tree25" parent="WorldBorder/Forest" unique_id=880432820 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.21892604, 0, -0.55863345, 0, 0.59999996, 0, 0.55863345, 0, 0.21892604, -130.84402, -2.2277517, -323.54013)
+
+[node name="tree26" parent="WorldBorder/Forest" unique_id=193322352 instance=ExtResource("43_32sfa")]
+transform = Transform3D(0.36487675, 0, -0.93105584, 0, 1, 0, 0.93105584, 0, 0.36487675, -150.48122, 0, -321.6092)
+
+[node name="tree27" parent="WorldBorder/Forest" unique_id=1837583975 instance=ExtResource("44_titue")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, -136.42125, 0, -322.91168)
+
+[node name="tree28" parent="WorldBorder/Forest" unique_id=676847764 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.21892604, 0, -0.55863345, 0, 0.59999996, 0, 0.55863345, 0, 0.21892604, -142.69598, -5.785118, -323.54013)
+
+[node name="tree29" parent="WorldBorder/Forest" unique_id=9530817 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.59999996, 0, 0, 0, 0.59999996, 0, 0, 0, 0.59999996, -160.51105, -2.2277517, -323.54013)
+
+[node name="tree30" parent="WorldBorder/Forest" unique_id=1070617219 instance=ExtResource("43_32sfa")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -180.14824, 0, -321.6092)
+
+[node name="tree31" parent="WorldBorder/Forest" unique_id=1521179137 instance=ExtResource("44_titue")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, -166.08827, 0, -322.91168)
+
+[node name="tree32" parent="WorldBorder/Forest" unique_id=1792499699 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.59999996, 0, 0, 0, 0.59999996, 0, 0, 0, 0.59999996, -172.363, -5.785118, -323.54013)
+
+[node name="tree33" parent="WorldBorder/Forest" unique_id=153377360 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.59999996, 0, 0, 0, 0.59999996, 0, 0, 0, 0.59999996, -190.33647, -2.2277517, -323.54013)
+
+[node name="tree34" parent="WorldBorder/Forest" unique_id=487879294 instance=ExtResource("43_32sfa")]
+transform = Transform3D(0.54317445, 0, 0.8396199, 0, 1, 0, -0.8396199, 0, 0.54317445, -209.97366, 0, -321.6092)
+
+[node name="tree35" parent="WorldBorder/Forest" unique_id=1973805886 instance=ExtResource("44_titue")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -195.9137, 0, -322.91168)
+
+[node name="tree36" parent="WorldBorder/Forest" unique_id=1221482085 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.32590464, 0, 0.5037719, 0, 0.59999996, 0, -0.5037719, 0, 0.32590464, -202.18843, -5.785118, -323.54013)
+
+[node name="tree37" parent="WorldBorder/Forest" unique_id=1881203292 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.32590464, 0, 0.5037719, 0, 0.59999996, 0, -0.5037719, 0, 0.32590464, -218.15875, -2.2277517, -323.54013)
+
+[node name="tree38" parent="WorldBorder/Forest" unique_id=1029222673 instance=ExtResource("43_32sfa")]
+transform = Transform3D(0.54317445, 0, 0.8396199, 0, 1, 0, -0.8396199, 0, 0.54317445, -237.79594, 0, -321.6092)
+
+[node name="tree39" parent="WorldBorder/Forest" unique_id=221007152 instance=ExtResource("44_titue")]
+transform = Transform3D(0.43453956, 0, 0.6716959, 0, 0.8, 0, -0.6716959, 0, 0.43453956, -223.73598, 0, -322.91168)
+
+[node name="tree40" parent="WorldBorder/Forest" unique_id=2055544583 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.32590464, 0, 0.5037719, 0, 0.59999996, 0, -0.5037719, 0, 0.32590464, -230.01071, -5.785118, -323.54013)
+
+[node name="tree41" parent="WorldBorder/Forest" unique_id=315951218 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.32590464, 0, 0.5037719, 0, 0.59999996, 0, -0.5037719, 0, 0.32590464, -247.82578, -2.2277517, -323.54013)
+
+[node name="tree42" parent="WorldBorder/Forest" unique_id=1428290583 instance=ExtResource("43_32sfa")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -267.46295, 0, -321.6092)
+
+[node name="tree43" parent="WorldBorder/Forest" unique_id=1789724981 instance=ExtResource("44_titue")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, -253.403, 0, -322.91168)
+
+[node name="tree44" parent="WorldBorder/Forest" unique_id=1710105702 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.59999996, 0, 0, 0, 0.59999996, 0, 0, 0, 0.59999996, -259.67773, -5.785118, -323.54013)
+
+[node name="tree45" parent="WorldBorder/Forest" unique_id=1089685023 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.59999996, 0, 0, 0, 0.59999996, 0, 0, 0, 0.59999996, -277.65118, -2.2277517, -323.54013)
+
+[node name="tree46" parent="WorldBorder/Forest" unique_id=965947943 instance=ExtResource("43_32sfa")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -297.28842, 0, -321.6092)
+
+[node name="tree47" parent="WorldBorder/Forest" unique_id=876990551 instance=ExtResource("44_titue")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, -283.22842, 0, -322.91168)
+
+[node name="tree48" parent="WorldBorder/Forest" unique_id=773308652 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.59999996, 0, 0, 0, 0.59999996, 0, 0, 0, 0.59999996, -289.50314, -5.785118, -323.54013)
+
+[node name="tree49" parent="WorldBorder/Forest" unique_id=1992683788 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.5999987, 0, 0.0011938028, 0, 0.59999996, 0, -0.0011938028, 0, -0.5999987, -263.89264, -2.2277517, -319.9224)
+
+[node name="tree50" parent="WorldBorder/Forest" unique_id=605771560 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.99999803, 0, 0.00198967, 0, 1, 0, -0.00198967, 0, -0.99999803, -262.0008, -2.7819748, -300.28143)
+
+[node name="tree51" parent="WorldBorder/Forest" unique_id=1962281867 instance=ExtResource("44_titue")]
+transform = Transform3D(-0.7999984, 0, 0.001591742, 0, 0.79999995, 0, -0.001591742, 0, -0.7999984, -263.27533, 0, -314.34393)
+
+[node name="tree242" parent="WorldBorder/Forest" unique_id=888582227 instance=ExtResource("44_titue")]
+transform = Transform3D(0.79121274, 0, 0.118247524, 0, 0.79999995, 0, -0.118247524, 0, 0.79121274, -263.27533, 0, -285.1486)
+
+[node name="tree52" parent="WorldBorder/Forest" unique_id=941196638 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.5999987, 0, 0.0011938028, 0, 0.59999996, 0, -0.0011938028, 0, -0.5999987, -263.91626, -5.785118, -308.07047)
+
+[node name="tree244" parent="WorldBorder/Forest" unique_id=194700786 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.5999987, 0, 0.0011938028, 0, 0.59999996, 0, -0.0011938028, 0, -0.5999987, -263.91626, -0.023695946, -273.82593)
+
+[node name="tree61" parent="WorldBorder/Forest" unique_id=646009760 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.5835412, 0, -0.81208354, 0, 1, 0, 0.81208354, 0, -0.5835412, -35.63484, -6.250641, -339.4259)
+
+[node name="tree62" parent="WorldBorder/Forest" unique_id=1178937164 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.35012472, 0, -0.4872501, 0, 0.59999996, 0, 0.4872501, 0, -0.35012472, -27.849602, -12.035759, -341.35684)
+
+[node name="tree63" parent="WorldBorder/Forest" unique_id=1702040047 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.35012472, 0, -0.4872501, 0, 0.59999996, 0, 0.4872501, 0, -0.35012472, -45.66467, -8.478393, -341.35684)
+
+[node name="tree64" parent="WorldBorder/Forest" unique_id=699514435 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.5835412, 0, -0.81208354, 0, 1, 0, 0.81208354, 0, -0.5835412, -65.30186, -6.250641, -339.4259)
+
+[node name="tree65" parent="WorldBorder/Forest" unique_id=340516671 instance=ExtResource("44_titue")]
+transform = Transform3D(-0.46683297, 0, -0.64966685, 0, 0.8, 0, 0.64966685, 0, -0.46683297, -51.241894, -6.250641, -340.7284)
+
+[node name="tree66" parent="WorldBorder/Forest" unique_id=1175756436 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.35012472, 0, -0.4872501, 0, 0.59999996, 0, 0.4872501, 0, -0.35012472, -57.51663, -12.035759, -341.35684)
+
+[node name="tree67" parent="WorldBorder/Forest" unique_id=798788785 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.35012472, 0, -0.4872501, 0, 0.59999996, 0, 0.4872501, 0, -0.35012472, -75.49009, -8.478393, -341.35684)
+
+[node name="tree68" parent="WorldBorder/Forest" unique_id=754161723 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.5835412, 0, -0.81208354, 0, 1, 0, 0.81208354, 0, -0.5835412, -95.12728, -6.250641, -339.4259)
+
+[node name="tree69" parent="WorldBorder/Forest" unique_id=1665517782 instance=ExtResource("44_titue")]
+transform = Transform3D(-0.46683297, 0, -0.64966685, 0, 0.8, 0, 0.64966685, 0, -0.46683297, -81.067314, -6.250641, -340.7284)
+
+[node name="tree70" parent="WorldBorder/Forest" unique_id=973501658 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.35012472, 0, -0.4872501, 0, 0.59999996, 0, 0.4872501, 0, -0.35012472, -87.34205, -12.035759, -341.35684)
+
+[node name="tree71" parent="WorldBorder/Forest" unique_id=817869413 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.35012472, 0, -0.4872501, 0, 0.59999996, 0, 0.4872501, 0, -0.35012472, -79.1435, -8.478393, -351.38544)
+
+[node name="tree72" parent="WorldBorder/Forest" unique_id=1790968097 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.5835412, 0, -0.81208354, 0, 1, 0, 0.81208354, 0, -0.5835412, -98.7807, -6.250641, -349.4545)
+
+[node name="tree73" parent="WorldBorder/Forest" unique_id=2109465202 instance=ExtResource("44_titue")]
+transform = Transform3D(-0.46683297, 0, -0.64966685, 0, 0.8, 0, 0.64966685, 0, -0.46683297, -84.72073, -6.250641, -350.757)
+
+[node name="tree74" parent="WorldBorder/Forest" unique_id=631201414 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.35012472, 0, -0.4872501, 0, 0.59999996, 0, 0.4872501, 0, -0.35012472, -90.99546, -12.035759, -351.38544)
+
+[node name="tree75" parent="WorldBorder/Forest" unique_id=599776894 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.35012472, 0, -0.4872501, 0, 0.59999996, 0, 0.4872501, 0, -0.35012472, -108.81053, -8.478393, -351.38544)
+
+[node name="tree76" parent="WorldBorder/Forest" unique_id=226986738 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.5835412, 0, -0.81208354, 0, 1, 0, 0.81208354, 0, -0.5835412, -128.44771, -6.250641, -349.4545)
+
+[node name="tree77" parent="WorldBorder/Forest" unique_id=1288078482 instance=ExtResource("44_titue")]
+transform = Transform3D(-0.46683297, 0, -0.64966685, 0, 0.8, 0, 0.64966685, 0, -0.46683297, -114.38776, -6.250641, -350.757)
+
+[node name="tree78" parent="WorldBorder/Forest" unique_id=913132357 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.35012472, 0, -0.4872501, 0, 0.59999996, 0, 0.4872501, 0, -0.35012472, -120.66249, -12.035759, -351.38544)
+
+[node name="tree79" parent="WorldBorder/Forest" unique_id=1679682473 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.35012472, 0, -0.4872501, 0, 0.59999996, 0, 0.4872501, 0, -0.35012472, -138.63594, -8.478393, -351.38544)
+
+[node name="tree80" parent="WorldBorder/Forest" unique_id=719399953 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.5835412, 0, -0.81208354, 0, 1, 0, 0.81208354, 0, -0.5835412, -158.27315, -6.250641, -349.4545)
+
+[node name="tree81" parent="WorldBorder/Forest" unique_id=1527867061 instance=ExtResource("44_titue")]
+transform = Transform3D(-0.46683297, 0, -0.64966685, 0, 0.8, 0, 0.64966685, 0, -0.46683297, -144.21318, -6.250641, -350.757)
+
+[node name="tree82" parent="WorldBorder/Forest" unique_id=174905144 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.35012472, 0, -0.4872501, 0, 0.59999996, 0, 0.4872501, 0, -0.35012472, -150.4879, -12.035759, -351.38544)
+
+[node name="tree83" parent="WorldBorder/Forest" unique_id=1482895652 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.35012472, 0, -0.4872501, 0, 0.59999996, 0, 0.4872501, 0, -0.35012472, -124.803116, -8.478393, -341.35684)
+
+[node name="tree84" parent="WorldBorder/Forest" unique_id=401752918 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.5835412, 0, -0.81208354, 0, 1, 0, 0.81208354, 0, -0.5835412, -144.44029, -6.250641, -339.4259)
+
+[node name="tree85" parent="WorldBorder/Forest" unique_id=1458419929 instance=ExtResource("44_titue")]
+transform = Transform3D(-0.46683297, 0, -0.64966685, 0, 0.8, 0, 0.64966685, 0, -0.46683297, -130.38033, -6.250641, -340.7284)
+
+[node name="tree86" parent="WorldBorder/Forest" unique_id=1429044919 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.35012472, 0, -0.4872501, 0, 0.59999996, 0, 0.4872501, 0, -0.35012472, -136.65508, -12.035759, -341.35684)
+
+[node name="tree87" parent="WorldBorder/Forest" unique_id=1105511982 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.35012472, 0, -0.4872501, 0, 0.59999996, 0, 0.4872501, 0, -0.35012472, -154.47014, -8.478393, -341.35684)
+
+[node name="tree88" parent="WorldBorder/Forest" unique_id=177809301 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.5835412, 0, -0.81208354, 0, 1, 0, 0.81208354, 0, -0.5835412, -174.10732, -6.250641, -339.4259)
+
+[node name="tree89" parent="WorldBorder/Forest" unique_id=1810602519 instance=ExtResource("44_titue")]
+transform = Transform3D(-0.46683297, 0, -0.64966685, 0, 0.8, 0, 0.64966685, 0, -0.46683297, -160.04735, -6.250641, -340.7284)
+
+[node name="tree90" parent="WorldBorder/Forest" unique_id=1361416646 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.35012472, 0, -0.4872501, 0, 0.59999996, 0, 0.4872501, 0, -0.35012472, -166.3221, -12.035759, -341.35684)
+
+[node name="tree91" parent="WorldBorder/Forest" unique_id=1139040858 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.35012472, 0, -0.4872501, 0, 0.59999996, 0, 0.4872501, 0, -0.35012472, -184.29555, -8.478393, -341.35684)
+
+[node name="tree92" parent="WorldBorder/Forest" unique_id=46556525 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.5835412, 0, -0.81208354, 0, 1, 0, 0.81208354, 0, -0.5835412, -203.93275, -6.250641, -339.4259)
+
+[node name="tree93" parent="WorldBorder/Forest" unique_id=801678903 instance=ExtResource("44_titue")]
+transform = Transform3D(-0.2917706, 0, -0.40604177, 0, 0.5, 0, 0.40604177, 0, -0.2917706, -189.87279, -6.250641, -340.7284)
+
+[node name="tree94" parent="WorldBorder/Forest" unique_id=1397485126 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.35012472, 0, -0.4872501, 0, 0.59999996, 0, 0.4872501, 0, -0.35012472, -196.1475, -12.035759, -341.35684)
+
+[node name="tree95" parent="WorldBorder/Forest" unique_id=600945752 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.35012472, 0, -0.4872501, 0, 0.59999996, 0, 0.4872501, 0, -0.35012472, -212.11784, -8.478393, -341.35684)
+
+[node name="tree96" parent="WorldBorder/Forest" unique_id=955201287 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.5835412, 0, -0.81208354, 0, 1, 0, 0.81208354, 0, -0.5835412, -231.75502, -6.250641, -339.4259)
+
+[node name="tree97" parent="WorldBorder/Forest" unique_id=1135037245 instance=ExtResource("44_titue")]
+transform = Transform3D(-0.46683297, 0, -0.64966685, 0, 0.8, 0, 0.64966685, 0, -0.46683297, -217.69505, -6.250641, -340.7284)
+
+[node name="tree98" parent="WorldBorder/Forest" unique_id=833844403 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.35012472, 0, -0.4872501, 0, 0.59999996, 0, 0.4872501, 0, -0.35012472, -223.9698, -12.035759, -341.35684)
+
+[node name="tree99" parent="WorldBorder/Forest" unique_id=642507711 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.35012472, 0, -0.4872501, 0, 0.59999996, 0, 0.4872501, 0, -0.35012472, -241.78487, -8.478393, -341.35684)
+
+[node name="tree100" parent="WorldBorder/Forest" unique_id=2111273085 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.5835412, 0, -0.81208354, 0, 1, 0, 0.81208354, 0, -0.5835412, -261.42206, -6.250641, -339.4259)
+
+[node name="tree101" parent="WorldBorder/Forest" unique_id=1103336636 instance=ExtResource("44_titue")]
+transform = Transform3D(-0.46683297, 0, -0.64966685, 0, 0.8, 0, 0.64966685, 0, -0.46683297, -247.36208, -6.250641, -340.7284)
+
+[node name="tree102" parent="WorldBorder/Forest" unique_id=1863833397 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.35012472, 0, -0.4872501, 0, 0.59999996, 0, 0.4872501, 0, -0.35012472, -253.63683, -12.035759, -341.35684)
+
+[node name="tree103" parent="WorldBorder/Forest" unique_id=290686047 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.35012472, 0, -0.4872501, 0, 0.59999996, 0, 0.4872501, 0, -0.35012472, -271.6103, -8.478393, -341.35684)
+
+[node name="tree104" parent="WorldBorder/Forest" unique_id=2021969269 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.5835412, 0, -0.81208354, 0, 1, 0, 0.81208354, 0, -0.5835412, -291.2475, -6.250641, -339.4259)
+
+[node name="tree105" parent="WorldBorder/Forest" unique_id=1700646622 instance=ExtResource("44_titue")]
+transform = Transform3D(-0.46683297, 0, -0.64966685, 0, 0.8, 0, 0.64966685, 0, -0.46683297, -277.1875, -6.250641, -340.7284)
+
+[node name="tree106" parent="WorldBorder/Forest" unique_id=219686035 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.35012472, 0, -0.4872501, 0, 0.59999996, 0, 0.4872501, 0, -0.35012472, -283.46222, -12.035759, -341.35684)
+
+[node name="tree107" parent="WorldBorder/Forest" unique_id=180091364 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.3501247, 0, -0.48725006, 0, 0.59999996, 0, 0.48725006, 0, -0.3501247, -257.85175, -8.478393, -337.7391)
+
+[node name="tree108" parent="WorldBorder/Forest" unique_id=1966812113 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.3501247, 0, -0.48725006, 0, 0.59999996, 0, 0.48725006, 0, -0.3501247, -257.87537, -12.035759, -325.88718)
+
+[node name="tree109" parent="WorldBorder/Forest" unique_id=1228015763 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.26584274, 0, -0.5378918, 0, 0.59999996, 0, 0.5378918, 0, 0.26584274, 292.30545, -2.2277517, -324.26227)
+
+[node name="tree110" parent="WorldBorder/Forest" unique_id=819601445 instance=ExtResource("43_32sfa")]
+transform = Transform3D(0.44307122, 0, -0.89648634, 0, 1, 0, 0.89648634, 0, 0.44307122, 272.66824, 0, -322.33133)
+
+[node name="tree111" parent="WorldBorder/Forest" unique_id=99536429 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.26584274, 0, -0.5378918, 0, 0.59999996, 0, 0.5378918, 0, 0.26584274, 280.45346, -5.785118, -324.26227)
+
+[node name="tree112" parent="WorldBorder/Forest" unique_id=1434773785 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.26584274, 0, -0.5378918, 0, 0.59999996, 0, 0.5378918, 0, 0.26584274, 262.6384, -2.2277517, -324.26227)
+
+[node name="tree113" parent="WorldBorder/Forest" unique_id=454936386 instance=ExtResource("43_32sfa")]
+transform = Transform3D(0.44307122, 0, -0.89648634, 0, 1, 0, 0.89648634, 0, 0.44307122, 243.00122, 0, -322.33133)
+
+[node name="tree114" parent="WorldBorder/Forest" unique_id=1288941590 instance=ExtResource("44_titue")]
+transform = Transform3D(0.354457, 0, -0.71718913, 0, 0.8, 0, 0.71718913, 0, 0.354457, 257.0612, 0, -323.63382)
+
+[node name="tree115" parent="WorldBorder/Forest" unique_id=1980496958 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.26584274, 0, -0.5378918, 0, 0.59999996, 0, 0.5378918, 0, 0.26584274, 250.78647, -5.785118, -324.26227)
+
+[node name="tree116" parent="WorldBorder/Forest" unique_id=1424264917 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.26584274, 0, -0.5378918, 0, 0.59999996, 0, 0.5378918, 0, 0.26584274, 232.81299, -2.2277517, -324.26227)
+
+[node name="tree117" parent="WorldBorder/Forest" unique_id=1952053245 instance=ExtResource("43_32sfa")]
+transform = Transform3D(0.44307122, 0, -0.89648634, 0, 1, 0, 0.89648634, 0, 0.44307122, 213.17581, 0, -322.33133)
+
+[node name="tree118" parent="WorldBorder/Forest" unique_id=1381566986 instance=ExtResource("44_titue")]
+transform = Transform3D(0.354457, 0, -0.71718913, 0, 0.8, 0, 0.71718913, 0, 0.354457, 227.23575, 0, -323.63382)
+
+[node name="tree119" parent="WorldBorder/Forest" unique_id=1657434040 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.26584274, 0, -0.5378918, 0, 0.59999996, 0, 0.5378918, 0, 0.26584274, 220.96103, -5.785118, -324.26227)
+
+[node name="tree120" parent="WorldBorder/Forest" unique_id=683039861 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.26584274, 0, -0.5378918, 0, 0.59999996, 0, 0.5378918, 0, 0.26584274, 229.15958, -2.2277517, -334.29086)
+
+[node name="tree121" parent="WorldBorder/Forest" unique_id=432965749 instance=ExtResource("43_32sfa")]
+transform = Transform3D(0.44307122, 0, -0.89648634, 0, 1, 0, 0.89648634, 0, 0.44307122, 209.52237, 0, -332.35992)
+
+[node name="tree122" parent="WorldBorder/Forest" unique_id=799980292 instance=ExtResource("44_titue")]
+transform = Transform3D(0.354457, 0, -0.71718913, 0, 0.8, 0, 0.71718913, 0, 0.354457, 223.58234, 0, -333.6624)
+
+[node name="tree123" parent="WorldBorder/Forest" unique_id=292708408 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.26584274, 0, -0.5378918, 0, 0.59999996, 0, 0.5378918, 0, 0.26584274, 217.30762, -5.785118, -334.29086)
+
+[node name="tree124" parent="WorldBorder/Forest" unique_id=1177051042 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.26584274, 0, -0.5378918, 0, 0.59999996, 0, 0.5378918, 0, 0.26584274, 199.49255, -2.2277517, -334.29086)
+
+[node name="tree125" parent="WorldBorder/Forest" unique_id=401738918 instance=ExtResource("43_32sfa")]
+transform = Transform3D(0.44307122, 0, -0.89648634, 0, 1, 0, 0.89648634, 0, 0.44307122, 179.85538, 0, -332.35992)
+
+[node name="tree126" parent="WorldBorder/Forest" unique_id=460307805 instance=ExtResource("44_titue")]
+transform = Transform3D(0.354457, 0, -0.71718913, 0, 0.8, 0, 0.71718913, 0, 0.354457, 193.91531, 0, -333.6624)
+
+[node name="tree127" parent="WorldBorder/Forest" unique_id=1160065591 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.26584274, 0, -0.5378918, 0, 0.59999996, 0, 0.5378918, 0, 0.26584274, 187.6406, -5.785118, -334.29086)
+
+[node name="tree128" parent="WorldBorder/Forest" unique_id=197076021 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.26584274, 0, -0.5378918, 0, 0.59999996, 0, 0.5378918, 0, 0.26584274, 169.66714, -2.2277517, -334.29086)
+
+[node name="tree129" parent="WorldBorder/Forest" unique_id=463631127 instance=ExtResource("43_32sfa")]
+transform = Transform3D(0.44307122, 0, -0.89648634, 0, 1, 0, 0.89648634, 0, 0.44307122, 150.02994, 0, -332.35992)
+
+[node name="tree130" parent="WorldBorder/Forest" unique_id=1913467051 instance=ExtResource("44_titue")]
+transform = Transform3D(0.354457, 0, -0.71718913, 0, 0.8, 0, 0.71718913, 0, 0.354457, 164.0899, 0, -333.6624)
+
+[node name="tree131" parent="WorldBorder/Forest" unique_id=51005006 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.26584274, 0, -0.5378918, 0, 0.59999996, 0, 0.5378918, 0, 0.26584274, 157.81519, -5.785118, -334.29086)
+
+[node name="tree132" parent="WorldBorder/Forest" unique_id=630824564 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.26584274, 0, -0.5378918, 0, 0.59999996, 0, 0.5378918, 0, 0.26584274, 183.49997, -2.2277517, -324.26227)
+
+[node name="tree133" parent="WorldBorder/Forest" unique_id=2095371420 instance=ExtResource("43_32sfa")]
+transform = Transform3D(0.44307122, 0, -0.89648634, 0, 1, 0, 0.89648634, 0, 0.44307122, 163.86276, 0, -322.33133)
+
+[node name="tree134" parent="WorldBorder/Forest" unique_id=1148819780 instance=ExtResource("44_titue")]
+transform = Transform3D(0.354457, 0, -0.71718913, 0, 0.8, 0, 0.71718913, 0, 0.354457, 177.92276, 0, -323.63382)
+
+[node name="tree135" parent="WorldBorder/Forest" unique_id=1683509357 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.26584274, 0, -0.5378918, 0, 0.59999996, 0, 0.5378918, 0, 0.26584274, 171.64801, -5.785118, -324.26227)
+
+[node name="tree136" parent="WorldBorder/Forest" unique_id=234160780 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.26584274, 0, -0.5378918, 0, 0.59999996, 0, 0.5378918, 0, 0.26584274, 153.83295, -2.2277517, -324.26227)
+
+[node name="tree137" parent="WorldBorder/Forest" unique_id=1974623218 instance=ExtResource("43_32sfa")]
+transform = Transform3D(0.44307122, 0, -0.89648634, 0, 1, 0, 0.89648634, 0, 0.44307122, 134.19577, 0, -322.33133)
+
+[node name="tree138" parent="WorldBorder/Forest" unique_id=1892153048 instance=ExtResource("44_titue")]
+transform = Transform3D(0.354457, 0, -0.71718913, 0, 0.8, 0, 0.71718913, 0, 0.354457, 148.2557, 0, -323.63382)
+
+[node name="tree139" parent="WorldBorder/Forest" unique_id=571398354 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.26584274, 0, -0.5378918, 0, 0.59999996, 0, 0.5378918, 0, 0.26584274, 141.98099, -5.785118, -324.26227)
+
+[node name="tree140" parent="WorldBorder/Forest" unique_id=799306391 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.26584274, 0, -0.5378918, 0, 0.59999996, 0, 0.5378918, 0, 0.26584274, 124.00754, -2.2277517, -324.26227)
+
+[node name="tree141" parent="WorldBorder/Forest" unique_id=1695731885 instance=ExtResource("43_32sfa")]
+transform = Transform3D(0.44307122, 0, -0.89648634, 0, 1, 0, 0.89648634, 0, 0.44307122, 104.37033, 0, -322.33133)
+
+[node name="tree142" parent="WorldBorder/Forest" unique_id=146758799 instance=ExtResource("44_titue")]
+transform = Transform3D(0.22153561, 0, -0.44824317, 0, 0.5, 0, 0.44824317, 0, 0.22153561, 118.4303, 0, -323.63382)
+
+[node name="tree143" parent="WorldBorder/Forest" unique_id=1029550876 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.26584274, 0, -0.5378918, 0, 0.59999996, 0, 0.5378918, 0, 0.26584274, 112.15555, -5.785118, -324.26227)
+
+[node name="tree144" parent="WorldBorder/Forest" unique_id=724898379 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.26584274, 0, -0.5378918, 0, 0.59999996, 0, 0.5378918, 0, 0.26584274, 96.18524, -2.2277517, -324.26227)
+
+[node name="tree145" parent="WorldBorder/Forest" unique_id=720842605 instance=ExtResource("43_32sfa")]
+transform = Transform3D(0.44307122, 0, -0.89648634, 0, 1, 0, 0.89648634, 0, 0.44307122, 76.548065, 0, -322.33133)
+
+[node name="tree146" parent="WorldBorder/Forest" unique_id=330981364 instance=ExtResource("44_titue")]
+transform = Transform3D(0.354457, 0, -0.71718913, 0, 0.8, 0, 0.71718913, 0, 0.354457, 90.608, 0, -323.63382)
+
+[node name="tree147" parent="WorldBorder/Forest" unique_id=116537303 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.26584274, 0, -0.5378918, 0, 0.59999996, 0, 0.5378918, 0, 0.26584274, 84.33328, -5.785118, -324.26227)
+
+[node name="tree148" parent="WorldBorder/Forest" unique_id=28350364 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.26584274, 0, -0.5378918, 0, 0.59999996, 0, 0.5378918, 0, 0.26584274, 66.51822, -2.2277517, -324.26227)
+
+[node name="tree149" parent="WorldBorder/Forest" unique_id=1357942035 instance=ExtResource("43_32sfa")]
+transform = Transform3D(0.44307122, 0, -0.89648634, 0, 1, 0, 0.89648634, 0, 0.44307122, 46.881073, 0, -322.33133)
+
+[node name="tree150" parent="WorldBorder/Forest" unique_id=141354204 instance=ExtResource("44_titue")]
+transform = Transform3D(0.354457, 0, -0.71718913, 0, 0.8, 0, 0.71718913, 0, 0.354457, 60.94101, 0, -323.63382)
+
+[node name="tree151" parent="WorldBorder/Forest" unique_id=1514529179 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.26584274, 0, -0.5378918, 0, 0.59999996, 0, 0.5378918, 0, 0.26584274, 54.66623, -5.785118, -324.26227)
+
+[node name="tree152" parent="WorldBorder/Forest" unique_id=897597998 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.26584274, 0, -0.5378918, 0, 0.59999996, 0, 0.5378918, 0, 0.26584274, 36.69284, -2.2277517, -324.26227)
+
+[node name="tree153" parent="WorldBorder/Forest" unique_id=377555420 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.33216113, 0, -0.94322264, 0, 1, 0, 0.94322264, 0, -0.33216113, 17.055511, 0, -322.33133)
+
+[node name="tree154" parent="WorldBorder/Forest" unique_id=927054063 instance=ExtResource("44_titue")]
+transform = Transform3D(-0.26572892, 0, -0.7545782, 0, 0.8, 0, 0.7545782, 0, -0.26572892, 31.11557, 0, -323.63382)
+
+[node name="tree155" parent="WorldBorder/Forest" unique_id=410303733 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.26584274, 0, -0.5378918, 0, 0.59999996, 0, 0.5378918, 0, 0.26584274, 24.84079, -5.785118, -324.26227)
+
+[node name="tree156" parent="WorldBorder/Forest" unique_id=1733972255 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.26584274, 0, -0.5378918, 0, 0.59999996, 0, 0.5378918, 0, 0.26584274, 50.451385, -2.2277517, -320.64453)
+
+[node name="tree162" parent="WorldBorder/Forest" unique_id=1039907080 instance=ExtResource("43_32sfa")]
+transform = Transform3D(0.44307122, 0, -0.89648634, 0, 1, 0, 0.89648634, 0, 0.44307122, 278.70914, -6.250641, -340.14804)
+
+[node name="tree163" parent="WorldBorder/Forest" unique_id=337676912 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.26584274, 0, -0.5378918, 0, 0.59999996, 0, 0.5378918, 0, 0.26584274, 286.4944, -12.035759, -342.07898)
+
+[node name="tree164" parent="WorldBorder/Forest" unique_id=663206436 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.26584274, 0, -0.5378918, 0, 0.59999996, 0, 0.5378918, 0, 0.26584274, 268.67932, -8.478393, -342.07898)
+
+[node name="tree165" parent="WorldBorder/Forest" unique_id=1533080064 instance=ExtResource("43_32sfa")]
+transform = Transform3D(0.44307122, 0, -0.89648634, 0, 1, 0, 0.89648634, 0, 0.44307122, 249.04214, -6.250641, -340.14804)
+
+[node name="tree166" parent="WorldBorder/Forest" unique_id=829973008 instance=ExtResource("44_titue")]
+transform = Transform3D(0.354457, 0, -0.71718913, 0, 0.8, 0, 0.71718913, 0, 0.354457, 263.10208, -6.250641, -341.45053)
+
+[node name="tree167" parent="WorldBorder/Forest" unique_id=1417514872 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.26584274, 0, -0.5378918, 0, 0.59999996, 0, 0.5378918, 0, 0.26584274, 256.82736, -12.035759, -342.07898)
+
+[node name="tree168" parent="WorldBorder/Forest" unique_id=612394565 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.26584274, 0, -0.5378918, 0, 0.59999996, 0, 0.5378918, 0, 0.26584274, 238.85391, -8.478393, -342.07898)
+
+[node name="tree169" parent="WorldBorder/Forest" unique_id=1180501367 instance=ExtResource("43_32sfa")]
+transform = Transform3D(0.44307122, 0, -0.89648634, 0, 1, 0, 0.89648634, 0, 0.44307122, 219.2167, -6.250641, -340.14804)
+
+[node name="tree170" parent="WorldBorder/Forest" unique_id=1157776709 instance=ExtResource("44_titue")]
+transform = Transform3D(0.354457, 0, -0.71718913, 0, 0.8, 0, 0.71718913, 0, 0.354457, 233.27667, -6.250641, -341.45053)
+
+[node name="tree171" parent="WorldBorder/Forest" unique_id=1233003233 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.26584274, 0, -0.5378918, 0, 0.59999996, 0, 0.5378918, 0, 0.26584274, 227.00195, -12.035759, -342.07898)
+
+[node name="tree172" parent="WorldBorder/Forest" unique_id=1104081366 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.26584274, 0, -0.5378918, 0, 0.59999996, 0, 0.5378918, 0, 0.26584274, 235.2005, -8.478393, -352.10757)
+
+[node name="tree173" parent="WorldBorder/Forest" unique_id=1399405739 instance=ExtResource("43_32sfa")]
+transform = Transform3D(0.44307122, 0, -0.89648634, 0, 1, 0, 0.89648634, 0, 0.44307122, 215.5633, -6.250641, -350.17667)
+
+[node name="tree174" parent="WorldBorder/Forest" unique_id=1934606095 instance=ExtResource("44_titue")]
+transform = Transform3D(-0.26572892, 0, -0.7545782, 0, 0.8, 0, 0.7545782, 0, -0.26572892, 229.62326, -6.250641, -351.47916)
+
+[node name="tree175" parent="WorldBorder/Forest" unique_id=1935856128 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.26584274, 0, -0.5378918, 0, 0.59999996, 0, 0.5378918, 0, 0.26584274, 223.34854, -12.035759, -352.10757)
+
+[node name="tree176" parent="WorldBorder/Forest" unique_id=338988035 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.26584274, 0, -0.5378918, 0, 0.59999996, 0, 0.5378918, 0, 0.26584274, 205.53348, -8.478393, -352.10757)
+
+[node name="tree177" parent="WorldBorder/Forest" unique_id=1970701738 instance=ExtResource("43_32sfa")]
+transform = Transform3D(0.44307122, 0, -0.89648634, 0, 1, 0, 0.89648634, 0, 0.44307122, 185.89627, -6.250641, -350.17667)
+
+[node name="tree178" parent="WorldBorder/Forest" unique_id=1189388783 instance=ExtResource("44_titue")]
+transform = Transform3D(0.354457, 0, -0.71718913, 0, 0.8, 0, 0.71718913, 0, 0.354457, 199.95624, -6.250641, -351.47916)
+
+[node name="tree179" parent="WorldBorder/Forest" unique_id=29722294 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.26584274, 0, -0.5378918, 0, 0.59999996, 0, 0.5378918, 0, 0.26584274, 193.68149, -12.035759, -352.10757)
+
+[node name="tree180" parent="WorldBorder/Forest" unique_id=1195761230 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.26584274, 0, -0.5378918, 0, 0.59999996, 0, 0.5378918, 0, 0.26584274, 175.70804, -8.478393, -352.10757)
+
+[node name="tree181" parent="WorldBorder/Forest" unique_id=1169543478 instance=ExtResource("43_32sfa")]
+transform = Transform3D(0.44307122, 0, -0.89648634, 0, 1, 0, 0.89648634, 0, 0.44307122, 156.07083, -6.250641, -350.17667)
+
+[node name="tree182" parent="WorldBorder/Forest" unique_id=1993288857 instance=ExtResource("44_titue")]
+transform = Transform3D(0.354457, 0, -0.71718913, 0, 0.8, 0, 0.71718913, 0, 0.354457, 170.13083, -6.250641, -351.47916)
+
+[node name="tree183" parent="WorldBorder/Forest" unique_id=874479362 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.26584274, 0, -0.5378918, 0, 0.59999996, 0, 0.5378918, 0, 0.26584274, 163.85611, -12.035759, -352.10757)
+
+[node name="tree184" parent="WorldBorder/Forest" unique_id=1599188262 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.26584274, 0, -0.5378918, 0, 0.59999996, 0, 0.5378918, 0, 0.26584274, 189.54086, -8.478393, -342.07898)
+
+[node name="tree185" parent="WorldBorder/Forest" unique_id=1175023814 instance=ExtResource("43_32sfa")]
+transform = Transform3D(0.44307122, 0, -0.89648634, 0, 1, 0, 0.89648634, 0, 0.44307122, 169.90372, -6.250641, -340.14804)
+
+[node name="tree186" parent="WorldBorder/Forest" unique_id=99393800 instance=ExtResource("44_titue")]
+transform = Transform3D(0.354457, 0, -0.71718913, 0, 0.8, 0, 0.71718913, 0, 0.354457, 183.96365, -6.250641, -341.45053)
+
+[node name="tree187" parent="WorldBorder/Forest" unique_id=222689779 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.26584274, 0, -0.5378918, 0, 0.59999996, 0, 0.5378918, 0, 0.26584274, 177.68893, -12.035759, -342.07898)
+
+[node name="tree188" parent="WorldBorder/Forest" unique_id=1590165548 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.26584274, 0, -0.5378918, 0, 0.59999996, 0, 0.5378918, 0, 0.26584274, 159.87387, -8.478393, -342.07898)
+
+[node name="tree189" parent="WorldBorder/Forest" unique_id=1335079302 instance=ExtResource("43_32sfa")]
+transform = Transform3D(0.44307122, 0, -0.89648634, 0, 1, 0, 0.89648634, 0, 0.44307122, 140.23666, -6.250641, -340.14804)
+
+[node name="tree190" parent="WorldBorder/Forest" unique_id=700706693 instance=ExtResource("44_titue")]
+transform = Transform3D(0.354457, 0, -0.71718913, 0, 0.8, 0, 0.71718913, 0, 0.354457, 154.29666, -6.250641, -341.45053)
+
+[node name="tree191" parent="WorldBorder/Forest" unique_id=2093306338 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.26584274, 0, -0.5378918, 0, 0.59999996, 0, 0.5378918, 0, 0.26584274, 148.02188, -12.035759, -342.07898)
+
+[node name="tree192" parent="WorldBorder/Forest" unique_id=1719707178 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.26584274, 0, -0.5378918, 0, 0.59999996, 0, 0.5378918, 0, 0.26584274, 130.04843, -8.478393, -342.07898)
+
+[node name="tree193" parent="WorldBorder/Forest" unique_id=1398450373 instance=ExtResource("43_32sfa")]
+transform = Transform3D(0.44307122, 0, -0.89648634, 0, 1, 0, 0.89648634, 0, 0.44307122, 110.411224, -6.250641, -340.14804)
+
+[node name="tree194" parent="WorldBorder/Forest" unique_id=1627643514 instance=ExtResource("44_titue")]
+transform = Transform3D(0.22153561, 0, -0.44824317, 0, 0.5, 0, 0.44824317, 0, 0.22153561, 124.47122, -6.250641, -341.45053)
+
+[node name="tree195" parent="WorldBorder/Forest" unique_id=1284309980 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.26584274, 0, -0.5378918, 0, 0.59999996, 0, 0.5378918, 0, 0.26584274, 118.1965, -12.035759, -342.07898)
+
+[node name="tree196" parent="WorldBorder/Forest" unique_id=1270435181 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.26584274, 0, -0.5378918, 0, 0.59999996, 0, 0.5378918, 0, 0.26584274, 102.226166, -8.478393, -342.07898)
+
+[node name="tree197" parent="WorldBorder/Forest" unique_id=2112810082 instance=ExtResource("43_32sfa")]
+transform = Transform3D(0.44307122, 0, -0.89648634, 0, 1, 0, 0.89648634, 0, 0.44307122, 82.58896, -6.250641, -340.14804)
+
+[node name="tree198" parent="WorldBorder/Forest" unique_id=1216642034 instance=ExtResource("44_titue")]
+transform = Transform3D(0.354457, 0, -0.71718913, 0, 0.8, 0, 0.71718913, 0, 0.354457, 96.64896, -6.250641, -341.45053)
+
+[node name="tree199" parent="WorldBorder/Forest" unique_id=510456716 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.26584274, 0, -0.5378918, 0, 0.59999996, 0, 0.5378918, 0, 0.26584274, 90.374176, -12.035759, -342.07898)
+
+[node name="tree200" parent="WorldBorder/Forest" unique_id=150815131 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.26584274, 0, -0.5378918, 0, 0.59999996, 0, 0.5378918, 0, 0.26584274, 72.55911, -8.478393, -342.07898)
+
+[node name="tree201" parent="WorldBorder/Forest" unique_id=755714612 instance=ExtResource("43_32sfa")]
+transform = Transform3D(0.44307122, 0, -0.89648634, 0, 1, 0, 0.89648634, 0, 0.44307122, 52.921967, -6.250641, -340.14804)
+
+[node name="tree202" parent="WorldBorder/Forest" unique_id=1719159493 instance=ExtResource("44_titue")]
+transform = Transform3D(0.354457, 0, -0.71718913, 0, 0.8, 0, 0.71718913, 0, 0.354457, 66.9819, -6.250641, -341.45053)
+
+[node name="tree203" parent="WorldBorder/Forest" unique_id=2008210022 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.26584274, 0, -0.5378918, 0, 0.59999996, 0, 0.5378918, 0, 0.26584274, 60.707184, -12.035759, -342.07898)
+
+[node name="tree204" parent="WorldBorder/Forest" unique_id=1321985293 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.26584274, 0, -0.5378918, 0, 0.59999996, 0, 0.5378918, 0, 0.26584274, 42.733734, -8.478393, -342.07898)
+
+[node name="tree205" parent="WorldBorder/Forest" unique_id=1655025492 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.33216113, 0, -0.94322264, 0, 1, 0, 0.94322264, 0, -0.33216113, 23.096527, -6.250641, -340.14804)
+
+[node name="tree206" parent="WorldBorder/Forest" unique_id=846704473 instance=ExtResource("44_titue")]
+transform = Transform3D(-0.26572892, 0, -0.7545782, 0, 0.8, 0, 0.7545782, 0, -0.26572892, 37.156464, -6.250641, -341.45053)
+
+[node name="tree207" parent="WorldBorder/Forest" unique_id=745169825 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.26584274, 0, -0.5378918, 0, 0.59999996, 0, 0.5378918, 0, 0.26584274, 30.881805, -12.035759, -342.07898)
+
+[node name="tree208" parent="WorldBorder/Forest" unique_id=256153980 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.26584274, 0, -0.5378918, 0, 0.59999996, 0, 0.5378918, 0, 0.26584274, 56.49228, -8.478393, -338.46124)
+
+[node name="tree209" parent="WorldBorder/Forest" unique_id=1123160899 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.26584274, 0, -0.5378918, 0, 0.59999996, 0, 0.5378918, 0, 0.26584274, 56.468597, -12.035759, -326.6093)
+
+[node name="tree53" parent="WorldBorder/Forest" unique_id=901135448 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.59999996, 0, 0, 0, 0.59999996, 0, 0, 0, 0.59999996, 261.83234, 1.5137186, 336.63412)
+
+[node name="tree54" parent="WorldBorder/Forest" unique_id=1573445705 instance=ExtResource("43_32sfa")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 256.396, 7.706251, 348.3892)
+
+[node name="tree55" parent="WorldBorder/Forest" unique_id=1741615206 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.59999996, 0, 0, 0, 0.59999996, 0, 0, 0, 0.59999996, 249.98041, 1.921133, 336.63412)
+
+[node name="tree56" parent="WorldBorder/Forest" unique_id=142753570 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.59999996, 0, 0, 0, 0.59999996, 0, 0, 0, 0.59999996, 253.37132, -2.018159, 346.45825)
+
+[node name="tree57" parent="WorldBorder/Forest" unique_id=60232368 instance=ExtResource("43_32sfa")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 233.73415, 0.20959282, 348.3892)
+
+[node name="tree58" parent="WorldBorder/Forest" unique_id=246094701 instance=ExtResource("44_titue")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 240.78896, 1.147007, 347.0867)
+
+[node name="tree59" parent="WorldBorder/Forest" unique_id=1752832532 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.59999996, 0, 0, 0, 0.59999996, 0, 0, 0, 0.59999996, 241.51936, -5.5755253, 346.45825)
+
+[node name="tree60" parent="WorldBorder/Forest" unique_id=314766153 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.59999996, 0, 0, 0, 0.59999996, 0, 0, 0, 0.59999996, 223.54591, -2.018159, 346.45825)
+
+[node name="tree157" parent="WorldBorder/Forest" unique_id=1368054182 instance=ExtResource("43_32sfa")]
+transform = Transform3D(0.36487675, 0, -0.93105584, 0, 1, 0, 0.93105584, 0, 0.36487675, 196.90355, 0.20959282, 348.3892)
+
+[node name="tree159" parent="WorldBorder/Forest" unique_id=435389782 instance=ExtResource("44_titue")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 210.96355, 0.20959282, 347.0867)
+
+[node name="tree160" parent="WorldBorder/Forest" unique_id=815045461 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.59999996, 0, 0, 0, 0.59999996, 0, 0, 0, 0.59999996, 204.6888, -5.5755253, 346.45825)
+
+[node name="tree161" parent="WorldBorder/Forest" unique_id=636514576 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.21892604, 0, -0.55863345, 0, 0.59999996, 0, 0.55863345, 0, 0.21892604, 219.8925, 5.4784994, 336.42966)
+
+[node name="tree210" parent="WorldBorder/Forest" unique_id=150777369 instance=ExtResource("43_32sfa")]
+transform = Transform3D(0.36487675, 0, -0.93105584, 0, 1, 0, 0.93105584, 0, 0.36487675, 193.25014, 0.20959282, 338.3606)
+
+[node name="tree211" parent="WorldBorder/Forest" unique_id=343992769 instance=ExtResource("44_titue")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 207.3101, 7.706251, 337.0581)
+
+[node name="tree212" parent="WorldBorder/Forest" unique_id=694979463 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.21892604, 0, -0.55863345, 0, 0.59999996, 0, 0.55863345, 0, 0.21892604, 201.03539, -5.5755253, 336.42966)
+
+[node name="tree213" parent="WorldBorder/Forest" unique_id=589574910 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.21892604, 0, -0.55863345, 0, 0.59999996, 0, 0.55863345, 0, 0.21892604, 183.22032, -2.018159, 336.42966)
+
+[node name="tree214" parent="WorldBorder/Forest" unique_id=977024984 instance=ExtResource("43_32sfa")]
+transform = Transform3D(0.36487675, 0, -0.93105584, 0, 1, 0, 0.93105584, 0, 0.36487675, 163.58315, 0.20959282, 338.3606)
+
+[node name="tree215" parent="WorldBorder/Forest" unique_id=571139147 instance=ExtResource("44_titue")]
+transform = Transform3D(0.2919014, 0, -0.7448447, 0, 0.8, 0, 0.7448447, 0, 0.2919014, 177.64308, 1.225235, 337.0581)
+
+[node name="tree216" parent="WorldBorder/Forest" unique_id=593570727 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.21892604, 0, -0.55863345, 0, 0.59999996, 0, 0.55863345, 0, 0.21892604, 171.36836, -5.5755253, 336.42966)
+
+[node name="tree217" parent="WorldBorder/Forest" unique_id=2130403179 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.21892604, 0, -0.55863345, 0, 0.59999996, 0, 0.55863345, 0, 0.21892604, 153.39491, -2.018159, 336.42966)
+
+[node name="tree218" parent="WorldBorder/Forest" unique_id=1044055914 instance=ExtResource("43_32sfa")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 133.7577, 0.20959282, 338.3606)
+
+[node name="tree219" parent="WorldBorder/Forest" unique_id=377715071 instance=ExtResource("44_titue")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 147.81767, 0.20959282, 337.0581)
+
+[node name="tree220" parent="WorldBorder/Forest" unique_id=1917766914 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.59999996, 0, 0, 0, 0.59999996, 0, 0, 0, 0.59999996, 141.54295, -5.5755253, 336.42966)
+
+[node name="tree221" parent="WorldBorder/Forest" unique_id=1794824861 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.21892604, 0, -0.55863345, 0, 0.59999996, 0, 0.55863345, 0, 0.21892604, 167.22774, -2.018159, 346.45825)
+
+[node name="tree222" parent="WorldBorder/Forest" unique_id=1752700476 instance=ExtResource("43_32sfa")]
+transform = Transform3D(0.36487675, 0, -0.93105584, 0, 1, 0, 0.93105584, 0, 0.36487675, 147.59055, 0.20959282, 348.3892)
+
+[node name="tree223" parent="WorldBorder/Forest" unique_id=818794739 instance=ExtResource("44_titue")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 161.6505, 0.20959282, 347.0867)
+
+[node name="tree224" parent="WorldBorder/Forest" unique_id=484364525 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.21892604, 0, -0.55863345, 0, 0.59999996, 0, 0.55863345, 0, 0.21892604, 155.37578, -5.5755253, 346.45825)
+
+[node name="tree225" parent="WorldBorder/Forest" unique_id=279666111 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.59999996, 0, 0, 0, 0.59999996, 0, 0, 0, 0.59999996, 137.56071, -2.018159, 346.45825)
+
+[node name="tree226" parent="WorldBorder/Forest" unique_id=638510959 instance=ExtResource("43_32sfa")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 117.92352, 0.20959282, 348.3892)
+
+[node name="tree227" parent="WorldBorder/Forest" unique_id=1826117540 instance=ExtResource("44_titue")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 131.98349, 0.20959282, 347.0867)
+
+[node name="tree228" parent="WorldBorder/Forest" unique_id=414781439 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.59999996, 0, 0, 0, 0.59999996, 0, 0, 0, 0.59999996, 125.708755, -5.5755253, 346.45825)
+
+[node name="tree229" parent="WorldBorder/Forest" unique_id=76422286 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.59999996, 0, 0, 0, 0.59999996, 0, 0, 0, 0.59999996, 107.73529, -2.018159, 346.45825)
+
+[node name="tree230" parent="WorldBorder/Forest" unique_id=448074518 instance=ExtResource("43_32sfa")]
+transform = Transform3D(0.54317445, 0, 0.8396199, 0, 1, 0, -0.8396199, 0, 0.54317445, 88.0981, 0.20959282, 348.3892)
+
+[node name="tree231" parent="WorldBorder/Forest" unique_id=1739315339 instance=ExtResource("44_titue")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 102.158066, 0.20959282, 347.0867)
+
+[node name="tree232" parent="WorldBorder/Forest" unique_id=1886454607 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.32590464, 0, 0.5037719, 0, 0.59999996, 0, -0.5037719, 0, 0.32590464, 95.88333, -5.5755253, 346.45825)
+
+[node name="tree233" parent="WorldBorder/Forest" unique_id=1636356643 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.32590464, 0, 0.5037719, 0, 0.59999996, 0, -0.5037719, 0, 0.32590464, 79.91301, -2.018159, 346.45825)
+
+[node name="tree234" parent="WorldBorder/Forest" unique_id=1026473565 instance=ExtResource("43_32sfa")]
+transform = Transform3D(0.54317445, 0, 0.8396199, 0, 1, 0, -0.8396199, 0, 0.54317445, 60.275818, 1.2278385, 348.3892)
+
+[node name="tree235" parent="WorldBorder/Forest" unique_id=1362220055 instance=ExtResource("44_titue")]
+transform = Transform3D(0.43453956, 0, 0.6716959, 0, 0.8, 0, -0.6716959, 0, 0.43453956, 74.335785, 0.019231796, 347.0867)
+
+[node name="tree236" parent="WorldBorder/Forest" unique_id=624132954 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.32590464, 0, 0.5037719, 0, 0.59999996, 0, -0.5037719, 0, 0.32590464, 68.06105, -5.5755253, 346.45825)
+
+[node name="tree237" parent="WorldBorder/Forest" unique_id=542055307 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.32590464, 0, 0.5037719, 0, 0.59999996, 0, -0.5037719, 0, 0.32590464, 50.245987, 5.4784994, 346.45825)
+
+[node name="tree238" parent="WorldBorder/Forest" unique_id=1974651091 instance=ExtResource("43_32sfa")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.60881, 1.7994528, 348.3892)
+
+[node name="tree239" parent="WorldBorder/Forest" unique_id=127041312 instance=ExtResource("44_titue")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 44.668762, 1.4292841, 347.0867)
+
+[node name="tree240" parent="WorldBorder/Forest" unique_id=133221678 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.59999996, 0, 0, 0, 0.59999996, 0, 0, 0, 0.59999996, 38.394028, 1.921133, 346.45825)
+
+[node name="tree241" parent="WorldBorder/Forest" unique_id=1179506427 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.59999996, 0, 0, 0, 0.59999996, 0, 0, 0, 0.59999996, 20.420578, -2.9591722, 346.45825)
+
+[node name="tree243" parent="WorldBorder/Forest" unique_id=1148968686 instance=ExtResource("44_titue")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 14.843338, 1.5212488, 347.0867)
+
+[node name="tree245" parent="WorldBorder/Forest" unique_id=63347725 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.5999987, 0, 0.0011938028, 0, 0.59999996, 0, -0.0011938028, 0, -0.5999987, 34.179123, 5.4784994, 350.076)
+
+[node name="tree247" parent="WorldBorder/Forest" unique_id=54877721 instance=ExtResource("44_titue")]
+transform = Transform3D(-0.7999984, 0, 0.001591742, 0, 0.79999995, 0, -0.001591742, 0, -0.7999984, 34.796432, 0.75954056, 355.65445)
+
+[node name="tree248" parent="WorldBorder/Forest" unique_id=867282172 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.5999987, 0, 0.0011938028, 0, 0.59999996, 0, -0.0011938028, 0, -0.5999987, 34.155502, 1.921133, 361.92792)
+
+[node name="tree251" parent="WorldBorder/Forest" unique_id=726612973 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.5835412, 0, -0.81208354, 0, 1, 0, 0.81208354, 0, -0.5835412, 248.23608, 1.4556103, 320.74835)
+
+[node name="tree252" parent="WorldBorder/Forest" unique_id=1216771154 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.35012472, 0, -0.4872501, 0, 0.59999996, 0, 0.4872501, 0, -0.35012472, 256.0213, -4.329508, 318.8174)
+
+[node name="tree253" parent="WorldBorder/Forest" unique_id=566175336 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.35012472, 0, -0.4872501, 0, 0.59999996, 0, 0.4872501, 0, -0.35012472, 238.2062, -0.77214146, 318.8174)
+
+[node name="tree254" parent="WorldBorder/Forest" unique_id=117773089 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.5835412, 0, -0.81208354, 0, 1, 0, 0.81208354, 0, -0.5835412, 239.77507, 1.4556103, 330.57248)
+
+[node name="tree255" parent="WorldBorder/Forest" unique_id=2054161536 instance=ExtResource("44_titue")]
+transform = Transform3D(-0.46683297, 0, -0.64966685, 0, 0.8, 0, 0.64966685, 0, -0.46683297, 253.83504, 1.4556103, 329.27)
+
+[node name="tree256" parent="WorldBorder/Forest" unique_id=345168589 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.35012472, 0, -0.4872501, 0, 0.59999996, 0, 0.4872501, 0, -0.35012472, 247.56029, -4.329508, 328.64154)
+
+[node name="tree257" parent="WorldBorder/Forest" unique_id=1044387491 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.35012472, 0, -0.4872501, 0, 0.59999996, 0, 0.4872501, 0, -0.35012472, 229.58684, -0.77214146, 328.64154)
+
+[node name="tree258" parent="WorldBorder/Forest" unique_id=1524671242 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.5835412, 0, -0.81208354, 0, 1, 0, 0.81208354, 0, -0.5835412, 202.94447, 1.4556103, 330.57248)
+
+[node name="tree259" parent="WorldBorder/Forest" unique_id=1109764694 instance=ExtResource("44_titue")]
+transform = Transform3D(-0.46683297, 0, -0.64966685, 0, 0.8, 0, 0.64966685, 0, -0.46683297, 217.00444, 1.4556103, 329.27)
+
+[node name="tree260" parent="WorldBorder/Forest" unique_id=164223460 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.35012472, 0, -0.4872501, 0, 0.59999996, 0, 0.4872501, 0, -0.35012472, 210.72972, -4.329508, 328.64154)
+
+[node name="tree261" parent="WorldBorder/Forest" unique_id=1453046222 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.35012472, 0, -0.4872501, 0, 0.59999996, 0, 0.4872501, 0, -0.35012472, 225.93343, -0.77214146, 318.61295)
+
+[node name="tree262" parent="WorldBorder/Forest" unique_id=1918621147 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.5835412, 0, -0.81208354, 0, 1, 0, 0.81208354, 0, -0.5835412, 199.29106, 1.4556103, 320.54388)
+
+[node name="tree263" parent="WorldBorder/Forest" unique_id=200798137 instance=ExtResource("44_titue")]
+transform = Transform3D(-0.46683297, 0, -0.64966685, 0, 0.8, 0, 0.64966685, 0, -0.46683297, 213.35103, 1.4556103, 319.2414)
+
+[node name="tree264" parent="WorldBorder/Forest" unique_id=1839349996 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.35012472, 0, -0.4872501, 0, 0.59999996, 0, 0.4872501, 0, -0.35012472, 207.07631, -4.329508, 318.61295)
+
+[node name="tree265" parent="WorldBorder/Forest" unique_id=1996993375 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.35012472, 0, -0.4872501, 0, 0.59999996, 0, 0.4872501, 0, -0.35012472, 189.26122, -0.77214146, 318.61295)
+
+[node name="tree266" parent="WorldBorder/Forest" unique_id=647013743 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.5835412, 0, -0.81208354, 0, 1, 0, 0.81208354, 0, -0.5835412, 169.62407, 1.4556103, 320.54388)
+
+[node name="tree267" parent="WorldBorder/Forest" unique_id=848810911 instance=ExtResource("44_titue")]
+transform = Transform3D(-0.46683297, 0, -0.64966685, 0, 0.8, 0, 0.64966685, 0, -0.46683297, 183.684, 1.4556103, 319.2414)
+
+[node name="tree268" parent="WorldBorder/Forest" unique_id=469346689 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.35012472, 0, -0.4872501, 0, 0.59999996, 0, 0.4872501, 0, -0.35012472, 177.40929, -4.329508, 318.61295)
+
+[node name="tree269" parent="WorldBorder/Forest" unique_id=495827538 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.35012472, 0, -0.4872501, 0, 0.59999996, 0, 0.4872501, 0, -0.35012472, 159.43584, -0.77214146, 318.61295)
+
+[node name="tree270" parent="WorldBorder/Forest" unique_id=1977457173 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.5835412, 0, -0.81208354, 0, 1, 0, 0.81208354, 0, -0.5835412, 139.79861, 1.4556103, 320.54388)
+
+[node name="tree271" parent="WorldBorder/Forest" unique_id=325166542 instance=ExtResource("44_titue")]
+transform = Transform3D(-0.46683297, 0, -0.64966685, 0, 0.8, 0, 0.64966685, 0, -0.46683297, 153.85857, 1.4556103, 319.2414)
+
+[node name="tree272" parent="WorldBorder/Forest" unique_id=2079309147 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.35012472, 0, -0.4872501, 0, 0.59999996, 0, 0.4872501, 0, -0.35012472, 147.58386, -4.329508, 318.61295)
+
+[node name="tree273" parent="WorldBorder/Forest" unique_id=1213152677 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.35012472, 0, -0.4872501, 0, 0.59999996, 0, 0.4872501, 0, -0.35012472, 173.26866, -8.2688, 328.64154)
+
+[node name="tree274" parent="WorldBorder/Forest" unique_id=1230823313 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.5835412, 0, -0.81208354, 0, 1, 0, 0.81208354, 0, -0.5835412, 153.63145, -6.041048, 330.57248)
+
+[node name="tree275" parent="WorldBorder/Forest" unique_id=3540505 instance=ExtResource("44_titue")]
+transform = Transform3D(-0.46683297, 0, -0.64966685, 0, 0.8, 0, 0.64966685, 0, -0.46683297, 167.69145, 1.4556103, 329.27)
+
+[node name="tree276" parent="WorldBorder/Forest" unique_id=1684977662 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.35012472, 0, -0.4872501, 0, 0.59999996, 0, 0.4872501, 0, -0.35012472, 161.41667, -11.826166, 328.64154)
+
+[node name="tree277" parent="WorldBorder/Forest" unique_id=857842336 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.35012472, 0, -0.4872501, 0, 0.59999996, 0, 0.4872501, 0, -0.35012472, 143.60162, -8.2688, 328.64154)
+
+[node name="tree278" parent="WorldBorder/Forest" unique_id=1380445327 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.5835412, 0, -0.81208354, 0, 1, 0, 0.81208354, 0, -0.5835412, 123.96445, -6.041048, 330.57248)
+
+[node name="tree279" parent="WorldBorder/Forest" unique_id=875387311 instance=ExtResource("44_titue")]
+transform = Transform3D(-0.46683297, 0, -0.64966685, 0, 0.8, 0, 0.64966685, 0, -0.46683297, 138.02441, 1.4556103, 329.27)
+
+[node name="tree280" parent="WorldBorder/Forest" unique_id=1170619664 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.35012472, 0, -0.4872501, 0, 0.59999996, 0, 0.4872501, 0, -0.35012472, 131.74966, -11.826166, 328.64154)
+
+[node name="tree281" parent="WorldBorder/Forest" unique_id=2036022094 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.35012472, 0, -0.4872501, 0, 0.59999996, 0, 0.4872501, 0, -0.35012472, 113.776215, -8.2688, 328.64154)
+
+[node name="tree282" parent="WorldBorder/Forest" unique_id=394252894 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.5835412, 0, -0.81208354, 0, 1, 0, 0.81208354, 0, -0.5835412, 94.13901, -6.041048, 330.57248)
+
+[node name="tree283" parent="WorldBorder/Forest" unique_id=2052397541 instance=ExtResource("44_titue")]
+transform = Transform3D(-0.2917706, 0, -0.40604177, 0, 0.5, 0, 0.40604177, 0, -0.2917706, 108.198975, -6.041048, 329.27)
+
+[node name="tree284" parent="WorldBorder/Forest" unique_id=2007836200 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.35012472, 0, -0.4872501, 0, 0.59999996, 0, 0.4872501, 0, -0.35012472, 101.924255, -11.826166, 328.64154)
+
+[node name="tree285" parent="WorldBorder/Forest" unique_id=1856637876 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.35012472, 0, -0.4872501, 0, 0.59999996, 0, 0.4872501, 0, -0.35012472, 85.95392, -8.2688, 328.64154)
+
+[node name="tree286" parent="WorldBorder/Forest" unique_id=170155737 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.5835412, 0, -0.81208354, 0, 1, 0, 0.81208354, 0, -0.5835412, 66.31674, 1.4556103, 330.57248)
+
+[node name="tree287" parent="WorldBorder/Forest" unique_id=98058968 instance=ExtResource("44_titue")]
+transform = Transform3D(-0.46683297, 0, -0.64966685, 0, 0.8, 0, 0.64966685, 0, -0.46683297, 80.37671, 1.4556103, 329.27)
+
+[node name="tree288" parent="WorldBorder/Forest" unique_id=640487150 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.35012472, 0, -0.4872501, 0, 0.59999996, 0, 0.4872501, 0, -0.35012472, 74.10196, -7.306466, 329.70004)
+
+[node name="tree289" parent="WorldBorder/Forest" unique_id=156010662 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.35012472, 0, -0.4872501, 0, 0.59999996, 0, 0.4872501, 0, -0.35012472, 56.286896, -8.2688, 328.64154)
+
+[node name="tree290" parent="WorldBorder/Forest" unique_id=1124406576 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.5835412, 0, -0.81208354, 0, 1, 0, 0.81208354, 0, -0.5835412, 36.649704, 1.4556103, 330.57248)
+
+[node name="tree291" parent="WorldBorder/Forest" unique_id=1970676253 instance=ExtResource("44_titue")]
+transform = Transform3D(-0.46683297, 0, -0.64966685, 0, 0.8, 0, 0.64966685, 0, -0.46683297, 50.709686, 1.4556103, 329.27)
+
+[node name="tree292" parent="WorldBorder/Forest" unique_id=1011072306 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.35012472, 0, -0.4872501, 0, 0.59999996, 0, 0.4872501, 0, -0.35012472, 44.434937, -4.329508, 328.64154)
+
+[node name="tree293" parent="WorldBorder/Forest" unique_id=843810680 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.35012472, 0, -0.4872501, 0, 0.59999996, 0, 0.4872501, 0, -0.35012472, 26.461472, -0.77214146, 328.64154)
+
+[node name="tree295" parent="WorldBorder/Forest" unique_id=564353308 instance=ExtResource("44_titue")]
+transform = Transform3D(-0.46683297, 0, -0.64966685, 0, 0.8, 0, 0.64966685, 0, -0.46683297, 20.884262, 1.4556103, 329.27)
+
+[node name="tree296" parent="WorldBorder/Forest" unique_id=1666049479 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.35012472, 0, -0.4872501, 0, 0.59999996, 0, 0.4872501, 0, -0.35012472, 14.609543, -4.329508, 328.64154)
+
+[node name="tree297" parent="WorldBorder/Forest" unique_id=2030778503 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.3501247, 0, -0.48725006, 0, 0.59999996, 0, 0.48725006, 0, -0.3501247, 40.220016, -0.77214146, 332.25928)
+
+[node name="tree298" parent="WorldBorder/Forest" unique_id=314113090 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.3501247, 0, -0.48725006, 0, 0.59999996, 0, 0.48725006, 0, -0.3501247, 40.196396, -4.329508, 344.1112)
+
+[node name="tree158" parent="WorldBorder/Forest" unique_id=1605755140 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.59999996, 0, 0, 0, 0.59999996, 0, 0, 0, 0.59999996, -21.097656, 5.4784994, 346.45825)
+
+[node name="tree299" parent="WorldBorder/Forest" unique_id=1778529364 instance=ExtResource("43_32sfa")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40.734863, 7.706251, 348.3892)
+
+[node name="tree300" parent="WorldBorder/Forest" unique_id=929085190 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.59999996, 0, 0, 0, 0.59999996, 0, 0, 0, 0.59999996, -32.949585, 1.921133, 346.45825)
+
+[node name="tree301" parent="WorldBorder/Forest" unique_id=1353862453 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.59999996, 0, 0, 0, 0.59999996, 0, 0, 0, 0.59999996, -50.764694, 5.4784994, 346.45825)
+
+[node name="tree302" parent="WorldBorder/Forest" unique_id=1900880786 instance=ExtResource("43_32sfa")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -70.40187, 7.706251, 348.3892)
+
+[node name="tree303" parent="WorldBorder/Forest" unique_id=365507645 instance=ExtResource("44_titue")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, -56.341904, -0.601594, 347.0867)
+
+[node name="tree304" parent="WorldBorder/Forest" unique_id=1609800247 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.59999996, 0, 0, 0, 0.59999996, 0, 0, 0, 0.59999996, -62.616653, 1.921133, 346.45825)
+
+[node name="tree305" parent="WorldBorder/Forest" unique_id=1172311524 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.59999996, 0, 0, 0, 0.59999996, 0, 0, 0, 0.59999996, -80.5901, 5.4784994, 346.45825)
+
+[node name="tree306" parent="WorldBorder/Forest" unique_id=113042835 instance=ExtResource("43_32sfa")]
+transform = Transform3D(0.36487675, 0, -0.93105584, 0, 1, 0, 0.93105584, 0, 0.36487675, -100.22731, 7.706251, 348.3892)
+
+[node name="tree307" parent="WorldBorder/Forest" unique_id=1018391463 instance=ExtResource("44_titue")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, -86.16731, 1.7931175, 347.0867)
+
+[node name="tree308" parent="WorldBorder/Forest" unique_id=1252272705 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.59999996, 0, 0, 0, 0.59999996, 0, 0, 0, 0.59999996, -92.44206, 1.921133, 350.658)
+
+[node name="tree309" parent="WorldBorder/Forest" unique_id=1034702512 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.21892604, 0, -0.55863345, 0, 0.59999996, 0, 0.55863345, 0, 0.21892604, -84.243515, 5.4784994, 340.6294)
+
+[node name="tree310" parent="WorldBorder/Forest" unique_id=357903169 instance=ExtResource("43_32sfa")]
+transform = Transform3D(0.36487675, 0, -0.93105584, 0, 1, 0, 0.93105584, 0, 0.36487675, -103.88072, 7.706251, 342.56033)
+
+[node name="tree311" parent="WorldBorder/Forest" unique_id=203227829 instance=ExtResource("44_titue")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, -89.820755, 7.706251, 337.0581)
+
+[node name="tree312" parent="WorldBorder/Forest" unique_id=2126469735 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.21892604, 0, -0.55863345, 0, 0.59999996, 0, 0.55863345, 0, 0.21892604, -96.095474, 1.921133, 340.6294)
+
+[node name="tree313" parent="WorldBorder/Forest" unique_id=1849611927 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.21892604, 0, -0.55863345, 0, 0.59999996, 0, 0.55863345, 0, 0.21892604, -113.91054, 5.4784994, 340.6294)
+
+[node name="tree314" parent="WorldBorder/Forest" unique_id=1918484920 instance=ExtResource("43_32sfa")]
+transform = Transform3D(0.36487675, 0, -0.93105584, 0, 1, 0, 0.93105584, 0, 0.36487675, -133.54771, 7.706251, 338.3606)
+
+[node name="tree315" parent="WorldBorder/Forest" unique_id=1163390852 instance=ExtResource("44_titue")]
+transform = Transform3D(0.2919014, 0, -0.7448447, 0, 0.8, 0, 0.7448447, 0, 0.2919014, -119.48778, 0.31757164, 341.25784)
+
+[node name="tree316" parent="WorldBorder/Forest" unique_id=1426291933 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.21892604, 0, -0.55863345, 0, 0.59999996, 0, 0.55863345, 0, 0.21892604, -125.7625, 1.921133, 340.6294)
+
+[node name="tree317" parent="WorldBorder/Forest" unique_id=1101996066 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.21892604, 0, -0.55863345, 0, 0.59999996, 0, 0.55863345, 0, 0.21892604, -143.73595, 5.4784994, 336.42966)
+
+[node name="tree318" parent="WorldBorder/Forest" unique_id=1309329713 instance=ExtResource("43_32sfa")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -163.37315, 7.706251, 338.3606)
+
+[node name="tree319" parent="WorldBorder/Forest" unique_id=1506311301 instance=ExtResource("44_titue")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, -149.31319, 7.706251, 337.0581)
+
+[node name="tree320" parent="WorldBorder/Forest" unique_id=1402105881 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.59999996, 0, 0, 0, 0.59999996, 0, 0, 0, 0.59999996, -155.5879, 1.921133, 336.42966)
+
+[node name="tree321" parent="WorldBorder/Forest" unique_id=1056940613 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.21892604, 0, -0.55863345, 0, 0.59999996, 0, 0.55863345, 0, 0.21892604, -129.90312, 5.4784994, 350.658)
+
+[node name="tree322" parent="WorldBorder/Forest" unique_id=1370554389 instance=ExtResource("43_32sfa")]
+transform = Transform3D(0.36487675, 0, -0.93105584, 0, 1, 0, 0.93105584, 0, 0.36487675, -149.54031, 7.706251, 348.3892)
+
+[node name="tree323" parent="WorldBorder/Forest" unique_id=2119777097 instance=ExtResource("44_titue")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, -135.48036, 1.4302044, 347.0867)
+
+[node name="tree324" parent="WorldBorder/Forest" unique_id=1776749866 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.21892604, 0, -0.55863345, 0, 0.59999996, 0, 0.55863345, 0, 0.21892604, -141.75508, 1.921133, 346.45825)
+
+[node name="tree325" parent="WorldBorder/Forest" unique_id=944164323 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.59999996, 0, 0, 0, 0.59999996, 0, 0, 0, 0.59999996, -159.57014, 5.4784994, 346.45825)
+
+[node name="tree326" parent="WorldBorder/Forest" unique_id=2086138284 instance=ExtResource("43_32sfa")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -179.20734, 1.1215286, 348.3892)
+
+[node name="tree327" parent="WorldBorder/Forest" unique_id=369849753 instance=ExtResource("44_titue")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, -165.14737, -0.28294563, 347.0867)
+
+[node name="tree328" parent="WorldBorder/Forest" unique_id=1691995129 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.59999996, 0, 0, 0, 0.59999996, 0, 0, 0, 0.59999996, -171.4221, 1.921133, 346.45825)
+
+[node name="tree329" parent="WorldBorder/Forest" unique_id=106994081 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.59999996, 0, 0, 0, 0.59999996, 0, 0, 0, 0.59999996, -189.39557, 5.4784994, 346.45825)
+
+[node name="tree330" parent="WorldBorder/Forest" unique_id=1004731052 instance=ExtResource("43_32sfa")]
+transform = Transform3D(0.54317445, 0, 0.8396199, 0, 1, 0, -0.8396199, 0, 0.54317445, -209.03276, -3.3796177, 348.3892)
+
+[node name="tree331" parent="WorldBorder/Forest" unique_id=239682926 instance=ExtResource("44_titue")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -194.9728, -0.27959728, 347.0867)
+
+[node name="tree332" parent="WorldBorder/Forest" unique_id=286451429 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.32590464, 0, 0.5037719, 0, 0.59999996, 0, -0.5037719, 0, 0.32590464, -201.24753, 1.921133, 346.45825)
+
+[node name="tree333" parent="WorldBorder/Forest" unique_id=1912195495 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.32590464, 0, 0.5037719, 0, 0.59999996, 0, -0.5037719, 0, 0.32590464, -217.21785, 5.4784994, 346.45825)
+
+[node name="tree334" parent="WorldBorder/Forest" unique_id=1401443585 instance=ExtResource("43_32sfa")]
+transform = Transform3D(0.54317445, 0, 0.8396199, 0, 1, 0, -0.8396199, 0, 0.54317445, -236.85504, -3.3930626, 348.3892)
+
+[node name="tree335" parent="WorldBorder/Forest" unique_id=1378621949 instance=ExtResource("44_titue")]
+transform = Transform3D(0.43453956, 0, 0.6716959, 0, 0.8, 0, -0.6716959, 0, 0.43453956, -222.79507, -2.1904726, 347.0867)
+
+[node name="tree336" parent="WorldBorder/Forest" unique_id=151885659 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.32590464, 0, 0.5037719, 0, 0.59999996, 0, -0.5037719, 0, 0.32590464, -229.06981, 1.921133, 346.45825)
+
+[node name="tree337" parent="WorldBorder/Forest" unique_id=398267520 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.32590464, 0, 0.5037719, 0, 0.59999996, 0, -0.5037719, 0, 0.32590464, -246.88487, 5.4784994, 346.45825)
+
+[node name="tree338" parent="WorldBorder/Forest" unique_id=876644830 instance=ExtResource("43_32sfa")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -266.52203, 7.706251, 348.3892)
+
+[node name="tree339" parent="WorldBorder/Forest" unique_id=170074967 instance=ExtResource("44_titue")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, -252.4621, 7.706251, 347.0867)
+
+[node name="tree340" parent="WorldBorder/Forest" unique_id=1049173193 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.59999996, 0, 0, 0, 0.59999996, 0, 0, 0, 0.59999996, -258.73682, 1.921133, 346.45825)
+
+[node name="tree341" parent="WorldBorder/Forest" unique_id=818504834 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.59999996, 0, 0, 0, 0.59999996, 0, 0, 0, 0.59999996, -276.71027, 5.4784994, 346.45825)
+
+[node name="tree342" parent="WorldBorder/Forest" unique_id=349072817 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.5999987, 0, 0.0011938028, 0, 0.59999996, 0, -0.0011938028, 0, -0.5999987, -262.95172, 5.4784994, 350.076)
+
+[node name="tree343" parent="WorldBorder/Forest" unique_id=621074118 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.99999803, 0, 0.00198967, 0, 1, 0, -0.00198967, 0, -0.99999803, -261.05988, 4.9242764, 369.71695)
+
+[node name="tree344" parent="WorldBorder/Forest" unique_id=1703497822 instance=ExtResource("44_titue")]
+transform = Transform3D(-0.7999984, 0, 0.001591742, 0, 0.79999995, 0, -0.001591742, 0, -0.7999984, -262.3344, 7.706251, 355.65445)
+
+[node name="tree345" parent="WorldBorder/Forest" unique_id=85344740 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.5999987, 0, 0.0011938028, 0, 0.59999996, 0, -0.0011938028, 0, -0.5999987, -262.97534, 1.921133, 361.92792)
+
+[node name="tree346" parent="WorldBorder/Forest" unique_id=683828220 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.5999987, 0, 0.0011938028, 0, 0.59999996, 0, -0.0011938028, 0, -0.5999987, -263.01074, 5.4784994, 379.74295)
+
+[node name="tree347" parent="WorldBorder/Forest" unique_id=532552924 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.5835412, 0, -0.81208354, 0, 1, 0, 0.81208354, 0, -0.5835412, -34.69391, 1.4556103, 330.57248)
+
+[node name="tree348" parent="WorldBorder/Forest" unique_id=1753726214 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.35012472, 0, -0.4872501, 0, 0.59999996, 0, 0.4872501, 0, -0.35012472, -26.908691, -4.329508, 328.64154)
+
+[node name="tree349" parent="WorldBorder/Forest" unique_id=183635959 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.35012472, 0, -0.4872501, 0, 0.59999996, 0, 0.4872501, 0, -0.35012472, -44.72377, -0.77214146, 328.64154)
+
+[node name="tree350" parent="WorldBorder/Forest" unique_id=1059929811 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.5835412, 0, -0.81208354, 0, 1, 0, 0.81208354, 0, -0.5835412, -64.36095, 1.4556103, 330.57248)
+
+[node name="tree351" parent="WorldBorder/Forest" unique_id=1855614492 instance=ExtResource("44_titue")]
+transform = Transform3D(-0.46683297, 0, -0.64966685, 0, 0.8, 0, 0.64966685, 0, -0.46683297, -50.30098, 1.4556103, 329.27)
+
+[node name="tree352" parent="WorldBorder/Forest" unique_id=1523228151 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.35012472, 0, -0.4872501, 0, 0.59999996, 0, 0.4872501, 0, -0.35012472, -56.57573, -4.329508, 328.64154)
+
+[node name="tree353" parent="WorldBorder/Forest" unique_id=1790232437 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.35012472, 0, -0.4872501, 0, 0.59999996, 0, 0.4872501, 0, -0.35012472, -74.54918, -0.77214146, 332.84128)
+
+[node name="tree354" parent="WorldBorder/Forest" unique_id=1468767275 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.5835412, 0, -0.81208354, 0, 1, 0, 0.81208354, 0, -0.5835412, -94.186386, 1.4556103, 334.77222)
+
+[node name="tree355" parent="WorldBorder/Forest" unique_id=916689686 instance=ExtResource("44_titue")]
+transform = Transform3D(-0.46683297, 0, -0.64966685, 0, 0.8, 0, 0.64966685, 0, -0.46683297, -80.12642, 1.4556103, 329.27)
+
+[node name="tree356" parent="WorldBorder/Forest" unique_id=54260077 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.35012472, 0, -0.4872501, 0, 0.59999996, 0, 0.4872501, 0, -0.35012472, -86.40114, -4.329508, 332.84128)
+
+[node name="tree357" parent="WorldBorder/Forest" unique_id=1973060406 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.35012472, 0, -0.4872501, 0, 0.59999996, 0, 0.4872501, 0, -0.35012472, -78.20259, -0.77214146, 322.81268)
+
+[node name="tree358" parent="WorldBorder/Forest" unique_id=779112778 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.5835412, 0, -0.81208354, 0, 1, 0, 0.81208354, 0, -0.5835412, -97.8398, 1.4556103, 324.74362)
+
+[node name="tree359" parent="WorldBorder/Forest" unique_id=1258651347 instance=ExtResource("44_titue")]
+transform = Transform3D(-0.46683297, 0, -0.64966685, 0, 0.8, 0, 0.64966685, 0, -0.46683297, -83.77983, 1.4556103, 323.44113)
+
+[node name="tree360" parent="WorldBorder/Forest" unique_id=775346947 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.35012472, 0, -0.4872501, 0, 0.59999996, 0, 0.4872501, 0, -0.35012472, -90.05455, -4.329508, 322.81268)
+
+[node name="tree361" parent="WorldBorder/Forest" unique_id=1231310014 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.35012472, 0, -0.4872501, 0, 0.59999996, 0, 0.4872501, 0, -0.35012472, -107.869644, -0.77214146, 322.81268)
+
+[node name="tree362" parent="WorldBorder/Forest" unique_id=1058320184 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.5835412, 0, -0.81208354, 0, 1, 0, 0.81208354, 0, -0.5835412, -127.50679, 1.4556103, 324.74362)
+
+[node name="tree363" parent="WorldBorder/Forest" unique_id=1518323941 instance=ExtResource("44_titue")]
+transform = Transform3D(-0.46683297, 0, -0.64966685, 0, 0.8, 0, 0.64966685, 0, -0.46683297, -113.44685, 1.4556103, 323.44113)
+
+[node name="tree364" parent="WorldBorder/Forest" unique_id=1414380812 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.35012472, 0, -0.4872501, 0, 0.59999996, 0, 0.4872501, 0, -0.35012472, -119.72157, -4.329508, 322.81268)
+
+[node name="tree365" parent="WorldBorder/Forest" unique_id=2085692971 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.35012472, 0, -0.4872501, 0, 0.59999996, 0, 0.4872501, 0, -0.35012472, -137.69502, -0.77214146, 322.81268)
+
+[node name="tree366" parent="WorldBorder/Forest" unique_id=1961436558 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.5835412, 0, -0.81208354, 0, 1, 0, 0.81208354, 0, -0.5835412, -157.33224, 1.4556103, 320.54388)
+
+[node name="tree367" parent="WorldBorder/Forest" unique_id=371189470 instance=ExtResource("44_titue")]
+transform = Transform3D(-0.46683297, 0, -0.64966685, 0, 0.8, 0, 0.64966685, 0, -0.46683297, -143.2723, 1.4556103, 319.2414)
+
+[node name="tree368" parent="WorldBorder/Forest" unique_id=569063027 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.35012472, 0, -0.4872501, 0, 0.59999996, 0, 0.4872501, 0, -0.35012472, -149.547, -4.329508, 318.61295)
+
+[node name="tree369" parent="WorldBorder/Forest" unique_id=527450233 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.35012472, 0, -0.4872501, 0, 0.59999996, 0, 0.4872501, 0, -0.35012472, -123.8622, -0.77214146, 332.84128)
+
+[node name="tree370" parent="WorldBorder/Forest" unique_id=187922856 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.5835412, 0, -0.81208354, 0, 1, 0, 0.81208354, 0, -0.5835412, -143.4994, 1.4556103, 330.57248)
+
+[node name="tree371" parent="WorldBorder/Forest" unique_id=595932160 instance=ExtResource("44_titue")]
+transform = Transform3D(-0.46683297, 0, -0.64966685, 0, 0.8, 0, 0.64966685, 0, -0.46683297, -129.4394, 1.4556103, 329.27)
+
+[node name="tree372" parent="WorldBorder/Forest" unique_id=1079541130 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.35012472, 0, -0.4872501, 0, 0.59999996, 0, 0.4872501, 0, -0.35012472, -135.71419, -4.329508, 332.84128)
+
+[node name="tree373" parent="WorldBorder/Forest" unique_id=348264596 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.35012472, 0, -0.4872501, 0, 0.59999996, 0, 0.4872501, 0, -0.35012472, -153.52924, -0.77214146, 328.64154)
+
+[node name="tree374" parent="WorldBorder/Forest" unique_id=365577085 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.5835412, 0, -0.81208354, 0, 1, 0, 0.81208354, 0, -0.5835412, -173.16641, 1.4556103, 330.57248)
+
+[node name="tree375" parent="WorldBorder/Forest" unique_id=1311813398 instance=ExtResource("44_titue")]
+transform = Transform3D(-0.46683297, 0, -0.64966685, 0, 0.8, 0, 0.64966685, 0, -0.46683297, -159.10645, 1.4556103, 329.27)
+
+[node name="tree376" parent="WorldBorder/Forest" unique_id=1537624318 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.35012472, 0, -0.4872501, 0, 0.59999996, 0, 0.4872501, 0, -0.35012472, -165.3812, -4.329508, 328.64154)
+
+[node name="tree377" parent="WorldBorder/Forest" unique_id=343349697 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.35012472, 0, -0.4872501, 0, 0.59999996, 0, 0.4872501, 0, -0.35012472, -183.35464, -0.77214146, 328.64154)
+
+[node name="tree378" parent="WorldBorder/Forest" unique_id=1986148770 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.5835412, 0, -0.81208354, 0, 1, 0, 0.81208354, 0, -0.5835412, -202.99185, 1.4556103, 330.57248)
+
+[node name="tree379" parent="WorldBorder/Forest" unique_id=739707313 instance=ExtResource("44_titue")]
+transform = Transform3D(-0.2917706, 0, -0.40604177, 0, 0.5, 0, 0.40604177, 0, -0.2917706, -188.93188, 1.4556103, 329.27)
+
+[node name="tree380" parent="WorldBorder/Forest" unique_id=112885461 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.35012472, 0, -0.4872501, 0, 0.59999996, 0, 0.4872501, 0, -0.35012472, -195.2066, -4.329508, 328.64154)
+
+[node name="tree381" parent="WorldBorder/Forest" unique_id=1616010270 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.35012472, 0, -0.4872501, 0, 0.59999996, 0, 0.4872501, 0, -0.35012472, -211.17694, -0.77214146, 328.64154)
+
+[node name="tree382" parent="WorldBorder/Forest" unique_id=1487517862 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.5835412, 0, -0.81208354, 0, 1, 0, 0.81208354, 0, -0.5835412, -230.81412, 1.4556103, 330.57248)
+
+[node name="tree383" parent="WorldBorder/Forest" unique_id=1150475622 instance=ExtResource("44_titue")]
+transform = Transform3D(-0.46683297, 0, -0.64966685, 0, 0.8, 0, 0.64966685, 0, -0.46683297, -216.75415, 1.4556103, 329.27)
+
+[node name="tree384" parent="WorldBorder/Forest" unique_id=1742155762 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.35012472, 0, -0.4872501, 0, 0.59999996, 0, 0.4872501, 0, -0.35012472, -223.0289, -4.329508, 328.64154)
+
+[node name="tree385" parent="WorldBorder/Forest" unique_id=363434634 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.35012472, 0, -0.4872501, 0, 0.59999996, 0, 0.4872501, 0, -0.35012472, -240.84396, -0.77214146, 328.64154)
+
+[node name="tree386" parent="WorldBorder/Forest" unique_id=1725779459 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.5835412, 0, -0.81208354, 0, 1, 0, 0.81208354, 0, -0.5835412, -260.48114, 1.4556103, 330.57248)
+
+[node name="tree387" parent="WorldBorder/Forest" unique_id=1552792955 instance=ExtResource("44_titue")]
+transform = Transform3D(-0.46683297, 0, -0.64966685, 0, 0.8, 0, 0.64966685, 0, -0.46683297, -246.42117, 1.4556103, 329.27)
+
+[node name="tree388" parent="WorldBorder/Forest" unique_id=1965205616 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.35012472, 0, -0.4872501, 0, 0.59999996, 0, 0.4872501, 0, -0.35012472, -252.69592, -4.329508, 328.64154)
+
+[node name="tree389" parent="WorldBorder/Forest" unique_id=1183810966 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.35012472, 0, -0.4872501, 0, 0.59999996, 0, 0.4872501, 0, -0.35012472, -270.66937, -0.77214146, 328.64154)
+
+[node name="tree390" parent="WorldBorder/Forest" unique_id=525062519 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.3501247, 0, -0.48725006, 0, 0.59999996, 0, 0.48725006, 0, -0.3501247, -256.91083, -0.77214146, 332.25928)
+
+[node name="tree391" parent="WorldBorder/Forest" unique_id=386561949 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.3501247, 0, -0.48725006, 0, 0.59999996, 0, 0.48725006, 0, -0.3501247, -256.93445, -4.329508, 344.1112)
+
+[node name="tree392" parent="WorldBorder/Forest" unique_id=1379249459 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.5527112, 0, 0.23347436, 0, 0.59999996, 0, -0.23347436, 0, 0.5527112, -24.802591, 1.921133, 346.45825)
+
+[node name="tree393" parent="WorldBorder/Forest" unique_id=1288587028 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.5527112, 0, 0.23347436, 0, 0.59999996, 0, -0.23347436, 0, 0.5527112, -42.6177, 5.4784994, 346.45825)
+
+[node name="tree394" parent="WorldBorder/Forest" unique_id=1215695609 instance=ExtResource("43_32sfa")]
+transform = Transform3D(0.9211854, 0, 0.38912395, 0, 1, 0, -0.38912395, 0, 0.9211854, -26.546915, 1.4556103, 330.57248)
+
+[node name="tree395" parent="WorldBorder/Forest" unique_id=1428679644 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.5527112, 0, 0.23347436, 0, 0.59999996, 0, -0.23347436, 0, 0.5527112, -18.761698, -4.329508, 328.64154)
+
+[node name="tree396" parent="WorldBorder/Forest" unique_id=1351624114 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.5527112, 0, 0.23347436, 0, 0.59999996, 0, -0.23347436, 0, 0.5527112, -36.576775, -0.77214146, 328.64154)
+
+[node name="tree246" parent="WorldBorder/Forest" unique_id=902049501 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.99999803, 0, 0.00198967, 0, 1, 0, -0.00198967, 0, -0.99999803, -262.0008, -2.7819748, -256.3755)
+
+[node name="tree249" parent="WorldBorder/Forest" unique_id=1063478286 instance=ExtResource("44_titue")]
+transform = Transform3D(0.79121274, 0, 0.118247524, 0, 0.79999995, 0, -0.118247524, 0, 0.79121274, -263.27533, 0, -241.24265)
+
+[node name="tree250" parent="WorldBorder/Forest" unique_id=833892937 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.5999987, 0, 0.0011938028, 0, 0.59999996, 0, -0.0011938028, 0, -0.5999987, -263.91626, -5.785118, -264.16452)
+
+[node name="tree294" parent="WorldBorder/Forest" unique_id=1941042298 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.5999987, 0, 0.0011938028, 0, 0.59999996, 0, -0.0011938028, 0, -0.5999987, -263.91626, -0.023695946, -229.91998)
+
+[node name="tree397" parent="WorldBorder/Forest" unique_id=1867108791 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-1.1999977, 0, 0.0023877034, 0, 1.2, 0, -0.0023877034, 0, -1.1999977, -277.27356, -2.7819748, -281.74994)
+
+[node name="tree398" parent="WorldBorder/Forest" unique_id=1284301537 instance=ExtResource("44_titue")]
+transform = Transform3D(1.1868191, 0, 0.17737125, 0, 1.2, 0, -0.17737125, 0, 1.1868191, -278.5481, 0, -266.61713)
+
+[node name="tree411" parent="WorldBorder/Forest" unique_id=1669103840 instance=ExtResource("44_titue")]
+transform = Transform3D(1.1868191, 0, 0.17737125, 0, 1.2, 0, -0.17737125, 0, 1.1868191, -278.5481, 0, -192.30017)
+
+[node name="tree399" parent="WorldBorder/Forest" unique_id=165758932 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-1.1999977, 0, 0.0023877034, 0, 1.2, 0, -0.0023877034, 0, -1.1999977, -279.18903, -5.785118, -289.539)
+
+[node name="tree400" parent="WorldBorder/Forest" unique_id=1249580176 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-1.1999977, 0, 0.0023877034, 0, 1.2, 0, -0.0023877034, 0, -1.1999977, -279.18903, -0.023695946, -255.29445)
+
+[node name="tree401" parent="WorldBorder/Forest" unique_id=885653367 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.99999803, 0, 0.00198967, 0, 1, 0, -0.00198967, 0, -0.99999803, -262.0008, -2.7819748, -228.58435)
+
+[node name="tree402" parent="WorldBorder/Forest" unique_id=72191638 instance=ExtResource("44_titue")]
+transform = Transform3D(0.79121274, 0, 0.118247524, 0, 0.79999995, 0, -0.118247524, 0, 0.79121274, -263.27533, 0, -213.4515)
+
+[node name="tree403" parent="WorldBorder/Forest" unique_id=1708133596 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.5999987, 0, 0.0011938028, 0, 0.59999996, 0, -0.0011938028, 0, -0.5999987, -263.91626, -0.023695946, -202.12885)
+
+[node name="tree404" parent="WorldBorder/Forest" unique_id=1613498605 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.99999803, 0, 0.00198967, 0, 1, 0, -0.00198967, 0, -0.99999803, -262.0008, -2.7819748, -184.6784)
+
+[node name="tree405" parent="WorldBorder/Forest" unique_id=501051887 instance=ExtResource("44_titue")]
+transform = Transform3D(0.79121274, 0, 0.118247524, 0, 0.79999995, 0, -0.118247524, 0, 0.79121274, -263.27533, 0, -169.54556)
+
+[node name="tree406" parent="WorldBorder/Forest" unique_id=1103900191 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.5999987, 0, 0.0011938028, 0, 0.59999996, 0, -0.0011938028, 0, -0.5999987, -263.91626, -5.785118, -192.46744)
+
+[node name="tree407" parent="WorldBorder/Forest" unique_id=1971562486 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.5999987, 0, 0.0011938028, 0, 0.59999996, 0, -0.0011938028, 0, -0.5999987, -263.91626, -0.023695946, -158.2229)
+
+[node name="tree408" parent="WorldBorder/Forest" unique_id=2105833012 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-1.1999977, 0, 0.0023877034, 0, 1.2, 0, -0.0023877034, 0, -1.1999977, -277.27356, -2.7819748, -210.05286)
+
+[node name="tree409" parent="WorldBorder/Forest" unique_id=336865888 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-1.1999977, 0, 0.0023877034, 0, 1.2, 0, -0.0023877034, 0, -1.1999977, -279.18903, -5.785118, -217.84192)
+
+[node name="tree410" parent="WorldBorder/Forest" unique_id=858906393 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-1.1999977, 0, 0.0023877034, 0, 1.2, 0, -0.0023877034, 0, -1.1999977, -279.18903, -0.023695946, -183.59737)
+
+[node name="tree412" parent="WorldBorder/Forest" unique_id=1004633578 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.99999803, 0, 0.00198967, 0, 1, 0, -0.00198967, 0, -0.99999803, -262.0008, -2.7819748, -138.68196)
+
+[node name="tree413" parent="WorldBorder/Forest" unique_id=17666962 instance=ExtResource("44_titue")]
+transform = Transform3D(0.79121274, 0, 0.118247524, 0, 0.79999995, 0, -0.118247524, 0, 0.79121274, -263.27533, 0, -123.54912)
+
+[node name="tree414" parent="WorldBorder/Forest" unique_id=688076787 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.5999987, 0, 0.0011938028, 0, 0.59999996, 0, -0.0011938028, 0, -0.5999987, -263.91626, -5.785118, -146.471)
+
+[node name="tree415" parent="WorldBorder/Forest" unique_id=1001833407 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.5999987, 0, 0.0011938028, 0, 0.59999996, 0, -0.0011938028, 0, -0.5999987, -263.91626, -0.023695946, -112.226456)
+
+[node name="tree416" parent="WorldBorder/Forest" unique_id=2100398523 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.99999803, 0, 0.00198967, 0, 1, 0, -0.00198967, 0, -0.99999803, -262.0008, -2.7819748, -94.77602)
+
+[node name="tree417" parent="WorldBorder/Forest" unique_id=1927491569 instance=ExtResource("44_titue")]
+transform = Transform3D(0.79121274, 0, 0.118247524, 0, 0.79999995, 0, -0.118247524, 0, 0.79121274, -263.27533, 0, -79.64317)
+
+[node name="tree418" parent="WorldBorder/Forest" unique_id=540510507 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.5999987, 0, 0.0011938028, 0, 0.59999996, 0, -0.0011938028, 0, -0.5999987, -263.91626, -5.785118, -102.56505)
+
+[node name="tree419" parent="WorldBorder/Forest" unique_id=1761605810 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.5999987, 0, 0.0011938028, 0, 0.59999996, 0, -0.0011938028, 0, -0.5999987, -263.91626, -0.023695946, -68.32051)
+
+[node name="tree420" parent="WorldBorder/Forest" unique_id=676879287 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-1.1999977, 0, 0.0023877034, 0, 1.2, 0, -0.0023877034, 0, -1.1999977, -277.27356, -2.7819748, -120.15047)
+
+[node name="tree421" parent="WorldBorder/Forest" unique_id=103036113 instance=ExtResource("44_titue")]
+transform = Transform3D(1.1868191, 0, 0.17737125, 0, 1.2, 0, -0.17737125, 0, 1.1868191, -278.5481, 0, -105.017654)
+
+[node name="tree422" parent="WorldBorder/Forest" unique_id=1936187224 instance=ExtResource("44_titue")]
+transform = Transform3D(1.1868191, 0, 0.17737125, 0, 1.2, 0, -0.17737125, 0, 1.1868191, -278.5481, 0, -30.700699)
+
+[node name="tree423" parent="WorldBorder/Forest" unique_id=1421982179 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-1.1999977, 0, 0.0023877034, 0, 1.2, 0, -0.0023877034, 0, -1.1999977, -279.18903, -5.785118, -127.93953)
+
+[node name="tree424" parent="WorldBorder/Forest" unique_id=940947580 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-1.1999977, 0, 0.0023877034, 0, 1.2, 0, -0.0023877034, 0, -1.1999977, -279.18903, -0.023695946, -93.69498)
+
+[node name="tree425" parent="WorldBorder/Forest" unique_id=1362646145 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.99999803, 0, 0.00198967, 0, 1, 0, -0.00198967, 0, -0.99999803, -262.0008, -2.7819748, -66.98488)
+
+[node name="tree426" parent="WorldBorder/Forest" unique_id=1168826187 instance=ExtResource("44_titue")]
+transform = Transform3D(0.79121274, 0, 0.118247524, 0, 0.79999995, 0, -0.118247524, 0, 0.79121274, -263.27533, 0, -51.852036)
+
+[node name="tree427" parent="WorldBorder/Forest" unique_id=1168874042 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.5999987, 0, 0.0011938028, 0, 0.59999996, 0, -0.0011938028, 0, -0.5999987, -263.91626, -0.023695946, -40.529373)
+
+[node name="tree428" parent="WorldBorder/Forest" unique_id=1348168522 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.99999803, 0, 0.00198967, 0, 1, 0, -0.00198967, 0, -0.99999803, -262.0008, -2.7819748, -23.078934)
+
+[node name="tree429" parent="WorldBorder/Forest" unique_id=613441248 instance=ExtResource("44_titue")]
+transform = Transform3D(0.79121274, 0, 0.118247524, 0, 0.79999995, 0, -0.118247524, 0, 0.79121274, -263.27533, 0, -7.9460907)
+
+[node name="tree430" parent="WorldBorder/Forest" unique_id=1510772779 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.5999987, 0, 0.0011938028, 0, 0.59999996, 0, -0.0011938028, 0, -0.5999987, -263.91626, -5.785118, -30.867966)
+
+[node name="tree431" parent="WorldBorder/Forest" unique_id=1552335446 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.5999987, 0, 0.0011938028, 0, 0.59999996, 0, -0.0011938028, 0, -0.5999987, -263.91626, -0.023695946, 3.3765717)
+
+[node name="tree432" parent="WorldBorder/Forest" unique_id=546505210 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-1.1999977, 0, 0.0023877034, 0, 1.2, 0, -0.0023877034, 0, -1.1999977, -277.27356, -2.7819748, -48.453384)
+
+[node name="tree433" parent="WorldBorder/Forest" unique_id=1791166575 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-1.1999977, 0, 0.0023877034, 0, 1.2, 0, -0.0023877034, 0, -1.1999977, -279.18903, -5.785118, -56.242447)
+
+[node name="tree434" parent="WorldBorder/Forest" unique_id=1797542083 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-1.1999977, 0, 0.0023877034, 0, 1.2, 0, -0.0023877034, 0, -1.1999977, -279.18903, -0.023695946, -21.997894)
+
+[node name="tree435" parent="WorldBorder/Forest" unique_id=1818553647 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.99999803, 0, 0.00198967, 0, 1, 0, -0.00198967, 0, -0.99999803, -262.0008, -2.7819748, 17.500183)
+
+[node name="tree436" parent="WorldBorder/Forest" unique_id=1078566226 instance=ExtResource("44_titue")]
+transform = Transform3D(0.79121274, 0, 0.118247524, 0, 0.79999995, 0, -0.118247524, 0, 0.79121274, -263.27533, 0, 32.633026)
+
+[node name="tree437" parent="WorldBorder/Forest" unique_id=1068295010 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.5999987, 0, 0.0011938028, 0, 0.59999996, 0, -0.0011938028, 0, -0.5999987, -263.91626, -5.785118, 9.711151)
+
+[node name="tree438" parent="WorldBorder/Forest" unique_id=524866330 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.5999987, 0, 0.0011938028, 0, 0.59999996, 0, -0.0011938028, 0, -0.5999987, -263.91626, -0.023695946, 43.95569)
+
+[node name="tree439" parent="WorldBorder/Forest" unique_id=1607585085 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.99999803, 0, 0.00198967, 0, 1, 0, -0.00198967, 0, -0.99999803, -262.0008, -2.7819748, 61.406128)
+
+[node name="tree440" parent="WorldBorder/Forest" unique_id=1374838036 instance=ExtResource("44_titue")]
+transform = Transform3D(0.79121274, 0, 0.118247524, 0, 0.79999995, 0, -0.118247524, 0, 0.79121274, -263.27533, 0, 76.53897)
+
+[node name="tree441" parent="WorldBorder/Forest" unique_id=234228466 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.5999987, 0, 0.0011938028, 0, 0.59999996, 0, -0.0011938028, 0, -0.5999987, -263.91626, -5.785118, 53.617096)
+
+[node name="tree442" parent="WorldBorder/Forest" unique_id=1168637137 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.5999987, 0, 0.0011938028, 0, 0.59999996, 0, -0.0011938028, 0, -0.5999987, -263.91626, -0.023695946, 87.86163)
+
+[node name="tree443" parent="WorldBorder/Forest" unique_id=384265113 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-1.1999977, 0, 0.0023877034, 0, 1.2, 0, -0.0023877034, 0, -1.1999977, -277.27356, -2.7819748, 36.031677)
+
+[node name="tree444" parent="WorldBorder/Forest" unique_id=1155863665 instance=ExtResource("44_titue")]
+transform = Transform3D(1.1868191, 0, 0.17737125, 0, 1.2, 0, -0.17737125, 0, 1.1868191, -278.5481, 0, 51.16449)
+
+[node name="tree445" parent="WorldBorder/Forest" unique_id=1479275386 instance=ExtResource("44_titue")]
+transform = Transform3D(1.1868191, 0, 0.17737125, 0, 1.2, 0, -0.17737125, 0, 1.1868191, -278.5481, 0, 125.481445)
+
+[node name="tree446" parent="WorldBorder/Forest" unique_id=350687257 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-1.1999977, 0, 0.0023877034, 0, 1.2, 0, -0.0023877034, 0, -1.1999977, -279.18903, -5.785118, 28.242615)
+
+[node name="tree447" parent="WorldBorder/Forest" unique_id=739539419 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-1.1999977, 0, 0.0023877034, 0, 1.2, 0, -0.0023877034, 0, -1.1999977, -279.18903, -0.023695946, 62.487167)
+
+[node name="tree448" parent="WorldBorder/Forest" unique_id=1376987194 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.99999803, 0, 0.00198967, 0, 1, 0, -0.00198967, 0, -0.99999803, -262.0008, -2.7819748, 89.197266)
+
+[node name="tree449" parent="WorldBorder/Forest" unique_id=831187779 instance=ExtResource("44_titue")]
+transform = Transform3D(0.79121274, 0, 0.118247524, 0, 0.79999995, 0, -0.118247524, 0, 0.79121274, -263.27533, 0, 104.33011)
+
+[node name="tree450" parent="WorldBorder/Forest" unique_id=789189168 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.5999987, 0, 0.0011938028, 0, 0.59999996, 0, -0.0011938028, 0, -0.5999987, -263.91626, -0.023695946, 115.65277)
+
+[node name="tree451" parent="WorldBorder/Forest" unique_id=1609872260 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.99999803, 0, 0.00198967, 0, 1, 0, -0.00198967, 0, -0.99999803, -262.0008, -2.7819748, 133.10321)
+
+[node name="tree452" parent="WorldBorder/Forest" unique_id=541239525 instance=ExtResource("44_titue")]
+transform = Transform3D(0.79121274, 0, 0.118247524, 0, 0.79999995, 0, -0.118247524, 0, 0.79121274, -263.27533, 0, 148.23605)
+
+[node name="tree453" parent="WorldBorder/Forest" unique_id=1367890972 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.5999987, 0, 0.0011938028, 0, 0.59999996, 0, -0.0011938028, 0, -0.5999987, -263.91626, -5.785118, 125.31418)
+
+[node name="tree454" parent="WorldBorder/Forest" unique_id=320958382 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.5999987, 0, 0.0011938028, 0, 0.59999996, 0, -0.0011938028, 0, -0.5999987, -263.91626, -0.023695946, 159.55872)
+
+[node name="tree455" parent="WorldBorder/Forest" unique_id=28896665 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-1.1999977, 0, 0.0023877034, 0, 1.2, 0, -0.0023877034, 0, -1.1999977, -277.27356, -2.7819748, 107.72876)
+
+[node name="tree456" parent="WorldBorder/Forest" unique_id=425934313 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-1.1999977, 0, 0.0023877034, 0, 1.2, 0, -0.0023877034, 0, -1.1999977, -279.18903, -5.785118, 99.9397)
+
+[node name="tree457" parent="WorldBorder/Forest" unique_id=1895457776 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-1.1999977, 0, 0.0023877034, 0, 1.2, 0, -0.0023877034, 0, -1.1999977, -279.18903, -0.023695946, 134.18425)
+
+[node name="tree458" parent="WorldBorder/Forest" unique_id=1491561836 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.99999803, 0, 0.00198967, 0, 1, 0, -0.00198967, 0, -0.99999803, -262.0008, -2.7819748, 167.1131)
+
+[node name="tree459" parent="WorldBorder/Forest" unique_id=1661744531 instance=ExtResource("44_titue")]
+transform = Transform3D(0.79121274, 0, 0.118247524, 0, 0.79999995, 0, -0.118247524, 0, 0.79121274, -263.27533, 0, 182.24594)
+
+[node name="tree460" parent="WorldBorder/Forest" unique_id=715174559 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.5999987, 0, 0.0011938028, 0, 0.59999996, 0, -0.0011938028, 0, -0.5999987, -263.91626, -5.785118, 159.32407)
+
+[node name="tree461" parent="WorldBorder/Forest" unique_id=1681780318 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.5999987, 0, 0.0011938028, 0, 0.59999996, 0, -0.0011938028, 0, -0.5999987, -263.91626, -0.023695946, 193.5686)
+
+[node name="tree462" parent="WorldBorder/Forest" unique_id=1560403608 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.99999803, 0, 0.00198967, 0, 1, 0, -0.00198967, 0, -0.99999803, -262.0008, -2.7819748, 211.01904)
+
+[node name="tree463" parent="WorldBorder/Forest" unique_id=1291929509 instance=ExtResource("44_titue")]
+transform = Transform3D(0.79121274, 0, 0.118247524, 0, 0.79999995, 0, -0.118247524, 0, 0.79121274, -263.27533, 0, 226.15189)
+
+[node name="tree464" parent="WorldBorder/Forest" unique_id=683490484 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.5999987, 0, 0.0011938028, 0, 0.59999996, 0, -0.0011938028, 0, -0.5999987, -263.91626, -5.785118, 203.23001)
+
+[node name="tree465" parent="WorldBorder/Forest" unique_id=156283236 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.5999987, 0, 0.0011938028, 0, 0.59999996, 0, -0.0011938028, 0, -0.5999987, -263.91626, -0.023695946, 237.47455)
+
+[node name="tree466" parent="WorldBorder/Forest" unique_id=1172850435 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-1.1999977, 0, 0.0023877034, 0, 1.2, 0, -0.0023877034, 0, -1.1999977, -277.27356, -2.7819748, 185.64459)
+
+[node name="tree467" parent="WorldBorder/Forest" unique_id=1368011109 instance=ExtResource("44_titue")]
+transform = Transform3D(1.1868191, 0, 0.17737125, 0, 1.2, 0, -0.17737125, 0, 1.1868191, -278.5481, 0, 200.7774)
+
+[node name="tree468" parent="WorldBorder/Forest" unique_id=541931888 instance=ExtResource("44_titue")]
+transform = Transform3D(1.1868191, 0, 0.17737125, 0, 1.2, 0, -0.17737125, 0, 1.1868191, -278.5481, 0, 275.09436)
+
+[node name="tree469" parent="WorldBorder/Forest" unique_id=238917167 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-1.1999977, 0, 0.0023877034, 0, 1.2, 0, -0.0023877034, 0, -1.1999977, -279.18903, -5.785118, 177.85553)
+
+[node name="tree470" parent="WorldBorder/Forest" unique_id=1678209678 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-1.1999977, 0, 0.0023877034, 0, 1.2, 0, -0.0023877034, 0, -1.1999977, -279.18903, -0.023695946, 212.10008)
+
+[node name="tree471" parent="WorldBorder/Forest" unique_id=969199383 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.99999803, 0, 0.00198967, 0, 1, 0, -0.00198967, 0, -0.99999803, -262.0008, -2.7819748, 238.81018)
+
+[node name="tree472" parent="WorldBorder/Forest" unique_id=224707427 instance=ExtResource("44_titue")]
+transform = Transform3D(0.79121274, 0, 0.118247524, 0, 0.79999995, 0, -0.118247524, 0, 0.79121274, -263.27533, 0, 253.94302)
+
+[node name="tree473" parent="WorldBorder/Forest" unique_id=908986523 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.5999987, 0, 0.0011938028, 0, 0.59999996, 0, -0.0011938028, 0, -0.5999987, -263.91626, -0.023695946, 265.2657)
+
+[node name="tree474" parent="WorldBorder/Forest" unique_id=1289845482 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.99999803, 0, 0.00198967, 0, 1, 0, -0.00198967, 0, -0.99999803, -262.0008, -2.7819748, 282.71613)
+
+[node name="tree475" parent="WorldBorder/Forest" unique_id=201945921 instance=ExtResource("44_titue")]
+transform = Transform3D(0.79121274, 0, 0.118247524, 0, 0.79999995, 0, -0.118247524, 0, 0.79121274, -263.27533, 0, 297.84897)
+
+[node name="tree476" parent="WorldBorder/Forest" unique_id=1864744520 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.5999987, 0, 0.0011938028, 0, 0.59999996, 0, -0.0011938028, 0, -0.5999987, -263.91626, -5.785118, 274.9271)
+
+[node name="tree477" parent="WorldBorder/Forest" unique_id=410497237 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.5999987, 0, 0.0011938028, 0, 0.59999996, 0, -0.0011938028, 0, -0.5999987, -263.91626, -0.023695946, 309.17163)
+
+[node name="tree478" parent="WorldBorder/Forest" unique_id=1364902497 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-1.1999977, 0, 0.0023877034, 0, 1.2, 0, -0.0023877034, 0, -1.1999977, -277.27356, -2.7819748, 257.34167)
+
+[node name="tree479" parent="WorldBorder/Forest" unique_id=1321826670 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-1.1999977, 0, 0.0023877034, 0, 1.2, 0, -0.0023877034, 0, -1.1999977, -279.18903, -5.785118, 249.55261)
+
+[node name="tree480" parent="WorldBorder/Forest" unique_id=60776988 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-1.1999977, 0, 0.0023877034, 0, 1.2, 0, -0.0023877034, 0, -1.1999977, -279.18903, -0.023695946, 283.79718)
+
+[node name="tree481" parent="WorldBorder/Forest" unique_id=1439150983 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.99999803, 0, 0.00198967, 0, 1, 0, -0.00198967, 0, -0.99999803, -262.0008, -2.7819748, 305.86087)
+
+[node name="tree482" parent="WorldBorder/Forest" unique_id=659803286 instance=ExtResource("44_titue")]
+transform = Transform3D(0.79121274, 0, 0.118247524, 0, 0.79999995, 0, -0.118247524, 0, 0.79121274, -263.27533, 0, 320.9937)
+
+[node name="tree483" parent="WorldBorder/Forest" unique_id=726491917 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.5999987, 0, 0.0011938028, 0, 0.59999996, 0, -0.0011938028, 0, -0.5999987, -263.91626, -5.785118, 298.07184)
+
+[node name="tree484" parent="WorldBorder/Forest" unique_id=900608538 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.5999987, 0, 0.0011938028, 0, 0.59999996, 0, -0.0011938028, 0, -0.5999987, -263.91626, -0.023695946, 332.31638)
+
+[node name="tree485" parent="WorldBorder/Forest" unique_id=1335179554 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.99999803, 0, 0.00198967, 0, 1, 0, -0.00198967, 0, -0.99999803, -280.9876, -2.7819748, 219.44547)
+
+[node name="tree486" parent="WorldBorder/Forest" unique_id=714164096 instance=ExtResource("44_titue")]
+transform = Transform3D(0.79121274, 0, 0.118247524, 0, 0.79999995, 0, -0.118247524, 0, 0.79121274, -282.26215, 0, 234.57831)
+
+[node name="tree487" parent="WorldBorder/Forest" unique_id=1077112668 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.5999987, 0, 0.0011938028, 0, 0.59999996, 0, -0.0011938028, 0, -0.5999987, -282.90308, -5.785118, 211.65643)
+
+[node name="tree488" parent="WorldBorder/Forest" unique_id=262156015 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.5999987, 0, 0.0011938028, 0, 0.59999996, 0, -0.0011938028, 0, -0.5999987, -282.90308, -0.023695946, 245.90097)
+
+[node name="tree489" parent="WorldBorder/Forest" unique_id=283911490 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.99999803, 0, 0.00198967, 0, 1, 0, -0.00198967, 0, -0.99999803, -282.0459, -2.7819748, 140.287)
+
+[node name="tree490" parent="WorldBorder/Forest" unique_id=2100082370 instance=ExtResource("44_titue")]
+transform = Transform3D(0.79121274, 0, 0.118247524, 0, 0.79999995, 0, -0.118247524, 0, 0.79121274, -283.32043, 0, 155.41985)
+
+[node name="tree491" parent="WorldBorder/Forest" unique_id=1370639039 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.5999987, 0, 0.0011938028, 0, 0.59999996, 0, -0.0011938028, 0, -0.5999987, -283.96136, -5.785118, 132.49797)
+
+[node name="tree492" parent="WorldBorder/Forest" unique_id=1784298848 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.5999987, 0, 0.0011938028, 0, 0.59999996, 0, -0.0011938028, 0, -0.5999987, -283.96136, -0.023695946, 166.74251)
+
+[node name="tree493" parent="WorldBorder/Forest" unique_id=259170603 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.99999803, 0, 0.00198967, 0, 1, 0, -0.00198967, 0, -0.99999803, -288.0531, -2.7819748, 68.760254)
+
+[node name="tree494" parent="WorldBorder/Forest" unique_id=1900386132 instance=ExtResource("44_titue")]
+transform = Transform3D(0.79121274, 0, 0.118247524, 0, 0.79999995, 0, -0.118247524, 0, 0.79121274, -289.32764, 0, 83.8931)
+
+[node name="tree495" parent="WorldBorder/Forest" unique_id=921592084 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.5999987, 0, 0.0011938028, 0, 0.59999996, 0, -0.0011938028, 0, -0.5999987, -289.96857, -5.785118, 60.971222)
+
+[node name="tree496" parent="WorldBorder/Forest" unique_id=2005397896 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.5999987, 0, 0.0011938028, 0, 0.59999996, 0, -0.0011938028, 0, -0.5999987, -289.96857, -0.023695946, 95.21576)
+
+[node name="tree497" parent="WorldBorder/Forest" unique_id=1199806281 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.99999803, 0, 0.00198967, 0, 1, 0, -0.00198967, 0, -0.99999803, -283.86035, -2.7819748, -12.704193)
+
+[node name="tree498" parent="WorldBorder/Forest" unique_id=2128158541 instance=ExtResource("44_titue")]
+transform = Transform3D(0.79121274, 0, 0.118247524, 0, 0.79999995, 0, -0.118247524, 0, 0.79121274, -285.1349, 0, 2.42865)
+
+[node name="tree499" parent="WorldBorder/Forest" unique_id=912710695 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.5999987, 0, 0.0011938028, 0, 0.59999996, 0, -0.0011938028, 0, -0.5999987, -285.77582, -5.785118, -20.493225)
+
+[node name="tree500" parent="WorldBorder/Forest" unique_id=1899796537 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.5999987, 0, 0.0011938028, 0, 0.59999996, 0, -0.0011938028, 0, -0.5999987, -285.77582, -0.023695946, 13.751312)
+
+[node name="tree501" parent="WorldBorder/Forest" unique_id=808653572 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.99999803, 0, 0.00198967, 0, 1, 0, -0.00198967, 0, -0.99999803, -283.80603, -2.7819748, -88.54028)
+
+[node name="tree502" parent="WorldBorder/Forest" unique_id=1874538070 instance=ExtResource("44_titue")]
+transform = Transform3D(0.79121274, 0, 0.118247524, 0, 0.79999995, 0, -0.118247524, 0, 0.79121274, -285.08057, 0, -73.40744)
+
+[node name="tree503" parent="WorldBorder/Forest" unique_id=711085310 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.5999987, 0, 0.0011938028, 0, 0.59999996, 0, -0.0011938028, 0, -0.5999987, -285.7215, -5.785118, -96.329315)
+
+[node name="tree504" parent="WorldBorder/Forest" unique_id=1027327234 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.5999987, 0, 0.0011938028, 0, 0.59999996, 0, -0.0011938028, 0, -0.5999987, -285.7215, -0.023695946, -62.084778)
+
+[node name="tree505" parent="WorldBorder/Forest" unique_id=463207174 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.99999803, 0, 0.00198967, 0, 1, 0, -0.00198967, 0, -0.99999803, -280.7066, -2.7819748, -173.65625)
+
+[node name="tree506" parent="WorldBorder/Forest" unique_id=376847296 instance=ExtResource("44_titue")]
+transform = Transform3D(0.79121274, 0, 0.118247524, 0, 0.79999995, 0, -0.118247524, 0, 0.79121274, -281.98114, 0, -158.5234)
+
+[node name="tree507" parent="WorldBorder/Forest" unique_id=2105037754 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.5999987, 0, 0.0011938028, 0, 0.59999996, 0, -0.0011938028, 0, -0.5999987, -282.62207, -5.785118, -181.44528)
+
+[node name="tree508" parent="WorldBorder/Forest" unique_id=2126184224 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.5999987, 0, 0.0011938028, 0, 0.59999996, 0, -0.0011938028, 0, -0.5999987, -282.62207, -0.023695946, -147.20074)
+
+[node name="tree509" parent="WorldBorder/Forest" unique_id=227942115 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.99999803, 0, 0.00198967, 0, 1, 0, -0.00198967, 0, -0.99999803, -285.4124, -2.7819748, -249.66339)
+
+[node name="tree510" parent="WorldBorder/Forest" unique_id=1052105199 instance=ExtResource("44_titue")]
+transform = Transform3D(0.79121274, 0, 0.118247524, 0, 0.79999995, 0, -0.118247524, 0, 0.79121274, -286.68695, 0, -234.53055)
+
+[node name="tree511" parent="WorldBorder/Forest" unique_id=760394518 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.5999987, 0, 0.0011938028, 0, 0.59999996, 0, -0.0011938028, 0, -0.5999987, -287.32788, -5.785118, -257.45242)
+
+[node name="tree512" parent="WorldBorder/Forest" unique_id=103274026 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.5999987, 0, 0.0011938028, 0, 0.59999996, 0, -0.0011938028, 0, -0.5999987, -287.32788, -0.023695946, -223.20789)
+
+[node name="tree513" parent="WorldBorder/Forest" unique_id=960484033 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.99999803, 0, 0.00198967, 0, 1, 0, -0.00198967, 0, -0.99999803, -282.05945, -2.7819748, -306.84387)
+
+[node name="tree514" parent="WorldBorder/Forest" unique_id=2130304696 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.5999987, 0, 0.0011938028, 0, 0.59999996, 0, -0.0011938028, 0, -0.5999987, -283.9749, -0.023695946, -280.38837)
+
+[node name="tree515" parent="WorldBorder/Forest" unique_id=547038742 instance=ExtResource("43_32sfa")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 276.3101, 0, -321.6092)
+
+[node name="tree516" parent="WorldBorder/Forest" unique_id=371533142 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.59999996, 0, 0, 0, 0.59999996, 0, 0, 0, 0.59999996, 284.0953, -5.785118, -323.54013)
+
+[node name="tree517" parent="WorldBorder/Forest" unique_id=1988602824 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.59999996, 0, 0, 0, 0.59999996, 0, 0, 0, 0.59999996, 266.12186, -2.2277517, -323.54013)
+
+[node name="tree518" parent="WorldBorder/Forest" unique_id=545163159 instance=ExtResource("43_32sfa")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 246.48462, 0, -321.6092)
+
+[node name="tree519" parent="WorldBorder/Forest" unique_id=730081204 instance=ExtResource("44_titue")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 260.54462, 0, -322.91168)
+
+[node name="tree520" parent="WorldBorder/Forest" unique_id=777248547 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.59999996, 0, 0, 0, 0.59999996, 0, 0, 0, 0.59999996, 254.2699, -5.785118, -323.54013)
+
+[node name="tree521" parent="WorldBorder/Forest" unique_id=988805279 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.5999987, 0, 0.0011938028, 0, 0.59999996, 0, -0.0011938028, 0, -0.5999987, 279.8804, -2.2277517, -319.9224)
+
+[node name="tree522" parent="WorldBorder/Forest" unique_id=1247992248 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 281.77225, -2.7819748, -300.28143)
+
+[node name="tree523" parent="WorldBorder/Forest" unique_id=866792185 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.5999987, 0, 0.0011938028, 0, 0.59999996, 0, -0.0011938028, 0, -0.5999987, 279.85678, -5.785118, -308.07047)
+
+[node name="tree524" parent="WorldBorder/Forest" unique_id=1283193194 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 279.85678, -0.023695946, -273.82593)
+
+[node name="tree525" parent="WorldBorder/Forest" unique_id=1948124902 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.5835412, 0, -0.81208354, 0, 1, 0, 0.81208354, 0, -0.5835412, 282.35098, -6.250641, -339.4259)
+
+[node name="tree526" parent="WorldBorder/Forest" unique_id=318662204 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.35012472, 0, -0.4872501, 0, 0.59999996, 0, 0.4872501, 0, -0.35012472, 290.1362, -12.035759, -341.35684)
+
+[node name="tree527" parent="WorldBorder/Forest" unique_id=2027779730 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.35012472, 0, -0.4872501, 0, 0.59999996, 0, 0.4872501, 0, -0.35012472, 272.16275, -8.478393, -341.35684)
+
+[node name="tree528" parent="WorldBorder/Forest" unique_id=74795656 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.5835412, 0, -0.81208354, 0, 1, 0, 0.81208354, 0, -0.5835412, 252.52554, -6.250641, -339.4259)
+
+[node name="tree529" parent="WorldBorder/Forest" unique_id=1868673668 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.35012472, 0, -0.4872501, 0, 0.59999996, 0, 0.4872501, 0, -0.35012472, 260.31082, -12.035759, -341.35684)
+
+[node name="tree530" parent="WorldBorder/Forest" unique_id=92327962 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.3501247, 0, -0.48725006, 0, 0.59999996, 0, 0.48725006, 0, -0.3501247, 285.9213, -8.478393, -337.7391)
+
+[node name="tree531" parent="WorldBorder/Forest" unique_id=1355109233 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.3501247, 0, -0.48725006, 0, 0.59999996, 0, 0.48725006, 0, -0.3501247, 285.89767, -12.035759, -325.88718)
+
+[node name="tree532" parent="WorldBorder/Forest" unique_id=356631076 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.59999996, 0, 0, 0, 0.59999996, 0, 0, 0, 0.59999996, 252.86191, 5.4784994, 336.63412)
+
+[node name="tree533" parent="WorldBorder/Forest" unique_id=670030172 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 281.77225, -2.7819748, -256.3755)
+
+[node name="tree534" parent="WorldBorder/Forest" unique_id=1326930691 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 279.85678, -5.785118, -264.16452)
+
+[node name="tree535" parent="WorldBorder/Forest" unique_id=1304221696 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 279.85678, -0.023695946, -229.91998)
+
+[node name="tree536" parent="WorldBorder/Forest" unique_id=2025040122 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-1.1999977, 0, 0.0023877034, 0, 1.2, 0, -0.0023877034, 0, -1.1999977, 266.49948, -2.7819748, -281.74994)
+
+[node name="tree537" parent="WorldBorder/Forest" unique_id=1726384563 instance=ExtResource("44_titue")]
+transform = Transform3D(1.1868191, 0, 0.17737125, 0, 1.2, 0, -0.17737125, 0, 1.1868191, 265.22495, 0, -266.61713)
+
+[node name="tree538" parent="WorldBorder/Forest" unique_id=305127970 instance=ExtResource("44_titue")]
+transform = Transform3D(1.1868191, 0, 0.17737125, 0, 1.2, 0, -0.17737125, 0, 1.1868191, 265.22495, 0, -192.30017)
+
+[node name="tree539" parent="WorldBorder/Forest" unique_id=2131609089 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-1.1999977, 0, 0.0023877034, 0, 1.2, 0, -0.0023877034, 0, -1.1999977, 264.584, -5.785118, -289.539)
+
+[node name="tree540" parent="WorldBorder/Forest" unique_id=1592380503 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-1.1999977, 0, 0.0023877034, 0, 1.2, 0, -0.0023877034, 0, -1.1999977, 264.584, -0.023695946, -255.29445)
+
+[node name="tree541" parent="WorldBorder/Forest" unique_id=35709182 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 281.77225, -2.7819748, -228.58435)
+
+[node name="tree542" parent="WorldBorder/Forest" unique_id=775690676 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 279.85678, -0.023695946, -202.12885)
+
+[node name="tree543" parent="WorldBorder/Forest" unique_id=786785322 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 281.77225, -2.7819748, -184.6784)
+
+[node name="tree544" parent="WorldBorder/Forest" unique_id=1947261377 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 279.85678, -5.785118, -192.46744)
+
+[node name="tree545" parent="WorldBorder/Forest" unique_id=1332346266 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 280.213, -0.023695946, -158.2229)
+
+[node name="tree546" parent="WorldBorder/Forest" unique_id=272452130 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-1.1999977, 0, 0.0023877034, 0, 1.2, 0, -0.0023877034, 0, -1.1999977, 266.49948, -2.7819748, -210.05286)
+
+[node name="tree547" parent="WorldBorder/Forest" unique_id=427218385 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-1.1999977, 0, 0.0023877034, 0, 1.2, 0, -0.0023877034, 0, -1.1999977, 264.584, -5.785118, -217.84192)
+
+[node name="tree548" parent="WorldBorder/Forest" unique_id=2008340415 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-1.1999977, 0, 0.0023877034, 0, 1.2, 0, -0.0023877034, 0, -1.1999977, 264.584, -0.023695946, -183.59737)
+
+[node name="tree549" parent="WorldBorder/Forest" unique_id=1252872838 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 282.12848, -2.7819748, -138.68196)
+
+[node name="tree550" parent="WorldBorder/Forest" unique_id=2040892213 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 280.213, -5.785118, -146.471)
+
+[node name="tree551" parent="WorldBorder/Forest" unique_id=1859847376 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 280.213, -0.023695946, -112.226456)
+
+[node name="tree552" parent="WorldBorder/Forest" unique_id=1963465399 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 280.213, -5.785118, -102.56505)
+
+[node name="tree553" parent="WorldBorder/Forest" unique_id=1702436002 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 279.40796, -0.023695946, -68.32051)
+
+[node name="tree554" parent="WorldBorder/Forest" unique_id=1306781147 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 266.8557, -2.7819748, -120.15047)
+
+[node name="tree555" parent="WorldBorder/Forest" unique_id=517098732 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-1.1999977, 0, 0.0023877034, 0, 1.2, 0, -0.0023877034, 0, -1.1999977, 264.94025, -5.785118, -127.93953)
+
+[node name="tree556" parent="WorldBorder/Forest" unique_id=546068908 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 264.94025, -0.023695946, -93.69498)
+
+[node name="tree557" parent="WorldBorder/Forest" unique_id=529325550 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 279.40796, -0.023695946, -40.529373)
+
+[node name="tree558" parent="WorldBorder/Forest" unique_id=669002905 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 279.40796, -5.785118, -30.867966)
+
+[node name="tree559" parent="WorldBorder/Forest" unique_id=1878861161 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 279.40796, -0.023695946, 3.3765717)
+
+[node name="tree560" parent="WorldBorder/Forest" unique_id=1355500229 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 266.05066, -2.7819748, -48.453384)
+
+[node name="tree561" parent="WorldBorder/Forest" unique_id=759545761 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-1.1999977, 0, 0.0023877034, 0, 1.2, 0, -0.0023877034, 0, -1.1999977, 264.1352, -5.785118, -56.242447)
+
+[node name="tree562" parent="WorldBorder/Forest" unique_id=2039550278 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 264.1352, -0.023695946, -21.997894)
+
+[node name="tree563" parent="WorldBorder/Forest" unique_id=1447782965 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 279.40796, -5.785118, 9.711151)
+
+[node name="tree564" parent="WorldBorder/Forest" unique_id=1696605889 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 279.40796, -0.023695946, 43.95569)
+
+[node name="tree565" parent="WorldBorder/Forest" unique_id=1838273119 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 279.40796, -5.785118, 53.617096)
+
+[node name="tree566" parent="WorldBorder/Forest" unique_id=285568995 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 266.05066, -2.7819748, 36.031677)
+
+[node name="tree567" parent="WorldBorder/Forest" unique_id=738137911 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-1.1999977, 0, 0.0023877034, 0, 1.2, 0, -0.0023877034, 0, -1.1999977, 264.1352, -5.785118, 28.242615)
+
+[node name="tree568" parent="WorldBorder/Forest" unique_id=434843472 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 270.9634, -0.023695946, 62.487167)
+
+[node name="tree569" parent="WorldBorder/Forest" unique_id=2009279674 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 266.05066, -2.7819748, 107.72876)
+
+[node name="tree570" parent="WorldBorder/Forest" unique_id=1443491402 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 270.9634, -5.785118, 99.9397)
+
+[node name="tree571" parent="WorldBorder/Forest" unique_id=2128478262 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 264.1352, -0.023695946, 134.18425)
+
+[node name="tree572" parent="WorldBorder/Forest" unique_id=1901048444 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 266.05066, -2.7819748, 185.64459)
+
+[node name="tree573" parent="WorldBorder/Forest" unique_id=1114223536 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 264.1352, -5.785118, 177.85553)
+
+[node name="tree574" parent="WorldBorder/Forest" unique_id=1319824048 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 271.58917, -0.023695946, 212.10008)
+
+[node name="tree575" parent="WorldBorder/Forest" unique_id=514394472 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-1.1999977, 0, 0.0023877034, 0, 1.2, 0, -0.0023877034, 0, -1.1999977, 273.50464, -2.7819748, 257.34167)
+
+[node name="tree576" parent="WorldBorder/Forest" unique_id=446329956 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-1.1999977, 0, 0.0023877034, 0, 1.2, 0, -0.0023877034, 0, -1.1999977, 271.58917, -5.785118, 249.55261)
+
+[node name="tree577" parent="WorldBorder/Forest" unique_id=2030315983 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-1.1999977, 0, 0.0023877034, 0, 1.2, 0, -0.0023877034, 0, -1.1999977, 271.58917, -0.023695946, 283.79718)
+
+[node name="tree578" parent="WorldBorder/Forest" unique_id=424313102 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.99999803, 0, 0.00198967, 0, 1, 0, -0.00198967, 0, -0.99999803, 269.7906, -2.7819748, 219.44547)
+
+[node name="tree579" parent="WorldBorder/Forest" unique_id=2018868451 instance=ExtResource("44_titue")]
+transform = Transform3D(0.79121274, 0, 0.118247524, 0, 0.79999995, 0, -0.118247524, 0, 0.79121274, 268.51605, 0, 234.57831)
+
+[node name="tree580" parent="WorldBorder/Forest" unique_id=437062514 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 267.87512, -5.785118, 211.65643)
+
+[node name="tree581" parent="WorldBorder/Forest" unique_id=242648099 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.5999987, 0, 0.0011938028, 0, 0.59999996, 0, -0.0011938028, 0, -0.5999987, 267.87512, -0.023695946, 245.90097)
+
+[node name="tree582" parent="WorldBorder/Forest" unique_id=632651703 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 261.27832, -2.7819748, 140.287)
+
+[node name="tree583" parent="WorldBorder/Forest" unique_id=1984990580 instance=ExtResource("44_titue")]
+transform = Transform3D(0.79121274, 0, 0.1182475, 0, 0.8, 0, -0.1182475, 0, 0.79121274, 260.00378, 0, 155.41985)
+
+[node name="tree584" parent="WorldBorder/Forest" unique_id=268169198 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.5999987, 0, 0.0011938028, 0, 0.59999996, 0, -0.0011938028, 0, -0.5999987, 259.36285, -5.785118, 132.49797)
+
+[node name="tree585" parent="WorldBorder/Forest" unique_id=1008049376 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 259.36285, -0.023695946, 166.74251)
+
+[node name="tree586" parent="WorldBorder/Forest" unique_id=1978154431 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.99999803, 0, 0.00198967, 0, 1, 0, -0.00198967, 0, -0.99999803, 262.09933, -2.7819748, 68.760254)
+
+[node name="tree587" parent="WorldBorder/Forest" unique_id=438659633 instance=ExtResource("44_titue")]
+transform = Transform3D(0.79121274, 0, 0.118247524, 0, 0.79999995, 0, -0.118247524, 0, 0.79121274, 260.8248, 0, 83.8931)
+
+[node name="tree588" parent="WorldBorder/Forest" unique_id=452220870 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.5999987, 0, 0.0011938028, 0, 0.59999996, 0, -0.0011938028, 0, -0.5999987, 260.18387, -5.785118, 60.971222)
+
+[node name="tree589" parent="WorldBorder/Forest" unique_id=1318322514 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.5999987, 0, 0.0011938028, 0, 0.59999996, 0, -0.0011938028, 0, -0.5999987, 260.18387, -0.023695946, 95.21576)
+
+[node name="tree590" parent="WorldBorder/Forest" unique_id=985777807 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.99999803, 0, 0.00198967, 0, 1, 0, -0.00198967, 0, -0.99999803, 259.46387, -2.7819748, -12.704193)
+
+[node name="tree591" parent="WorldBorder/Forest" unique_id=225502634 instance=ExtResource("44_titue")]
+transform = Transform3D(0.79121274, 0, 0.1182475, 0, 0.8, 0, -0.1182475, 0, 0.79121274, 258.18933, 0, 2.42865)
+
+[node name="tree592" parent="WorldBorder/Forest" unique_id=383246519 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.5999987, 0, 0.0011938028, 0, 0.59999996, 0, -0.0011938028, 0, -0.5999987, 257.5484, -5.785118, -20.493225)
+
+[node name="tree593" parent="WorldBorder/Forest" unique_id=1697699377 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 257.5484, -0.023695946, 13.751312)
+
+[node name="tree594" parent="WorldBorder/Forest" unique_id=1258042004 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.99999803, 0, 0.00198967, 0, 1, 0, -0.00198967, 0, -0.99999803, 260.32324, -2.7819748, -88.54028)
+
+[node name="tree595" parent="WorldBorder/Forest" unique_id=1814352135 instance=ExtResource("44_titue")]
+transform = Transform3D(0.79121274, 0, 0.118247524, 0, 0.79999995, 0, -0.118247524, 0, 0.79121274, 265.69763, 0, -73.40744)
+
+[node name="tree596" parent="WorldBorder/Forest" unique_id=1733470109 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.5999987, 0, 0.0011938028, 0, 0.59999996, 0, -0.0011938028, 0, -0.5999987, 258.40778, -5.785118, -96.329315)
+
+[node name="tree597" parent="WorldBorder/Forest" unique_id=1954462721 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.5999987, 0, 0.0011938028, 0, 0.59999996, 0, -0.0011938028, 0, -0.5999987, 257.60272, -0.023695946, -62.084778)
+
+[node name="tree598" parent="WorldBorder/Forest" unique_id=673995079 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.99999803, 0, 0.00198967, 0, 1, 0, -0.00198967, 0, -0.99999803, 270.0716, -2.7819748, -173.65625)
+
+[node name="tree599" parent="WorldBorder/Forest" unique_id=709460240 instance=ExtResource("44_titue")]
+transform = Transform3D(0.79121274, 0, 0.1182475, 0, 0.8, 0, -0.1182475, 0, 0.79121274, 268.79706, 0, -158.5234)
+
+[node name="tree600" parent="WorldBorder/Forest" unique_id=667039496 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.5999987, 0, 0.0011938028, 0, 0.59999996, 0, -0.0011938028, 0, -0.5999987, 261.15097, -5.785118, -181.44528)
+
+[node name="tree601" parent="WorldBorder/Forest" unique_id=1860560638 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 261.5072, -0.023695946, -147.20074)
+
+[node name="tree602" parent="WorldBorder/Forest" unique_id=676397123 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.99999803, 0, 0.00198967, 0, 1, 0, -0.00198967, 0, -0.99999803, 258.36063, -2.7819748, -249.66339)
+
+[node name="tree603" parent="WorldBorder/Forest" unique_id=1433334304 instance=ExtResource("44_titue")]
+transform = Transform3D(0.79121274, 0, 0.118247524, 0, 0.79999995, 0, -0.118247524, 0, 0.79121274, 257.0861, 0, -234.53055)
+
+[node name="tree604" parent="WorldBorder/Forest" unique_id=1580379 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.5999987, 0, 0.0011938028, 0, 0.59999996, 0, -0.0011938028, 0, -0.5999987, 256.44516, -5.785118, -257.45242)
+
+[node name="tree605" parent="WorldBorder/Forest" unique_id=403850274 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.5999987, 0, 0.0011938028, 0, 0.59999996, 0, -0.0011938028, 0, -0.5999987, 256.44516, -0.023695946, -223.20789)
+
+[node name="tree606" parent="WorldBorder/Forest" unique_id=1968774554 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.99999803, 0, 0.00198967, 0, 1, 0, -0.00198967, 0, -0.99999803, 261.7136, -2.7819748, -306.84387)
+
+[node name="tree607" parent="WorldBorder/Forest" unique_id=274226245 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.5999987, 0, 0.0011938028, 0, 0.59999996, 0, -0.0011938028, 0, -0.5999987, 259.79813, -0.023695946, -280.38837)
+
+[node name="tree608" parent="WorldBorder/Forest" unique_id=1411001230 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 293.46548, -2.7819748, 95.38623)
+
+[node name="tree609" parent="WorldBorder/Forest" unique_id=999694820 instance=ExtResource("44_titue")]
+transform = Transform3D(0.79121274, 0, 0.1182475, 0, 0.8, 0, -0.1182475, 0, 0.79121274, 292.19095, 0, 110.51907)
+
+[node name="tree610" parent="WorldBorder/Forest" unique_id=1606705967 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 291.55002, -5.785118, 87.5972)
+
+[node name="tree611" parent="WorldBorder/Forest" unique_id=779804974 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 291.55002, -0.023695946, 121.841736)
+
+[node name="tree612" parent="WorldBorder/Forest" unique_id=1816719182 instance=ExtResource("44_titue")]
+transform = Transform3D(0.79121274, 0, 0.1182475, 0, 0.8, 0, -0.1182475, 0, 0.79121274, 276.91818, 0, 159.46155)
+
+[node name="tree613" parent="WorldBorder/Forest" unique_id=663519833 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 293.46548, -2.7819748, 123.17737)
+
+[node name="tree614" parent="WorldBorder/Forest" unique_id=909534770 instance=ExtResource("44_titue")]
+transform = Transform3D(0.79121274, 0, 0.1182475, 0, 0.8, 0, -0.1182475, 0, 0.79121274, 292.19095, 0, 138.31021)
+
+[node name="tree615" parent="WorldBorder/Forest" unique_id=2108110723 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 291.55002, -0.023695946, 149.63287)
+
+[node name="tree616" parent="WorldBorder/Forest" unique_id=1775170064 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 293.46548, -2.7819748, 167.08331)
+
+[node name="tree617" parent="WorldBorder/Forest" unique_id=428902598 instance=ExtResource("44_titue")]
+transform = Transform3D(0.79121274, 0, 0.1182475, 0, 0.8, 0, -0.1182475, 0, 0.79121274, 299.64493, 0, 182.21616)
+
+[node name="tree618" parent="WorldBorder/Forest" unique_id=1263767509 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 291.55002, -5.785118, 159.29428)
+
+[node name="tree619" parent="WorldBorder/Forest" unique_id=1179064656 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 299.004, -0.023695946, 193.53882)
+
+[node name="tree620" parent="WorldBorder/Forest" unique_id=1199435875 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 278.19272, -2.7819748, 141.70886)
+
+[node name="tree621" parent="WorldBorder/Forest" unique_id=1324169174 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 276.27725, -5.785118, 133.9198)
+
+[node name="tree622" parent="WorldBorder/Forest" unique_id=1355404159 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 276.27725, -0.023695946, 168.16435)
+
+[node name="tree623" parent="WorldBorder/Forest" unique_id=702999654 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 293.46548, -2.7819748, 201.0932)
+
+[node name="tree624" parent="WorldBorder/Forest" unique_id=607820346 instance=ExtResource("44_titue")]
+transform = Transform3D(0.79121274, 0, 0.1182475, 0, 0.8, 0, -0.1182475, 0, 0.79121274, 299.64493, 0, 216.22604)
+
+[node name="tree625" parent="WorldBorder/Forest" unique_id=2044627353 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 291.55002, -5.785118, 193.30417)
+
+[node name="tree626" parent="WorldBorder/Forest" unique_id=1889123362 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 299.004, -0.023695946, 227.5487)
+
+[node name="tree627" parent="WorldBorder/Forest" unique_id=1996559687 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 300.91946, -2.7819748, 244.99915)
+
+[node name="tree628" parent="WorldBorder/Forest" unique_id=17957582 instance=ExtResource("44_titue")]
+transform = Transform3D(0.79121274, 0, 0.118247524, 0, 0.79999995, 0, -0.118247524, 0, 0.79121274, 299.64493, 0, 260.132)
+
+[node name="tree629" parent="WorldBorder/Forest" unique_id=1785370168 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 299.004, -5.785118, 237.21011)
+
+[node name="tree630" parent="WorldBorder/Forest" unique_id=1990573733 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.5999987, 0, 0.0011938028, 0, 0.59999996, 0, -0.0011938028, 0, -0.5999987, 299.004, -0.023695946, 271.45465)
+
+[node name="tree631" parent="WorldBorder/Forest" unique_id=1534756415 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 285.6467, -2.7819748, 219.6247)
+
+[node name="tree632" parent="WorldBorder/Forest" unique_id=869391199 instance=ExtResource("44_titue")]
+transform = Transform3D(1.1868191, 0, 0.17737125, 0, 1.2, 0, -0.17737125, 0, 1.1868191, 284.37216, 0, 234.7575)
+
+[node name="tree633" parent="WorldBorder/Forest" unique_id=1853147785 instance=ExtResource("44_titue")]
+transform = Transform3D(1.1868191, 0, 0.17737125, 0, 1.2, 0, -0.17737125, 0, 1.1868191, 284.37216, 0, 309.07446)
+
+[node name="tree634" parent="WorldBorder/Forest" unique_id=1853780870 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 283.73123, -5.785118, 211.83563)
+
+[node name="tree635" parent="WorldBorder/Forest" unique_id=1718044934 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-1.1999977, 0, 0.0023877034, 0, 1.2, 0, -0.0023877034, 0, -1.1999977, 283.73123, -0.023695946, 246.08018)
+
+[node name="tree636" parent="WorldBorder/Forest" unique_id=1890942670 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.99999803, 0, 0.00198967, 0, 1, 0, -0.00198967, 0, -0.99999803, 300.91946, -2.7819748, 272.79028)
+
+[node name="tree637" parent="WorldBorder/Forest" unique_id=889617670 instance=ExtResource("44_titue")]
+transform = Transform3D(0.79121274, 0, 0.118247524, 0, 0.79999995, 0, -0.118247524, 0, 0.79121274, 299.64493, 0, 287.92313)
+
+[node name="tree638" parent="WorldBorder/Forest" unique_id=652268548 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.5999987, 0, 0.0011938028, 0, 0.59999996, 0, -0.0011938028, 0, -0.5999987, 299.004, -0.023695946, 299.2458)
+
+[node name="tree639" parent="WorldBorder/Forest" unique_id=649999351 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.99999803, 0, 0.00198967, 0, 1, 0, -0.00198967, 0, -0.99999803, 279.71344, -2.7819748, 306.8721)
+
+[node name="tree640" parent="WorldBorder/Forest" unique_id=1732468598 instance=ExtResource("44_titue")]
+transform = Transform3D(0.79121274, 0, 0.118247524, 0, 0.79999995, 0, -0.118247524, 0, 0.79121274, 278.4389, 0, 322.00494)
+
+[node name="tree641" parent="WorldBorder/Forest" unique_id=2117496370 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.5999987, 0, 0.0011938028, 0, 0.59999996, 0, -0.0011938028, 0, -0.5999987, 277.79797, -5.785118, 299.08307)
+
+[node name="tree642" parent="WorldBorder/Forest" unique_id=230043484 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.5999987, 0, 0.0011938028, 0, 0.59999996, 0, -0.0011938028, 0, -0.5999987, 277.79797, -0.023695946, 333.3276)
+
+[node name="tree643" parent="WorldBorder/Forest" unique_id=540562887 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-1.1999977, 0, 0.0023877034, 0, 1.2, 0, -0.0023877034, 0, -1.1999977, 285.6467, -2.7819748, 291.32178)
+
+[node name="tree644" parent="WorldBorder/Forest" unique_id=639557815 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-1.1999977, 0, 0.0023877034, 0, 1.2, 0, -0.0023877034, 0, -1.1999977, 283.73123, -5.785118, 283.5327)
+
+[node name="tree645" parent="WorldBorder/Forest" unique_id=1725291650 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-1.1999977, 0, 0.0023877034, 0, 1.2, 0, -0.0023877034, 0, -1.1999977, 262.5252, -0.023695946, 307.95316)
+
+[node name="tree646" parent="WorldBorder/Forest" unique_id=1008095931 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.99999803, 0, 0.00198967, 0, 1, 0, -0.00198967, 0, -0.99999803, 279.71344, -2.7819748, 330.01685)
+
+[node name="tree647" parent="WorldBorder/Forest" unique_id=1486247856 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.5999987, 0, 0.0011938028, 0, 0.59999996, 0, -0.0011938028, 0, -0.5999987, 277.79797, -5.785118, 322.2278)
+
+[node name="tree648" parent="WorldBorder/Forest" unique_id=502881108 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.99999803, 0, 0.00198967, 0, 1, 0, -0.00198967, 0, -0.99999803, 281.93265, -2.7819748, 253.42557)
+
+[node name="tree649" parent="WorldBorder/Forest" unique_id=1457395563 instance=ExtResource("44_titue")]
+transform = Transform3D(0.79121274, 0, 0.118247524, 0, 0.79999995, 0, -0.118247524, 0, 0.79121274, 280.6581, 0, 268.5584)
+
+[node name="tree650" parent="WorldBorder/Forest" unique_id=1040819930 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.5999987, 0, 0.0011938028, 0, 0.59999996, 0, -0.0011938028, 0, -0.5999987, 280.01718, -5.785118, 245.63654)
+
+[node name="tree651" parent="WorldBorder/Forest" unique_id=1130251397 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.5999987, 0, 0.0011938028, 0, 0.59999996, 0, -0.0011938028, 0, -0.5999987, 280.01718, -0.023695946, 279.88107)
+
+[node name="tree652" parent="WorldBorder/Forest" unique_id=319931081 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 273.42038, -2.7819748, 174.2671)
+
+[node name="tree653" parent="WorldBorder/Forest" unique_id=1144955263 instance=ExtResource("44_titue")]
+transform = Transform3D(0.79121274, 0, 0.1182475, 0, 0.8, 0, -0.1182475, 0, 0.79121274, 279.59982, 0, 189.39995)
+
+[node name="tree654" parent="WorldBorder/Forest" unique_id=96174883 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 271.5049, -5.785118, 166.47807)
+
+[node name="tree655" parent="WorldBorder/Forest" unique_id=658543810 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 278.9589, -0.023695946, 200.72261)
+
+[node name="tree656" parent="WorldBorder/Forest" unique_id=1043045327 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 267.41318, -2.7819748, 102.74036)
+
+[node name="tree657" parent="WorldBorder/Forest" unique_id=1281030999 instance=ExtResource("44_titue")]
+transform = Transform3D(0.79121274, 0, 0.1182475, 0, 0.8, 0, -0.1182475, 0, 0.79121274, 266.13864, 0, 117.8732)
+
+[node name="tree658" parent="WorldBorder/Forest" unique_id=12348977 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 265.4977, -5.785118, 94.951324)
+
+[node name="tree659" parent="WorldBorder/Forest" unique_id=1755266202 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 265.4977, -0.023695946, 129.19586)
+
+[node name="tree660" parent="WorldBorder/Forest" unique_id=902675727 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 289.37973, -2.7819748, -152.29152)
+
+[node name="tree661" parent="WorldBorder/Forest" unique_id=2020973844 instance=ExtResource("44_titue")]
+transform = Transform3D(0.79121274, 0, 0.1182475, 0, 0.8, 0, -0.1182475, 0, 0.79121274, 294.75412, 0, -137.15868)
+
+[node name="tree662" parent="WorldBorder/Forest" unique_id=932962815 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 287.46426, -5.785118, -160.08055)
+
+[node name="tree663" parent="WorldBorder/Forest" unique_id=478768410 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 287.46426, -0.023695946, -125.83601)
+
+[node name="tree664" parent="WorldBorder/Forest" unique_id=1132233940 instance=ExtResource("44_titue")]
+transform = Transform3D(0.79121274, 0, 0.1182475, 0, 0.8, 0, -0.1182475, 0, 0.79121274, 279.48135, 0, -88.2162)
+
+[node name="tree665" parent="WorldBorder/Forest" unique_id=1785896987 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 289.37973, -2.7819748, -124.50038)
+
+[node name="tree666" parent="WorldBorder/Forest" unique_id=948253575 instance=ExtResource("44_titue")]
+transform = Transform3D(0.79121274, 0, 0.1182475, 0, 0.8, 0, -0.1182475, 0, 0.79121274, 294.75412, 0, -109.36754)
+
+[node name="tree667" parent="WorldBorder/Forest" unique_id=1142687232 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 287.46426, -0.023695946, -98.044876)
+
+[node name="tree668" parent="WorldBorder/Forest" unique_id=24738709 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 289.37973, -2.7819748, -80.59444)
+
+[node name="tree669" parent="WorldBorder/Forest" unique_id=889580425 instance=ExtResource("44_titue")]
+transform = Transform3D(0.79121274, 0, 0.1182475, 0, 0.8, 0, -0.1182475, 0, 0.79121274, 294.75412, 0, -65.46159)
+
+[node name="tree670" parent="WorldBorder/Forest" unique_id=448089718 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 287.46426, -5.785118, -88.38347)
+
+[node name="tree671" parent="WorldBorder/Forest" unique_id=219715072 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 286.6592, -0.023695946, -54.13893)
+
+[node name="tree672" parent="WorldBorder/Forest" unique_id=2026401247 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 274.10696, -2.7819748, -105.96889)
+
+[node name="tree673" parent="WorldBorder/Forest" unique_id=683925531 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 272.1915, -5.785118, -113.75795)
+
+[node name="tree674" parent="WorldBorder/Forest" unique_id=452030723 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 272.1915, -0.023695946, -79.5134)
+
+[node name="tree675" parent="WorldBorder/Forest" unique_id=36605228 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 288.57468, -2.7819748, -46.58455)
+
+[node name="tree676" parent="WorldBorder/Forest" unique_id=938968556 instance=ExtResource("44_titue")]
+transform = Transform3D(0.79121274, 0, 0.1182475, 0, 0.8, 0, -0.1182475, 0, 0.79121274, 287.30014, 0, -31.451706)
+
+[node name="tree677" parent="WorldBorder/Forest" unique_id=215412462 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 286.6592, -5.785118, -54.37358)
+
+[node name="tree678" parent="WorldBorder/Forest" unique_id=575865285 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 286.6592, -0.023695946, -20.129044)
+
+[node name="tree679" parent="WorldBorder/Forest" unique_id=2102524269 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 288.57468, -2.7819748, -2.6786041)
+
+[node name="tree680" parent="WorldBorder/Forest" unique_id=1236195029 instance=ExtResource("44_titue")]
+transform = Transform3D(0.79121274, 0, 0.1182475, 0, 0.8, 0, -0.1182475, 0, 0.79121274, 287.30014, 0, 12.454239)
+
+[node name="tree681" parent="WorldBorder/Forest" unique_id=223115386 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 286.6592, -5.785118, -10.467636)
+
+[node name="tree682" parent="WorldBorder/Forest" unique_id=864270573 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 286.6592, -0.023695946, 23.776901)
+
+[node name="tree683" parent="WorldBorder/Forest" unique_id=750706197 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 273.3019, -2.7819748, -28.053055)
+
+[node name="tree684" parent="WorldBorder/Forest" unique_id=716975868 instance=ExtResource("44_titue")]
+transform = Transform3D(0.79121274, 0, 0.1182475, 0, 0.8, 0, -0.1182475, 0, 0.79121274, 272.02737, 0, -12.920242)
+
+[node name="tree685" parent="WorldBorder/Forest" unique_id=449635599 instance=ExtResource("44_titue")]
+transform = Transform3D(0.79121274, 0, 0.1182475, 0, 0.8, 0, -0.1182475, 0, 0.79121274, 272.02737, 0, 61.396713)
+
+[node name="tree686" parent="WorldBorder/Forest" unique_id=646406002 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 271.38644, -5.785118, -35.842117)
+
+[node name="tree687" parent="WorldBorder/Forest" unique_id=255407833 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 271.38644, -0.023695946, -1.5975647)
+
+[node name="tree688" parent="WorldBorder/Forest" unique_id=1471670937 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 288.57468, -2.7819748, 25.112534)
+
+[node name="tree689" parent="WorldBorder/Forest" unique_id=573518040 instance=ExtResource("44_titue")]
+transform = Transform3D(0.79121274, 0, 0.1182475, 0, 0.8, 0, -0.1182475, 0, 0.79121274, 287.30014, 0, 40.245377)
+
+[node name="tree690" parent="WorldBorder/Forest" unique_id=947133917 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 286.6592, -0.023695946, 51.56804)
+
+[node name="tree691" parent="WorldBorder/Forest" unique_id=359768571 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 288.57468, -2.7819748, 69.01848)
+
+[node name="tree692" parent="WorldBorder/Forest" unique_id=1812944729 instance=ExtResource("44_titue")]
+transform = Transform3D(0.79121274, 0, 0.1182475, 0, 0.8, 0, -0.1182475, 0, 0.79121274, 287.30014, 0, 84.15132)
+
+[node name="tree693" parent="WorldBorder/Forest" unique_id=1407840386 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 286.6592, -5.785118, 61.229446)
+
+[node name="tree694" parent="WorldBorder/Forest" unique_id=2010205695 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 286.6592, -0.023695946, 95.47398)
+
+[node name="tree695" parent="WorldBorder/Forest" unique_id=1456992976 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 273.3019, -2.7819748, 43.644028)
+
+[node name="tree696" parent="WorldBorder/Forest" unique_id=1206914955 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 271.38644, -5.785118, 35.854965)
+
+[node name="tree697" parent="WorldBorder/Forest" unique_id=1302529953 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 271.38644, -0.023695946, 70.09953)
+
+[node name="tree698" parent="WorldBorder/Forest" unique_id=359331693 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 288.57468, -2.7819748, 92.16322)
+
+[node name="tree699" parent="WorldBorder/Forest" unique_id=938418572 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 286.6592, -5.785118, 84.37419)
+
+[node name="tree700" parent="WorldBorder/Forest" unique_id=1875367254 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 269.58786, -2.7819748, 5.747818)
+
+[node name="tree701" parent="WorldBorder/Forest" unique_id=2001560542 instance=ExtResource("44_titue")]
+transform = Transform3D(0.79121274, 0, 0.1182475, 0, 0.8, 0, -0.1182475, 0, 0.79121274, 268.31332, 0, 20.880661)
+
+[node name="tree702" parent="WorldBorder/Forest" unique_id=1121204356 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 267.6724, -5.785118, -2.041214)
+
+[node name="tree703" parent="WorldBorder/Forest" unique_id=202741583 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 267.6724, -0.023695946, 32.203323)
+
+[node name="tree704" parent="WorldBorder/Forest" unique_id=746472886 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 275.98355, -2.7819748, -73.410645)
+
+[node name="tree705" parent="WorldBorder/Forest" unique_id=1780917461 instance=ExtResource("44_titue")]
+transform = Transform3D(0.79121274, 0, 0.1182475, 0, 0.8, 0, -0.1182475, 0, 0.79121274, 267.25504, 0, -58.2778)
+
+[node name="tree706" parent="WorldBorder/Forest" unique_id=648881528 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 267.41916, -5.785118, -81.19968)
+
+[node name="tree707" parent="WorldBorder/Forest" unique_id=1816829623 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 266.6141, -0.023695946, -46.95514)
+
+[node name="tree708" parent="WorldBorder/Forest" unique_id=1906971823 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.99999803, 0, 0.00198967, 0, 1, 0, -0.00198967, 0, -0.99999803, 263.32742, -2.7819748, -144.9374)
+
+[node name="tree709" parent="WorldBorder/Forest" unique_id=1363269858 instance=ExtResource("44_titue")]
+transform = Transform3D(0.79121274, 0, 0.1182475, 0, 0.8, 0, -0.1182475, 0, 0.79121274, 262.0529, 0, -129.80455)
+
+[node name="tree710" parent="WorldBorder/Forest" unique_id=863233392 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.5999987, 0, 0.0011938028, 0, 0.59999996, 0, -0.0011938028, 0, -0.5999987, 261.41196, -5.785118, -152.72643)
+
+[node name="tree711" parent="WorldBorder/Forest" unique_id=694955817 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 261.41196, -0.023695946, -118.48189)
+
+[node name="tree712" parent="WorldBorder/Forest" unique_id=1558842225 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.354457, 0, -0.71718913, 0, 0.8, 0, 0.71718913, 0, 0.354457, 312.89478, -2.2277517, -290.1277)
+
+[node name="tree713" parent="WorldBorder/Forest" unique_id=1716710206 instance=ExtResource("43_32sfa")]
+transform = Transform3D(0.354457, 0, -0.71718913, 0, 0.8, 0, 0.71718913, 0, 0.354457, 293.25757, 0, -288.19672)
+
+[node name="tree714" parent="WorldBorder/Forest" unique_id=1011571157 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.354457, 0, -0.71718913, 0, 0.8, 0, 0.71718913, 0, 0.354457, 301.0428, -5.785118, -290.1277)
+
+[node name="tree715" parent="WorldBorder/Forest" unique_id=1910955234 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.354457, 0, -0.71718913, 0, 0.8, 0, 0.71718913, 0, 0.354457, 283.22772, -2.2277517, -290.1277)
+
+[node name="tree716" parent="WorldBorder/Forest" unique_id=1771512154 instance=ExtResource("43_32sfa")]
+transform = Transform3D(0.44307122, 0, -0.89648634, 0, 1, 0, 0.89648634, 0, 0.44307122, 263.59055, 0, -288.19672)
+
+[node name="tree717" parent="WorldBorder/Forest" unique_id=1060785697 instance=ExtResource("44_titue")]
+transform = Transform3D(0.354457, 0, -0.71718913, 0, 0.8, 0, 0.71718913, 0, 0.354457, 277.6505, 0, -289.4992)
+
+[node name="tree718" parent="WorldBorder/Forest" unique_id=473857507 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.26584274, 0, -0.5378918, 0, 0.59999996, 0, 0.5378918, 0, 0.26584274, 271.3758, -5.785118, -290.1277)
+
+[node name="tree723" parent="WorldBorder/Forest" unique_id=479936047 instance=ExtResource("43_32sfa")]
+transform = Transform3D(0.354457, 0, -0.71718913, 0, 0.8, 0, 0.71718913, 0, 0.354457, 299.29846, -6.250641, -306.01343)
+
+[node name="tree724" parent="WorldBorder/Forest" unique_id=1817969332 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.354457, 0, -0.71718913, 0, 0.8, 0, 0.71718913, 0, 0.354457, 307.0837, -12.035759, -307.9444)
+
+[node name="tree725" parent="WorldBorder/Forest" unique_id=1487614317 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.354457, 0, -0.71718913, 0, 0.8, 0, 0.71718913, 0, 0.354457, 289.26865, -8.478393, -307.9444)
+
+[node name="tree727" parent="WorldBorder/Forest" unique_id=293909509 instance=ExtResource("44_titue")]
+transform = Transform3D(0.354457, 0, -0.71718913, 0, 0.8, 0, 0.71718913, 0, 0.354457, 283.6914, -6.250641, -307.31592)
+
+[node name="tree738" parent="WorldBorder/Forest" unique_id=1677185636 instance=ExtResource("43_32sfa")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 296.8994, 0, -287.4746)
+
+[node name="tree739" parent="WorldBorder/Forest" unique_id=1886098328 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 304.68463, -5.785118, -289.40552)
+
+[node name="tree740" parent="WorldBorder/Forest" unique_id=822422040 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 286.71118, -2.2277517, -289.40552)
+
+[node name="tree741" parent="WorldBorder/Forest" unique_id=1667668816 instance=ExtResource("43_32sfa")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 267.07394, 0, -287.4746)
+
+[node name="tree742" parent="WorldBorder/Forest" unique_id=1573487203 instance=ExtResource("44_titue")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 281.13394, 0, -288.7771)
+
+[node name="tree743" parent="WorldBorder/Forest" unique_id=1622088638 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(0.59999996, 0, 0, 0, 0.59999996, 0, 0, 0, 0.59999996, 274.85922, -5.785118, -289.40552)
+
+[node name="tree744" parent="WorldBorder/Forest" unique_id=102610199 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.79999846, 0, 0.0015918022, 0, 0.8, 0, -0.0015918022, 0, -0.79999846, 300.46973, -2.2277517, -285.78778)
+
+[node name="tree745" parent="WorldBorder/Forest" unique_id=883337827 instance=ExtResource("43_32sfa")]
+transform = Transform3D(-0.46683297, 0, -0.64966685, 0, 0.8, 0, 0.64966685, 0, -0.46683297, 302.9403, -6.250641, -305.29132)
+
+[node name="tree746" parent="WorldBorder/Forest" unique_id=497107346 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.46683297, 0, -0.64966685, 0, 0.8, 0, 0.64966685, 0, -0.46683297, 310.72552, -12.035759, -307.22223)
+
+[node name="tree747" parent="WorldBorder/Forest" unique_id=58994964 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.46683297, 0, -0.64966685, 0, 0.8, 0, 0.64966685, 0, -0.46683297, 292.75208, -8.478393, -307.22223)
+
+[node name="tree750" parent="WorldBorder/Forest" unique_id=1599988362 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.46683297, 0, -0.64966685, 0, 0.8, 0, 0.64966685, 0, -0.46683297, 306.51062, -8.478393, -303.6045)
+
+[node name="tree751" parent="WorldBorder/Forest" unique_id=593176017 instance=ExtResource("42_v2cs8")]
+transform = Transform3D(-0.46683297, 0, -0.64966685, 0, 0.8, 0, 0.64966685, 0, -0.46683297, 306.487, -12.035759, -291.75256)
 
 [node name="ConstructionZones" type="Node3D" parent="." unique_id=1562473166]
 
