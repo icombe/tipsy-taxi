@@ -40,6 +40,8 @@ func _ready():
 func _process(delta: float) -> void:
 	if _drink_cooldown_remaining > 0.0:
 		_drink_cooldown_remaining = maxf(_drink_cooldown_remaining - delta, 0.0)
+	else:
+		remove_impairment(impairment_decay_per_second * delta)
 
 	if _drink_speed_boost_remaining > 0.0:
 		_drink_speed_boost_remaining = maxf(_drink_speed_boost_remaining - delta, 0.0)
@@ -50,7 +52,7 @@ func _process(delta: float) -> void:
 	if impairment_percent <= 0.0:
 		return
 
-	remove_impairment(impairment_decay_per_second * delta)
+	
 
 func _unhandled_input(event):
 	if event.is_action_pressed("quit_game"):

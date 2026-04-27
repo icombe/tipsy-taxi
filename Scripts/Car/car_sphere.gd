@@ -66,7 +66,7 @@ var _has_ground_sample: bool = false
 
 var total_time: float = 0.0
 var frequency: float = 0.3
-var amplitude: float = 0.7
+var amplitude: float = 1.0
 
 var prev_steer: float = 0.0
 var _was_grounded: bool = true
@@ -304,7 +304,7 @@ func _physics_process(delta: float) -> void:
 	
 	# drunk steering adjustment
 	#raw_steer_input = lerp(prev_steer, raw_steer_input, (1-impairment_ratio))
-	var max_delta = (1.0 - impairment_ratio) * delta * 60
+	var max_delta = (0.05 - 2*log(impairment_ratio*0.99 + 0.001)) * delta / 3 * 60
 	raw_steer_input = move_toward(prev_steer, raw_steer_input, max_delta)
 	prev_steer = raw_steer_input
 	raw_steer_input = clamp(raw_steer_input + oscillation_amount * impairment_ratio*0.5, -1, 1)
