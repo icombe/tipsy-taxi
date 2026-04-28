@@ -127,14 +127,14 @@ offset_bottom = 1008.0
 scale = Vector2(0.2, 0.2)
 texture = ExtResource("3_36asn")
 
-[node name="MeterBar" type="ProgressBar" parent="ImpairmentControl" unique_id=1367204532]
+[node name="MeterBar" type="TextureProgressBar" parent="ImpairmentControl" unique_id=572304652]
 layout_mode = 1
 offset_left = 12.0
 offset_top = 162.0
 offset_right = 162.0
 offset_bottom = 1070.0
+value = 50.0
 fill_mode = 3
-show_percentage = false
 
 [node name="TimerControl" type="Control" parent="." unique_id=200845816]
 layout_mode = 3

@@ -1,8 +1,12 @@
 extends Control
 
-@onready var _bar: ProgressBar = $MeterBar
+@onready var _bar: TextureProgressBar = $MeterBar
 @onready var _bottle: TextureRect = $ImpairmentBottle
 var _cooldown_bar: Range = null
+
+@export var meter_texture_under: Texture2D
+@export var meter_texture_progress: Texture2D
+@export var meter_texture_over: Texture2D
 
 var _bottle_original_modulate: Color = Color(1, 1, 1, 1)
 var _is_flashing: bool = false
@@ -12,6 +16,12 @@ func _ready() -> void:
 	if _bar:
 		_bar.min_value = 0.0
 		_bar.max_value = 100.0
+		if meter_texture_under:
+			_bar.texture_under = meter_texture_under
+		if meter_texture_progress:
+			_bar.texture_progress = meter_texture_progress
+		if meter_texture_over:
+			_bar.texture_over = meter_texture_over
 
 	if has_node("CooldownBar"):
 		var cooldown_node := $CooldownBar
