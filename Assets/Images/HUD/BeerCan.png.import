@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bj6p70su623cq"
-path="res://.godot/imported/c66c7288-4322-4fd8-91ba-e420c1ebdc74.png-07dfc5ef096a3bfd09ebf4d032957674.ctex"
+uid="uid://cx1dmr3oumtbr"
+path="res://.godot/imported/BeerCan.png-6aab5065c57271a089be6edc78d96d44.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Images/HUD/c66c7288-4322-4fd8-91ba-e420c1ebdc74.png"
-dest_files=["res://.godot/imported/c66c7288-4322-4fd8-91ba-e420c1ebdc74.png-07dfc5ef096a3bfd09ebf4d032957674.ctex"]
+source_file="res://Assets/Images/HUD/BeerCan.png"
+dest_files=["res://.godot/imported/BeerCan.png-6aab5065c57271a089be6edc78d96d44.ctex"]
 
 [params]
 

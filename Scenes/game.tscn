@@ -2116,6 +2116,42 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 74.71499, 2.3008623, -102.128
 [node name="lightpost-double47" parent="Obstacles" unique_id=1957513586 instance=ExtResource("53_fh6x0")]
 transform = Transform3D(0.8220646, 0, -0.5693943, 0, 1, 0, 0.5693943, 0, 0.8220646, 58.03998, 2.3008623, -121.565125)
 
+[node name="detail-parasol-b2" parent="Obstacles" unique_id=756664469 instance=ExtResource("29_mucmn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 138.73462, 2.3008623, 108.0703)
+
+[node name="detail-parasol-b3" parent="Obstacles" unique_id=677535870 instance=ExtResource("29_mucmn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 126.319855, 2.3008623, 107.43137)
+
+[node name="detail-parasol-b4" parent="Obstacles" unique_id=331475228 instance=ExtResource("29_mucmn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 125.86923, 2.3008623, 56.455177)
+
+[node name="detail-parasol-b5" parent="Obstacles" unique_id=291462044 instance=ExtResource("29_mucmn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 140.65778, 2.3008623, 57.023735)
+
+[node name="detail-parasol-b6" parent="Obstacles" unique_id=1789669094 instance=ExtResource("29_mucmn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 124.055534, 2.3008623, 93.33209)
+
+[node name="detail-parasol-b7" parent="Obstacles" unique_id=301602254 instance=ExtResource("29_mucmn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 123.53235, 2.3008623, 69.973694)
+
+[node name="detail-parasol-b8" parent="Obstacles" unique_id=390967634 instance=ExtResource("29_mucmn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 142.90176, 2.3008623, 93.18706)
+
+[node name="detail-parasol-b9" parent="Obstacles" unique_id=1663384819 instance=ExtResource("29_mucmn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 142.70561, 2.3008623, 69.02127)
+
+[node name="box97" parent="Obstacles" unique_id=1536308687 instance=ExtResource("33_f3c8l")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 117.50777, 2.3008623, 87.345985)
+
+[node name="box98" parent="Obstacles" unique_id=832750671 instance=ExtResource("33_f3c8l")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 114.78125, 2.3008623, 86.9698)
+
+[node name="box99" parent="Obstacles" unique_id=596057563 instance=ExtResource("33_f3c8l")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 112.209946, 2.3008623, 87.508354)
+
+[node name="box100" parent="Obstacles" unique_id=750385784 instance=ExtResource("33_f3c8l")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 115.59612, 4.3008623, 87.511536)
+
 [node name="Roads" type="Node3D" parent="." unique_id=500021030]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.78541183, -0.15006828, 0)
 
@@ -2923,75 +2959,96 @@ collision_layer = 0
 shape = SubResource("CylinderShape3D_3dryh")
 
 [node name="Marker3D6" type="Area3D" parent="SpawnZones" unique_id=726129532]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 179.20732, 2.0000076, 62.67024)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 189.47769, 2.0000076, 27.544285)
 collision_layer = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SpawnZones/Marker3D6" unique_id=1500427554]
 shape = SubResource("CylinderShape3D_3dryh")
 
 [node name="Marker3D7" type="Area3D" parent="SpawnZones" unique_id=1789846384]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 87.533264, 2.0000076, 95.203384)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 81.61789, 2.0000076, 70.04348)
 collision_layer = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SpawnZones/Marker3D7" unique_id=2086235026]
 shape = SubResource("CylinderShape3D_3dryh")
 
 [node name="Marker3D8" type="Area3D" parent="SpawnZones" unique_id=1580870002]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -53.85327, 2.0000076, 151.35046)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -83.94276, 2.0000038, 131.36253)
 collision_layer = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SpawnZones/Marker3D8" unique_id=84295211]
 shape = SubResource("CylinderShape3D_3dryh")
 
 [node name="Marker3D9" type="Area3D" parent="SpawnZones" unique_id=1538484882]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -73.29498, 2.0000153, 192.65979)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -110.79773, 2.0000076, 210.2354)
 collision_layer = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SpawnZones/Marker3D9" unique_id=1721042040]
 shape = SubResource("CylinderShape3D_3dryh")
 
 [node name="Marker3D10" type="Area3D" parent="SpawnZones" unique_id=1754571619]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -208.48929, 2.0000153, 129.18137)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -185.78722, 2.0000153, 54.50908)
 collision_layer = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SpawnZones/Marker3D10" unique_id=405594263]
 shape = SubResource("CylinderShape3D_3dryh")
 
 [node name="Marker3D11" type="Area3D" parent="SpawnZones" unique_id=918843810]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -216.19392, 2.0000153, -31.785294)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -209.11797, 2.0000153, 9.299744)
 collision_layer = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SpawnZones/Marker3D11" unique_id=1325318670]
 shape = SubResource("CylinderShape3D_3dryh")
 
 [node name="Marker3D12" type="Area3D" parent="SpawnZones" unique_id=335265569]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -218.42531, 2.0000153, -154.26773)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -214.931, 2.0000153, -109.41716)
 collision_layer = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SpawnZones/Marker3D12" unique_id=822299520]
 shape = SubResource("CylinderShape3D_3dryh")
 
 [node name="Marker3D13" type="Area3D" parent="SpawnZones" unique_id=310359147]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 157.57214, 2.0000305, 238.87369)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 206.21443, 2.0000305, 206.52531)
 collision_layer = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SpawnZones/Marker3D13" unique_id=1137755180]
 shape = SubResource("CylinderShape3D_3dryh")
 
 [node name="Marker3D14" type="Area3D" parent="SpawnZones" unique_id=1814181439]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.15844, 2.0000305, 253.71599)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.65425, 2.0000305, 288.56647)
 collision_layer = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SpawnZones/Marker3D14" unique_id=883184776]
 shape = SubResource("CylinderShape3D_3dryh")
 
+[node name="Marker3D15" type="Area3D" parent="SpawnZones" unique_id=1083134668]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -65.57347, 2.0000305, 36.620995)
+collision_layer = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SpawnZones/Marker3D15" unique_id=1073410415]
+shape = SubResource("CylinderShape3D_3dryh")
+
+[node name="Marker3D16" type="Area3D" parent="SpawnZones" unique_id=47263313]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 232.03874, 2.0000458, -272.2968)
+collision_layer = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SpawnZones/Marker3D16" unique_id=1467240833]
+shape = SubResource("CylinderShape3D_3dryh")
+
+[node name="Marker3D17" type="Area3D" parent="SpawnZones" unique_id=1543324921]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -156.88042, 2.0000458, -254.29996)
+collision_layer = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SpawnZones/Marker3D17" unique_id=1248693499]
+shape = SubResource("CylinderShape3D_3dryh")
+
 [node name="DropoffZones" type="Node3D" parent="." unique_id=525197069]
 
 [node name="Marker3D" type="Marker3D" parent="DropoffZones" unique_id=1710504737]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 88.7591, 2.500099, 136.64088)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 68.72598, 2.500099, 111.382164)
 
 [node name="Marker3D2" type="Marker3D" parent="DropoffZones" unique_id=2092986034]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -62.51554, 2.500099, 188.11421)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -126.480835, 2.500099, 188.11421)
 
 [node name="Marker3D3" type="Marker3D" parent="DropoffZones" unique_id=1559004686]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -200.37482, 2.500099, 87.16673)
@@ -3000,67 +3057,40 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -200.37482, 2.500099, 87.1667
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -212.62415, 2.500099, -11.161369)
 
 [node name="Marker3D5" type="Marker3D" parent="DropoffZones" unique_id=1791212828]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -230.86761, 2.500099, -213.06656)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -230.86761, 4.485729, -197.28687)
 
 [node name="Marker3D11" type="Marker3D" parent="DropoffZones" unique_id=1487806890]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -112.87437, 2.50016, -25.996307)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -150.25201, 2.50016, -38.603016)
 
 [node name="Marker3D6" type="Marker3D" parent="DropoffZones" unique_id=1836543724]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1330109, 2.500099, -281.28394)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.15477, 2.500099, -256.9166)
 
 [node name="Marker3D7" type="Marker3D" parent="DropoffZones" unique_id=1134910091]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 223.46785, 2.5001295, -243.53674)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 212.73947, 2.5001295, -254.01952)
 
 [node name="Marker3D8" type="Marker3D" parent="DropoffZones" unique_id=1912741675]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 85.51616, 2.50016, 2.3836985)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 179.98074, 2.50016, 7.8487406)
 
 [node name="Marker3D12" type="Marker3D" parent="DropoffZones" unique_id=72156892]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.023827, 2.50016, -198.85019)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.356087, 2.50016, -144.29965)
 
 [node name="Marker3D9" type="Marker3D" parent="DropoffZones" unique_id=586548786]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 209.14876, 2.50016, 257.37036)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 203.88007, 2.5001676, 263.0953)
 
 [node name="Marker3D13" type="Marker3D" parent="DropoffZones" unique_id=12073289]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 132.48499, 2.500221, 81.3562)
 
 [node name="Marker3D10" type="Marker3D" parent="DropoffZones" unique_id=840681104]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.987274, 2.5001905, 164.9339)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -197.62749, 2.5001905, 275.91638)
 
-[node name="detail-parasol-b2" parent="DropoffZones" unique_id=756664469 instance=ExtResource("29_mucmn")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 138.73462, 2.3008623, 108.0703)
+[node name="Marker3D14" type="Marker3D" parent="DropoffZones" unique_id=785050667]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5596924, 2.5001905, 90.19086)
 
-[node name="detail-parasol-b3" parent="DropoffZones" unique_id=677535870 instance=ExtResource("29_mucmn")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 126.319855, 2.3008623, 107.43137)
+[node name="Marker3D15" type="Marker3D" parent="DropoffZones" unique_id=538023973]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45.630363, 2.5001905, 276.13693)
 
-[node name="detail-parasol-b4" parent="DropoffZones" unique_id=331475228 instance=ExtResource("29_mucmn")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 125.86923, 2.3008623, 56.455177)
-
-[node name="detail-parasol-b5" parent="DropoffZones" unique_id=291462044 instance=ExtResource("29_mucmn")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 140.65778, 2.3008623, 57.023735)
-
-[node name="detail-parasol-b6" parent="DropoffZones" unique_id=1789669094 instance=ExtResource("29_mucmn")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 124.055534, 2.3008623, 93.33209)
-
-[node name="detail-parasol-b7" parent="DropoffZones" unique_id=301602254 instance=ExtResource("29_mucmn")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 123.53235, 2.3008623, 69.973694)
-
-[node name="detail-parasol-b8" parent="DropoffZones" unique_id=390967634 instance=ExtResource("29_mucmn")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 142.90176, 2.3008623, 93.18706)
-
-[node name="detail-parasol-b9" parent="DropoffZones" unique_id=1663384819 instance=ExtResource("29_mucmn")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 142.70561, 2.3008623, 69.02127)
-
-[node name="box2" parent="DropoffZones" unique_id=1536308687 instance=ExtResource("33_f3c8l")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 117.50777, 2.3008623, 87.345985)
-
-[node name="box3" parent="DropoffZones" unique_id=832750671 instance=ExtResource("33_f3c8l")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 114.78125, 2.3008623, 86.9698)
-
-[node name="box4" parent="DropoffZones" unique_id=596057563 instance=ExtResource("33_f3c8l")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 112.209946, 2.3008623, 87.508354)
-
-[node name="box5" parent="DropoffZones" unique_id=750385784 instance=ExtResource("33_f3c8l")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 115.59612, 4.3008623, 87.511536)
+[node name="Marker3D16" type="Marker3D" parent="DropoffZones" unique_id=1652425869]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -159.64786, 2.50016, -297.98834)
 
 [node name="Buildings" type="Node3D" parent="." unique_id=566230465]
 

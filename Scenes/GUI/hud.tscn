@@ -2,12 +2,14 @@
 
 [ext_resource type="Script" uid="uid://bquihmav16ja" path="res://Scripts/GUI/score_ui.gd" id="1_6fbih"]
 [ext_resource type="Script" uid="uid://b6nooga7bg8tu" path="res://Scripts/GUI/impairment_hud.gd" id="2_t1xeu"]
-[ext_resource type="Texture2D" uid="uid://ra4jciivn5gp" path="res://Assets/Images/HUD/ImpairmentBottle.png" id="3_36asn"]
 [ext_resource type="Texture2D" uid="uid://c5emads8pf6fj" path="res://Assets/Images/HUD/White_circle.png" id="3_rgqb5"]
 [ext_resource type="Script" uid="uid://or5jaa1k75xw" path="res://Scripts/GUI/timer_ui.gd" id="4_8jye8"]
 [ext_resource type="Shader" uid="uid://c372heastvajy" path="res://Scripts/Shaders/drunk_overlay.gdshader" id="5_drunk_shader"]
 [ext_resource type="Script" uid="uid://ddt2e2xo7mk7s" path="res://Scripts/GUI/drunk_overlay.gd" id="6_drunk_script"]
+[ext_resource type="Texture2D" uid="uid://vxqfre0t7yes" path="res://Assets/Images/HUD/ProgressOver.png" id="7_mednw"]
 [ext_resource type="Script" uid="uid://dx2k3fnk076pi" path="res://Scripts/GUI/tutorial_ui.gd" id="7_tutorial_script"]
+[ext_resource type="Texture2D" uid="uid://cx1dmr3oumtbr" path="res://Assets/Images/HUD/BeerCan.png" id="7_yveuw"]
+[ext_resource type="Texture2D" uid="uid://cy3f2fg70c8nl" path="res://Assets/Images/HUD/ProgressFill.png" id="9_2mj2r"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_drunk_overlay"]
 shader = ExtResource("5_drunk_shader")
@@ -106,10 +108,10 @@ layout_mode = 1
 anchors_preset = -1
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 12.000001
-offset_top = 6.0
-offset_right = 92.0
-offset_bottom = 926.0
+offset_left = 14.828506
+offset_top = 12.999934
+offset_right = 94.82849
+offset_bottom = 932.9999
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(0.075, 0.075)
@@ -119,24 +121,35 @@ texture_progress = ExtResource("3_rgqb5")
 tint_progress = Color(0.39297795, 0.39297795, 0.39297795, 0.5)
 
 [node name="ImpairmentBottle" type="TextureRect" parent="ImpairmentControl" unique_id=1533877102]
+z_index = 2
 layout_mode = 1
-offset_left = -80.99999
-offset_top = -15.999998
-offset_right = 1455.0
-offset_bottom = 1008.0
-scale = Vector2(0.2, 0.2)
-texture = ExtResource("3_36asn")
+offset_left = 71.82851
+offset_top = -7.0000005
+offset_right = 1607.8285
+offset_bottom = 1247.0
+rotation = 0.6370452
+scale = Vector2(0.093, 0.103)
+texture = ExtResource("7_yveuw")
 
 [node name="MeterBar" type="TextureProgressBar" parent="ImpairmentControl" unique_id=572304652]
+texture_filter = 2
 layout_mode = 1
-offset_left = 12.0
-offset_top = 162.0
-offset_right = 162.0
-offset_bottom = 1070.0
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -93.99999
+offset_top = -372.99994
+offset_right = 1160.0
+offset_bottom = 881.0
+grow_vertical = 0
+scale = Vector2(0.29, 0.29)
 value = 50.0
 fill_mode = 3
+texture_over = ExtResource("7_mednw")
+texture_progress = ExtResource("9_2mj2r")
 
 [node name="TimerControl" type="Control" parent="." unique_id=200845816]
+visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

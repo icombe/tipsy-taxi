@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ra4jciivn5gp"
-path="res://.godot/imported/ImpairmentBottle.png-7274a5291992ad94422af65dd2f49a0d.ctex"
+uid="uid://vxqfre0t7yes"
+path="res://.godot/imported/ProgressOver.png-73c3bff4150c71d92af2c0c67a402939.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Images/HUD/ImpairmentBottle.png"
-dest_files=["res://.godot/imported/ImpairmentBottle.png-7274a5291992ad94422af65dd2f49a0d.ctex"]
+source_file="res://Assets/Images/HUD/ProgressOver.png"
+dest_files=["res://.godot/imported/ProgressOver.png-73c3bff4150c71d92af2c0c67a402939.ctex"]
 
 [params]
 

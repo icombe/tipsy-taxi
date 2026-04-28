@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ex1nmhw6ao5s"
-path="res://.godot/imported/ChatGPT Image Apr 27, 2026, 10_02_23 PM.png-61cc3b30bc7d63d93b7f369a3f70bba5.ctex"
+uid="uid://cy3f2fg70c8nl"
+path="res://.godot/imported/ProgressFill.png-7686dbb886c85bdee1c5009792c8a639.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Images/HUD/ChatGPT Image Apr 27, 2026, 10_02_23 PM.png"
-dest_files=["res://.godot/imported/ChatGPT Image Apr 27, 2026, 10_02_23 PM.png-61cc3b30bc7d63d93b7f369a3f70bba5.ctex"]
+source_file="res://Assets/Images/HUD/ProgressFill.png"
+dest_files=["res://.godot/imported/ProgressFill.png-7686dbb886c85bdee1c5009792c8a639.ctex"]
 
 [params]
 
