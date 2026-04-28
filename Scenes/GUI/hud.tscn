@@ -149,7 +149,6 @@ texture_over = ExtResource("7_mednw")
 texture_progress = ExtResource("9_2mj2r")
 
 [node name="TimerControl" type="Control" parent="." unique_id=200845816]
-visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
