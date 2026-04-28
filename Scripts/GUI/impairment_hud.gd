@@ -1,20 +1,30 @@
 extends Control
 
 @onready var _bar: ProgressBar = $MeterBar
+@onready var _bottle: TextureRect = $ImpairmentBottle
 var _cooldown_bar: Range = null
+
+var _bottle_original_modulate: Color = Color(1, 1, 1, 1)
+var _is_flashing: bool = false
+var _was_recharging: bool = false
 
 func _ready() -> void:
 	if _bar:
 		_bar.min_value = 0.0
 		_bar.max_value = 100.0
 
-	var cooldown_node := find_child("CooldownBar", true, false)
-	if cooldown_node is Range:
-		_cooldown_bar = cooldown_node as Range
-		_cooldown_bar.min_value = 0.0
-		_cooldown_bar.max_value = 100.0
-		_cooldown_bar.value = 0.0
-		(_cooldown_bar as CanvasItem).visible = false
+	if has_node("CooldownBar"):
+		var cooldown_node := $CooldownBar
+		if cooldown_node is Range:
+			_cooldown_bar = cooldown_node as Range
+			_cooldown_bar.min_value = 0.0
+			_cooldown_bar.max_value = 100.0
+			_cooldown_bar.value = 0.0
+			(_cooldown_bar as CanvasItem).visible = false
+
+	if _bottle:
+		_bottle_original_modulate = _bottle.modulate
+		_bottle.modulate = _bottle_original_modulate
 
 	GlobalActions.impairment_changed.connect(_on_impairment_changed)
 	if GlobalActions.has_signal("drink_used") and not GlobalActions.drink_used.is_connected(_on_drink_used):
@@ -49,11 +59,35 @@ func _update_drink_cooldown_ui() -> void:
 
 	var cooldown_duration := maxf(GlobalActions.drink_cooldown_seconds, 0.0)
 	var cooldown_remaining := maxf(GlobalActions.get_drink_cooldown_remaining(), 0.0)
+	# Not recharging: ensure normal opacity and hide cooldown
 	if cooldown_duration <= 0.0 or cooldown_remaining <= 0.0:
 		(_cooldown_bar as CanvasItem).visible = false
 		_cooldown_bar.value = 100.0
+		# If we were recharging and now finished, flash and restore opacity
+		if _was_recharging:
+			_trigger_recharge_flash()
+			_was_recharging = false
+		elif _bottle:
+			_bottle.modulate = _bottle_original_modulate
 		return
 
+	# Recharging: make the bottle 75% transparent (i.e. 25% opaque)
 	var progress_ratio := clampf((cooldown_duration - cooldown_remaining) / cooldown_duration, 0.0, 1.0)
 	_cooldown_bar.value = progress_ratio * 100.0
 	(_cooldown_bar as CanvasItem).visible = true
+	if _bottle:
+		var c := _bottle_original_modulate
+		c.a = 0.25
+		_bottle.modulate = c
+		_was_recharging = true
+
+func _trigger_recharge_flash() -> void:
+	if not _bottle or _is_flashing:
+		return
+
+	_is_flashing = true
+	# Brighten for a short flash then restore original modulate
+	_bottle.modulate = Color(1.6, 1.6, 1.6, 1.0)
+	await get_tree().create_timer(0.12).timeout
+	_bottle.modulate = _bottle_original_modulate
+	_is_flashing = false
