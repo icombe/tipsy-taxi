@@ -2,6 +2,7 @@ extends Control
 
 @onready var _bar: TextureProgressBar = $MeterBar
 @onready var _bottle: TextureRect = $ImpairmentBottle
+@onready var _keybind_label: Label = $KeybindLabel
 var _cooldown_bar: Range = null
 
 @export var meter_texture_under: Texture2D
@@ -35,6 +36,8 @@ func _ready() -> void:
 	if _bottle:
 		_bottle_original_modulate = _bottle.modulate
 		_bottle.modulate = _bottle_original_modulate
+	if _keybind_label:
+		_keybind_label.text = "Left Mouse Button"
 
 	GlobalActions.impairment_changed.connect(_on_impairment_changed)
 	if GlobalActions.has_signal("drink_used") and not GlobalActions.drink_used.is_connected(_on_drink_used):
@@ -64,13 +67,29 @@ func _on_drink_used() -> void:
 	_update_drink_cooldown_ui()
 
 func _update_drink_cooldown_ui() -> void:
-	if not _cooldown_bar:
-		return
-
 	var cooldown_duration := maxf(GlobalActions.drink_cooldown_seconds, 0.0)
 	var cooldown_remaining := maxf(GlobalActions.get_drink_cooldown_remaining(), 0.0)
+	var is_available := cooldown_duration <= 0.0 or cooldown_remaining <= 0.0
+
+	if _keybind_label:
+		_keybind_label.visible = is_available
+
+	if not _cooldown_bar:
+		if is_available:
+			if _was_recharging:
+				_trigger_recharge_flash()
+				_was_recharging = false
+			elif _bottle:
+				_bottle.modulate = _bottle_original_modulate
+		else:
+			if _bottle:
+				var c := _bottle_original_modulate
+				c.a = 0.25
+				_bottle.modulate = c
+				_was_recharging = true
+		return
 	# Not recharging: ensure normal opacity and hide cooldown
-	if cooldown_duration <= 0.0 or cooldown_remaining <= 0.0:
+	if is_available:
 		(_cooldown_bar as CanvasItem).visible = false
 		_cooldown_bar.value = 100.0
 		# If we were recharging and now finished, flash and restore opacity

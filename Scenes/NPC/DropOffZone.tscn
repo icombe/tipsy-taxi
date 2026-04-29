@@ -4,19 +4,19 @@
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_b8xcb"]
 height = 203.80078
-radius = 3.9980469
+radius = 7.0
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_b8xcb"]
 transparency = 1
-albedo_color = Color(1, 0, 0, 0.11764706)
+albedo_color = Color(1, 0, 0, 0.19607843)
 emission_enabled = true
 emission = Color(1, 0, 0, 1)
 emission_energy_multiplier = 12.0
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_hrugb"]
 material = SubResource("StandardMaterial3D_b8xcb")
-top_radius = 0.3
-bottom_radius = 0.3
+top_radius = 6.0
+bottom_radius = 6.0
 height = 200.0
 
 [node name="DropOffZone" type="Node3D" unique_id=2073571813]
@@ -28,6 +28,7 @@ npc_manager_path = NodePath(".")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=617823650]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 101.90039, 0)
 shape = SubResource("CylinderShape3D_b8xcb")
+debug_color = Color(0, 0.5950001, 0.7, 0.78431374)
 
 [node name="CylinderMesh" type="MeshInstance3D" parent="Area3D" unique_id=1885360713]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 100.01, 0)

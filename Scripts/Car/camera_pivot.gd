@@ -54,7 +54,7 @@ func _physics_process(delta: float) -> void:
 			_pan_yaw_degrees = move_toward(_pan_yaw_degrees, 0.0, reset_step)
 
 	var panned_forward: Vector3 = forward.rotated(Vector3.UP, deg_to_rad(_pan_yaw_degrees))
-	direction = direction.slerp(panned_forward.normalized(), smooth_speed * delta)
+	direction = direction.slerp(panned_forward.normalized(), smooth_speed * delta).normalized()
 	global_transform.basis = get_rotation_from_direction(direction)
 	
 
