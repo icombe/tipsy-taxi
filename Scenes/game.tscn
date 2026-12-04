@@ -58,10 +58,14 @@
 [ext_resource type="PackedScene" uid="uid://ulfkf5lf5mba" path="res://Scenes/StaticObstacles/debris_wood_2.tscn" id="56_jcn4n"]
 [ext_resource type="PackedScene" uid="uid://c8xr5po0ao8gf" path="res://Scenes/StaticObstacles/hay_bale_2.tscn" id="57_l4kai"]
 
+[ext_resource type="Script" path="res://Scripts/World/world_dresser.gd" id="90_dresser"]
+[ext_resource type="Script" path="res://Scripts/Police/police_manager.gd" id="91_police"]
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_d3cha"]
-albedo_color = Color(0.65550005, 1, 0.61, 1)
+albedo_color = Color(0.56, 0.74, 0.46, 1)
 albedo_texture = ExtResource("4_oeip8")
-uv1_scale = Vector3(10000, 10000, 10000)
+roughness = 0.95
+uv1_scale = Vector3(2600, 2600, 2600)
 
 [sub_resource type="BoxMesh" id="BoxMesh_ebmjs"]
 material = SubResource("StandardMaterial3D_d3cha")
@@ -132,13 +136,6 @@ albedo_color = Color(0, 0, 0, 1)
 
 [node name="CarSphere" parent="." unique_id=1820419133 instance=ExtResource("2_wowpa")]
 transform = Transform3D(-8.742278e-08, 0, 2, 0, 2, 0, -2, 0, -8.742278e-08, -83.56497, 3.0493488, -103.007454)
-acceleration = 15.0
-reverse_acceleration = 15.0
-max_speed = 1000.0
-lateral_grip = 5.0
-rolling_resistance = 1.0
-drift_lateral_grip = 1.0
-drift_max_speed = 52.0
 
 [node name="NPCContainer" type="Node" parent="." unique_id=845274865]
 script = ExtResource("3_wowpa")
@@ -7520,3 +7517,9 @@ transform = Transform3D(4.629184, -6.9898726e-07, -5.2507777, -1.0569707e-06, -7
 
 [node name="Barricade5" parent="ConstructionZones" unique_id=1381284439 instance=ExtResource("43_631el")]
 transform = Transform3D(2.2211328, 1.9417759e-07, -6.638266, 6.119595e-07, -7, 0, -6.638266, -5.803356e-07, -2.2211328, 5.189126, -4.6910486, -328.9191)
+
+[node name="WorldDresser" type="Node3D" parent="."]
+script = ExtResource("90_dresser")
+
+[node name="PoliceManager" type="Node3D" parent="."]
+script = ExtResource("91_police")

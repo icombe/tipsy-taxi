@@ -14,8 +14,38 @@ func _ready() -> void:
 		push_error("DropOffZone: Missing child Area3D named 'Area3D'.")
 		return
 
+	_build_ring()
 	set_zone_active(false)
 	_trigger_area.body_entered.connect(_on_body_entered)
+
+var _ring: MeshInstance3D
+var _ring_mat: StandardMaterial3D
+var _t: float = 0.0
+
+func _build_ring() -> void:
+	var torus := TorusMesh.new()
+	torus.inner_radius = 6.2
+	torus.outer_radius = 7.0
+	torus.rings = 48
+	_ring_mat = StandardMaterial3D.new()
+	_ring_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	_ring_mat.albedo_color = Color(1.0, 0.85, 0.3, 0.9)
+	_ring_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	torus.material = _ring_mat
+	_ring = MeshInstance3D.new()
+	_ring.mesh = torus
+	_ring.scale = Vector3(1.0, 0.15, 1.0)
+	_ring.position = Vector3(0, 0.6, 0)
+	_ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(_ring)
+
+func _process(delta: float) -> void:
+	if not visible or _ring == null:
+		return
+	_t += delta
+	var pulse := 0.5 + 0.5 * sin(_t * 4.0)
+	_ring.scale = Vector3(1.0 + pulse * 0.08, 0.15, 1.0 + pulse * 0.08)
+	_ring_mat.albedo_color.a = 0.55 + 0.4 * pulse
 
 func set_dropoff_position(world_position: Vector3) -> void:
 	if is_inside_tree():

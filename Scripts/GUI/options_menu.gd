@@ -28,9 +28,17 @@ func _ready() -> void:
 	_sync_fullscreen_toggle_to_window()
 	_sync_audio_sliders_to_buses()
 	
-	music_slider.value_changed.connect(func(v):set_bus_volume_linear("Music", v))
+	music_slider.value_changed.connect(_on_music_changed)
+	sfx_slider.value_changed.connect(_on_sfx_changed)
 
-	sfx_slider.value_changed.connect(func(v):set_bus_volume_linear("SFX", v))
+func _on_music_changed(v: float) -> void:
+	set_bus_volume_linear("Music", v)
+	GameState.save_audio_settings(music_slider.value, sfx_slider.value)
+
+func _on_sfx_changed(v: float) -> void:
+	set_bus_volume_linear("SFX", v)
+	GameState.save_audio_settings(music_slider.value, sfx_slider.value)
+	Sfx.play("combo", -6.0)
 
 func _on_visibility_changed() -> void:
 	if visible:

@@ -3,7 +3,9 @@
 [ext_resource type="Texture2D" uid="uid://ormr282ls34d" path="res://Assets/Textures/asphault.jpg" id="1_fdbo5"]
 
 [resource]
+albedo_color = Color(0.78, 0.78, 0.8, 1)
 albedo_texture = ExtResource("1_fdbo5")
+roughness = 0.88
 uv1_scale = Vector3(0.16, 0.16, 0.16)
 uv1_triplanar = true
 uv1_triplanar_sharpness = 0.12499909

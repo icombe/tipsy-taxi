@@ -11,6 +11,8 @@
 [ext_resource type="Texture2D" uid="uid://cx1dmr3oumtbr" path="res://Assets/Images/HUD/BeerCan.png" id="7_yveuw"]
 [ext_resource type="Texture2D" uid="uid://cy3f2fg70c8nl" path="res://Assets/Images/HUD/ProgressFill.png" id="9_2mj2r"]
 
+[ext_resource type="Script" path="res://Scripts/GUI/hud_extras.gd" id="20_extras"]
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_drunk_overlay"]
 shader = ExtResource("5_drunk_shader")
 shader_parameter/sphere_color = Color(0, 0, 0, 0)
@@ -159,7 +161,7 @@ texture_progress = ExtResource("9_2mj2r")
 z_index = 3
 layout_mode = 0
 offset_left = 11.0
-offset_top = 103.0
+offset_top = 128.0
 offset_right = 170.0
 offset_bottom = 350.0
 text = "Left Mouse Button"
@@ -201,10 +203,10 @@ min_step_display_seconds = 3.5
 
 [node name="Panel" type="PanelContainer" parent="TutorialControl" unique_id=1064910861]
 layout_mode = 0
-offset_left = 582.0
-offset_top = 84.0
-offset_right = 1341.0
-offset_bottom = 315.0
+offset_left = 610.0
+offset_top = 128.0
+offset_right = 1310.0
+offset_bottom = 300.0
 
 [node name="MarginContainer" type="MarginContainer" parent="TutorialControl/Panel" unique_id=1025847514]
 layout_mode = 2
@@ -278,3 +280,13 @@ grow_vertical = 0
 text = "BASE x 1.00"
 label_settings = SubResource("LabelSettings_score_popup_detail")
 horizontal_alignment = 1
+
+[node name="HUDExtras" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("20_extras")

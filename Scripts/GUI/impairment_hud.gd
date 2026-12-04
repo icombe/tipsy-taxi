@@ -37,7 +37,7 @@ func _ready() -> void:
 		_bottle_original_modulate = _bottle.modulate
 		_bottle.modulate = _bottle_original_modulate
 	if _keybind_label:
-		_keybind_label.text = "Left Mouse Button"
+		_keybind_label.text = "E / LMB"
 
 	GlobalActions.impairment_changed.connect(_on_impairment_changed)
 	if GlobalActions.has_signal("drink_used") and not GlobalActions.drink_used.is_connected(_on_drink_used):
