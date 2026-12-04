@@ -15,6 +15,8 @@ const POPUP_TIER_MINOR := 0
 const POPUP_TIER_MAJOR := 1
 
 const COLOR_NEGATIVE := Color(1.0, 0.0, 0.0, 1.0)
+const COLOR_STYLE := Color(0.45, 0.95, 1.0, 1.0)
+const MAX_ACTIVE_POPUPS := 5
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -34,9 +36,13 @@ func _on_score_updated(new_score: int) -> void:
 	score_label.text = "Score: %06d" % new_score
 
 func _on_score_event(delta: int, reason: String, world_position: Vector3, has_world_position: bool, base_points: int, multiplier_used: float) -> void:
-	if delta == 0:
+	# delta == 0 events are style-chain previews (stunts, smashes, pickups).
+	var is_style := delta == 0
+	if is_style and base_points <= 0 and reason.strip_edges().is_empty():
 		return
 	if not score_popup_layer or not score_popup_template:
+		return
+	if _get_popup_stack_index() >= MAX_ACTIVE_POPUPS:
 		return
 
 	var popup := score_popup_template.duplicate() as Control
@@ -61,6 +67,17 @@ func _on_score_event(delta: int, reason: String, world_position: Vector3, has_wo
 	var is_negative := delta < 0
 	var tier := _pick_popup_tier(reason, abs(delta), multiplier_used)
 	_apply_popup_style(tier, is_negative, value_label, detail_label)
+	if is_style:
+		popup.scale = Vector2.ONE * 0.7
+		_set_label_font_color(value_label, COLOR_STYLE)
+		_set_label_font_color(detail_label, COLOR_STYLE)
+		if value_label:
+			value_label.text = reason if base_points <= 0 else "+%d" % base_points
+		if detail_label:
+			detail_label.text = "" if base_points <= 0 else reason
+		_position_popup(popup, world_position, has_world_position, stack_index)
+		_animate_popup(popup, POPUP_TIER_MINOR, false, 0.7)
+		return
 	if value_label:
 		value_label.text = "%+d" % delta
 	if detail_label:
@@ -85,7 +102,7 @@ func _get_popup_stack_index() -> int:
 func _pick_popup_tier(reason: String, magnitude: int, multiplier_used: float) -> int:
 	if reason == "npc_hit_penalty":
 		return POPUP_TIER_MINOR
-	if reason == "dropoff":
+	if reason == "dropoff" or reason.begins_with("Combo"):
 		return POPUP_TIER_MAJOR
 	if magnitude >= 150 or multiplier_used >= 2.0:
 		return POPUP_TIER_MAJOR
@@ -113,7 +130,7 @@ func _set_label_font_color(label: Label, color: Color) -> void:
 
 func _build_detail_text(reason: String, base_points: int, multiplier_used: float, is_negative: bool) -> String:
 	if reason == "dropoff":
-		return "%d x %.2f" % [base_points, multiplier_used]
+		return "Fare  %d x %.2f" % [base_points, multiplier_used]
 	if reason == "npc_hit_penalty":
 		return "%d x %.2f" % [base_points, multiplier_used]
 
@@ -142,7 +159,7 @@ func _position_popup(popup: Control, _world_position: Vector3, _has_world_positi
 	target_position.y = clampf(target_position.y, half_size.y, viewport_size.y - half_size.y)
 	popup.position = target_position - half_size
 
-func _animate_popup(popup: Control, tier: int, is_negative: bool) -> void:
+func _animate_popup(popup: Control, tier: int, is_negative: bool, base_scale: float = 1.0) -> void:
 	var is_major := tier == POPUP_TIER_MAJOR
 	var duration := popup_major_duration if is_major else popup_minor_duration
 
@@ -154,8 +171,8 @@ func _animate_popup(popup: Control, tier: int, is_negative: bool) -> void:
 		popup.rotation = deg_to_rad(randf_range(-6.0, -2.0))
 
 	var intro_tween := create_tween()
-	intro_tween.tween_property(popup, "scale", Vector2.ONE * peak_scale, 0.11).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	intro_tween.tween_property(popup, "scale", Vector2.ONE, 0.12).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	intro_tween.tween_property(popup, "scale", Vector2.ONE * peak_scale * base_scale, 0.11).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	intro_tween.tween_property(popup, "scale", Vector2.ONE * base_scale, 0.12).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 
 	var travel_tween := create_tween()
 	travel_tween.set_parallel(true)

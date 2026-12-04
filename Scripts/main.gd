@@ -18,6 +18,8 @@ const MUSIC_TRACK_THREE: AudioStream = preload("res://Audio/Music/nastelbom-rock
 var state: AppState = AppState.TITLE
 var _music_playlist: Array[AudioStream] = []
 var _music_index: int = 0
+var _music_lowpass_index: int = -1
+var _best_label: Label = null
 
 func _ready() -> void:
 	# Pause the game initially
@@ -41,8 +43,12 @@ func _ready() -> void:
 		game_over_screen.connect("quit_to_menu_requested", _on_game_over_quit_requested)
 
 	_setup_music_playlist()
+	_setup_music_filter()
 	_play_current_music_track()
+	_build_title_records_label()
 
+	if not GameState.run_ended.is_connected(_on_run_ended):
+		GameState.run_ended.connect(_on_run_ended)
 	_connect_game_over_signal()
 	# Initial visibility
 	_set_state(AppState.TITLE)
@@ -53,7 +59,7 @@ func _setup_music_playlist() -> void:
 		MUSIC_TRACK_TWO,
 		MUSIC_TRACK_THREE,
 	]
-	_music_index = 0
+	_music_index = randi() % _music_playlist.size()
 
 	if audio_manager:
 		audio_manager.bus = "Music"
@@ -82,6 +88,50 @@ func _on_music_track_finished() -> void:
 	_music_index = (_music_index + 1) % _music_playlist.size()
 	_play_current_music_track()
 
+func _setup_music_filter() -> void:
+	var bus := AudioServer.get_bus_index("Music")
+	if bus < 0:
+		return
+	var lowpass := AudioEffectLowPassFilter.new()
+	lowpass.cutoff_hz = 900.0
+	AudioServer.add_bus_effect(bus, lowpass)
+	_music_lowpass_index = AudioServer.get_bus_effect_count(bus) - 1
+	AudioServer.set_bus_effect_enabled(bus, _music_lowpass_index, false)
+
+func _set_music_muffled(muffled: bool) -> void:
+	var bus := AudioServer.get_bus_index("Music")
+	if bus < 0 or _music_lowpass_index < 0:
+		return
+	AudioServer.set_bus_effect_enabled(bus, _music_lowpass_index, muffled)
+
+func _build_title_records_label() -> void:
+	_best_label = Label.new()
+	_best_label.name = "RecordsLabel"
+	var settings := LabelSettings.new()
+	settings.font_size = 34
+	settings.font_color = Color(1.0, 0.9, 0.45)
+	settings.outline_size = 12
+	settings.outline_color = Color(0, 0, 0)
+	_best_label.label_settings = settings
+	_best_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_best_label.anchor_left = 0.0
+	_best_label.anchor_right = 0.5
+	_best_label.anchor_top = 1.0
+	_best_label.anchor_bottom = 1.0
+	_best_label.offset_top = -90.0
+	_best_label.offset_bottom = -30.0
+	_best_label.z_index = 5
+	title_screen.add_child(_best_label)
+	_refresh_title_records()
+
+func _refresh_title_records() -> void:
+	if _best_label == null:
+		return
+	if GameState.total_runs <= 0:
+		_best_label.text = "Last call! Grab a fare, grab a drink, dodge the cops."
+	else:
+		_best_label.text = "Best: %d   |   Most fares: %d   |   Shifts worked: %d" % [GameState.best_score, GameState.best_fares, GameState.total_runs]
+
 func _on_start_requested() -> void:
 	_restart_game()
 	_set_state(AppState.PLAYING)
@@ -100,12 +150,14 @@ func _restart_game() -> void:
 		push_warning("Main: game_scene is not assigned.")
 		return
 
+	DeliveryTimer.stop_timer()
+	GlobalActions.reset_impairment()
+	ScoreManager.reset_score()
+	GameState.start_run()
 	var new_game = game_scene.instantiate()
 	add_child(new_game)
 	game_root = new_game
 	_connect_game_over_signal()
-	GlobalActions.reset_impairment()
-	ScoreManager.reset_score()
 	_set_game_hud_visible(state == AppState.PLAYING)
 
 func _open_options_from_title() -> void:
@@ -123,6 +175,7 @@ func _on_options_back_requested() -> void:
 
 func _quit_from_options() -> void:
 	if state == AppState.OPTIONS_FROM_GAME:
+		_abandon_run()
 		_set_state(AppState.TITLE)
 	else:
 		get_tree().quit()
@@ -142,21 +195,19 @@ func _on_toggle_options_requested() -> void:
 			_set_state(AppState.PLAYING)
 
 func _connect_game_over_signal() -> void:
-	if not game_root:
-		return
+	# Run endings (strikes, busts) are routed through GameState.run_ended.
+	pass
 
-	var npc_manager := game_root.get_node_or_null("NPCContainer")
-	if not npc_manager:
-		return
-
-	if npc_manager.has_signal("game_over_requested"):
-		var callback := Callable(self, "_on_game_over_requested")
-		if not npc_manager.is_connected("game_over_requested", callback):
-			npc_manager.connect("game_over_requested", callback)
+func _on_run_ended(_reason: String) -> void:
+	# Give the moment a beat before the results screen.
+	await get_tree().create_timer(1.0).timeout
+	_on_game_over_requested()
 
 func _on_game_over_requested() -> void:
-	if state == AppState.GAME_OVER:
+	if state == AppState.GAME_OVER or state == AppState.TITLE:
 		return
+	if GameState.run_active:
+		GameState.end_run("Game over")
 
 	if game_over_screen.has_method("show_with_score"):
 		game_over_screen.call("show_with_score", ScoreManager.score)
@@ -168,12 +219,17 @@ func _on_game_over_restart_requested() -> void:
 func _on_game_over_quit_requested() -> void:
 	_set_state(AppState.TITLE)
 
+func _abandon_run() -> void:
+	GameState.abort_run()
+	DeliveryTimer.stop_timer()
+
 func _set_state(new_state: AppState) -> void:
 	state = new_state	
 
 	match state:
 		AppState.TITLE:
 			get_tree().paused = false
+			_refresh_title_records()
 			title_screen.visible = true
 			options_menu.visible = false
 			game_over_screen.visible = false
@@ -216,6 +272,8 @@ func _set_state(new_state: AppState) -> void:
 
 	_set_game_hud_visible(state == AppState.PLAYING)
 	_set_vehicle_audio_enabled(state == AppState.PLAYING)
+	_set_music_muffled(state == AppState.OPTIONS_FROM_GAME or state == AppState.GAME_OVER)
+	_set_police_audio_enabled(state == AppState.PLAYING)
 	GlobalActions.set_drink_enabled(state == AppState.PLAYING)
 
 	# OptionsMenu must still run while paused
@@ -242,3 +300,9 @@ func _set_vehicle_audio_enabled(is_enabled: bool) -> void:
 	car_node = game_root.get_node_or_null("Car")
 	if car_node and car_node.has_method("set_vehicle_audio_enabled"):
 		car_node.call("set_vehicle_audio_enabled", is_enabled)
+
+func _set_police_audio_enabled(is_enabled: bool) -> void:
+	# Sirens should not wail over the menus.
+	for cop in get_tree().get_nodes_in_group("police"):
+		if cop.has_method("set_siren_enabled") and not cop.call("is_wrecked"):
+			cop.call("set_siren_enabled", is_enabled)

@@ -23,11 +23,11 @@ var _primed_pickup: bool = false
 var _primed_dropoff: bool = false
 
 const STEP_TEXTS: Array[String] = [
-	"Use WASD to drive around.",
-	"Hold Space while steering to handbrake drift.",
-	"Press E or Left Mouse to drink. Drinking gives a short speed boost. The higher your impairment level, the larger your score multiplier gets.",
-	"Follow the navigation arrow above your car to pick up the highlighted passenger.",
-	"Follow the arrow to the dropoff zone and deliver before the timer runs out. Each delivery timer gets progressively shorter, and failing a delivery ends the game. Drive safely!",
+	"Use WASD to drive. Hold Right Mouse to look around.",
+	"Hold Space while steering to drift. Hold it until the sparks turn blue, then orange, and let go for a boost!",
+	"Press E or Left Mouse to drink. Drinks give a speed boost and a bigger score multiplier, but drive too drunk and the cops notice.",
+	"Follow the arrow above your car (green dot on the minimap) to pick up the passenger.",
+	"Reach the gold beacon before the fare timer runs out. Three missed fares, or getting busted, ends your shift. Press R if you get stuck.",
 ]
 
 func _ready() -> void:

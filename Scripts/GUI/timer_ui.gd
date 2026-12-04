@@ -13,6 +13,7 @@ extends Control
 var _base_scale: Vector2 = Vector2.ONE
 var _pulse_time: float = 0.0
 var _current_time_left: float = 0.0
+var _last_beep_second: int = -1
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -44,7 +45,13 @@ func _on_timer_stopped():
 	
 func _on_timer_updated(time_left):
 	_current_time_left = maxf(float(time_left), 0.0)
-	timer_label.text = "Time: %.1f" % time_left
+	timer_label.text = "Fare: %.1f" % time_left
+	var whole := int(ceil(_current_time_left))
+	if whole <= 5 and whole > 0 and whole != _last_beep_second:
+		_last_beep_second = whole
+		Sfx.play("beep", -10.0 + (5 - whole) * 1.5, 1.0 + (5 - whole) * 0.04)
+	elif whole > 5:
+		_last_beep_second = -1
 	_update_timer_pivot()
 
 func _update_timer_visuals(delta: float) -> void:
